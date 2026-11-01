@@ -1,0 +1,7 @@
+interface:
+  display_name: "컴퓨터유즈 한국어 라우팅"
+  short_description: "한국어 화면 조작 요청을 Computer Use로 연결"
+  brand_color: "#059669"
+  default_prompt: "Use $computer-use-ko to control a Windows desktop app from a Korean Computer Use request."
+policy:
+  allow_implicit_invocation: true

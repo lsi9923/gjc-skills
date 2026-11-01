@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LEGO — Design System Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --font-sans: "Pretendard Variable", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --bg: #f5f7fb;
+    --panel: #ffffff;
+    --panel-soft: #f7f7f7;
+    --text: #141414;
+    --text-subtle: #636363;
+    --line: #d7dde7;
+    --line-strong: #b7c2d1;
+    --blue: #005ad2;
+    --blue-hover: #0045b7;
+    --yellow: #ffd502;
+    --yellow-hover: #fac400;
+    --red: #e3000b;
+    --red-soft: #fdf1f2;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.06);
+    --max: 1440px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at top left, rgba(0, 90, 210, 0.08), transparent 30%),
+      radial-gradient(circle at top right, rgba(255, 213, 2, 0.16), transparent 26%),
+      linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  code, pre, kbd, samp { font-family: var(--font-mono); }
+  button { font: inherit; }
+  ::selection { background: var(--blue); color: #fff; }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 28px 24px 24px 32px;
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .brand {
+    padding: 18px 18px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand__eyebrow,
+  .sidebar__label,
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .brand__eyebrow { color: var(--blue); margin-bottom: 8px; }
+  .brand__title { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+  .brand__sub { margin-top: 8px; color: var(--text-subtle); font-size: 13px; line-height: 1.7; }
+
+  .sidebar__label { color: #6b778a; margin-bottom: 10px; }
+  .sidebar ul { list-style: none; padding: 0; margin: 0; }
+  .nav { display: flex; flex-direction: column; gap: 4px; }
+  .nav a {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: var(--text-subtle);
+    transition: background .16s ease, color .16s ease, transform .16s ease;
+  }
+  .nav a:hover,
+  .nav a.is-active {
+    background: #ffffff;
+    color: var(--text);
+    transform: translateX(2px);
+  }
+  .nav__num {
+    color: #8a97ab;
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .sidebar__facts {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .fact {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+  }
+  .fact__k { color: #7b8798; font-size: 11px; margin-bottom: 4px; }
+  .fact__v { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+
+  .main {
+    min-width: 0;
+    padding: 24px;
+  }
+
+  .panel,
+  .hero,
+  .section {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    padding: 34px;
+    overflow: hidden;
+    position: relative;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(227, 0, 11, 0.08), transparent 30%),
+      radial-gradient(circle at 100% 0%, rgba(255, 213, 2, 0.2), transparent 34%),
+      linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto -120px -120px auto;
+    width: 280px;
+    height: 280px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(0, 90, 210, 0.16), transparent 70%);
+    pointer-events: none;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #f2f7ff;
+    border: 1px solid #d3e2fb;
+    color: var(--blue);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    margin: 16px 0 10px;
+    font-size: clamp(2rem, 1.3rem + 1.8vw, 3.6rem);
+    line-height: 1.06;
+    letter-spacing: -0.05em;
+  }
+  .hero h1 .sub { color: #6b778a; font-weight: 500; }
+  .hero__lede {
+    max-width: 820px;
+    margin: 0 0 28px;
+    color: var(--text-subtle);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .metric {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+  }
+  .metric__label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #748196;
+    margin-bottom: 8px;
+  }
+  .metric__value {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .metric__hint {
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--text-subtle);
+  }
+
+  .quickstart {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .step {
+    padding: 16px 18px;
+    border-radius: 18px;
+    color: #f5f8ff;
+    background: linear-gradient(180deg, #0f172b 0%, #1c2741 100%);
+    border: 1px solid #28344e;
+  }
+  .step__label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9ab2db;
+    margin-bottom: 10px;
+  }
+  .step__text { font-size: 13px; line-height: 1.7; }
+  .step code { color: #ffef7a; }
+
+  .note {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff7f7 0%, #fff2f2 100%);
+    border: 1px solid #f3d0d3;
+    color: #7d1b25;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .note code {
+    background: #fff;
+    border: 1px solid #f0c1c6;
+    border-radius: 8px;
+    padding: 1px 6px;
+    font-size: 12px;
+  }
+
+  .section {
+    margin-top: 22px;
+    padding: 28px 28px 30px;
+  }
+
+  .section__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7b8798;
+    margin-bottom: 10px;
+  }
+  .section__title {
+    margin: 0 0 10px;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+  .section__lede {
+    margin: 0 0 24px;
+    color: var(--text-subtle);
+    font-size: 15px;
+    line-height: 1.75;
+    max-width: 820px;
+  }
+
+  .kv,
+  .table,
+  .type-table,
+  .motion-table,
+  .code-panel {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .kv__row,
+  .table__row,
+  .type-row,
+  .motion-row {
+    display: grid;
+    gap: 16px;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    align-items: start;
+  }
+  .kv__row:last-child,
+  .table__row:last-child,
+  .type-row:last-child,
+  .motion-row:last-child { border-bottom: 0; }
+
+  .kv__row { grid-template-columns: 180px 1fr; }
+  .table__row { grid-template-columns: 160px 130px 1fr 1fr; }
+  .type-row { grid-template-columns: 190px 1.3fr 80px 90px 120px 130px; }
+  .motion-row { grid-template-columns: 170px 120px 1fr; }
+
+  .kv__k,
+  .table__head,
+  .type-head,
+  .motion-head {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #738095;
+  }
+
+  .table__header,
+  .type-header,
+  .motion-header {
+    display: grid;
+    gap: 16px;
+    padding: 12px 18px;
+    background: #f7faff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .table__header { grid-template-columns: 160px 130px 1fr 1fr; }
+  .type-header { grid-template-columns: 190px 1.3fr 80px 90px 120px 130px; }
+  .motion-header { grid-template-columns: 170px 120px 1fr; }
+
+  .verify-ok { color: #0f7b39; font-weight: 700; }
+  .verify-na { color: #b44b12; font-weight: 700; }
+
+  .file-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .file-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    background: #fbfcfe;
+    align-items: center;
+  }
+  .file-item code {
+    font-size: 12px;
+    color: #405066;
+    word-break: break-all;
+  }
+  .file-size {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #66758c;
+    white-space: nowrap;
+  }
+
+  .btn,
+  .filter-btn,
+  .copy-btn,
+  .tab {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
+    background: #fff;
+    color: #314155;
+    cursor: pointer;
+  }
+
+  .copy-btn,
+  .filter-btn,
+  .tab {
+    padding: 8px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .copy-btn:hover,
+  .filter-btn:hover,
+  .tab:hover {
+    border-color: #8eb2ec;
+    color: var(--blue);
+  }
+
+  .font-grid,
+  .mini-grid,
+  .shadow-grid,
+  .component-grid,
+  .voice-grid,
+  .filter-bar,
+  .breakpoints {
+    display: grid;
+    gap: 14px;
+  }
+
+  .font-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mini-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shadow-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .component-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-bar { grid-template-columns: repeat(5, max-content); margin-bottom: 16px; }
+  .breakpoints { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+  .card {
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  .card p { margin: 0; font-size: 13px; color: var(--text-subtle); line-height: 1.7; }
+  .card code { font-size: 12px; }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .swatch {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .swatch:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+  }
+  .swatch.is-hidden { display: none; }
+  .swatch__color { height: 90px; }
+  .swatch__meta { padding: 14px; }
+  .swatch__token {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #6f7d92;
+    margin-bottom: 8px;
+    word-break: break-word;
+  }
+  .swatch__hex {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+  }
+  .swatch__use { font-size: 12px; color: var(--text-subtle); min-height: 38px; }
+  .swatch__actions { display: flex; gap: 8px; margin-top: 12px; }
+
+  .space-table {
+    display: grid;
+    gap: 10px;
+  }
+  .space-row {
+    display: grid;
+    grid-template-columns: 170px 70px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .space-row:last-child { border-bottom: 0; }
+  .space-row__token {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #617087;
+  }
+  .space-row__value {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #93a0b4;
+    text-align: right;
+  }
+  .space-row__bar {
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--blue) 0%, #5fa1ff 100%);
+  }
+
+  .radius-box {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .shadow-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .shadow-card__demo {
+    height: 88px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    margin-bottom: 12px;
+  }
+  .shadow-card__name {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  .shadow-card__value {
+    font-size: 11px;
+    color: var(--text-subtle);
+    line-height: 1.6;
+    word-break: break-word;
+  }
+
+  .breakpoint-card {
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+    text-align: center;
+  }
+  .breakpoint-card__token {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: #70809a;
+    margin-bottom: 10px;
+  }
+  .breakpoint-card__value {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .breakpoint-card__px {
+    margin-top: 6px;
+    color: var(--text-subtle);
+    font-size: 12px;
+  }
+
+  .component {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .component__demo {
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #f7faff;
+  }
+  .demo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: max-content;
+    height: 60px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .demo-heading {
+    font-size: clamp(2rem, 1.2rem + 2vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .demo-card {
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    background: #fff;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 6px 12px 1px rgba(0, 0, 0, 0.12);
+  }
+  .demo-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: #141414;
+    font-weight: 600;
+  }
+
+  .component__spec {
+    display: grid;
+    gap: 8px;
+    color: var(--text-subtle);
+    font-size: 13px;
+  }
+  .component__spec code {
+    background: #f5f7fb;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 8px;
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+  .code-block {
+    position: relative;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: #0f172b;
+    color: #e8efff;
+    overflow: auto;
+    font-size: 12px;
+    line-height: 1.7;
+    border: 1px solid #22314a;
+  }
+  .code-block code { white-space: pre; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    background: #f7faff;
+  }
+  .tab.is-active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.is-active { display: block; }
+  .tab-panel pre {
+    margin: 0;
+    padding: 22px;
+    overflow: auto;
+    background: #0f172b;
+    color: #e8efff;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .voice-card {
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+  }
+  .voice-card__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #71809a;
+    margin-bottom: 10px;
+  }
+  .voice-card__title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .voice-card__body {
+    color: var(--text-subtle);
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .voice-card__example {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--yellow);
+    border-radius: 12px;
+    background: #fffbe4;
+    color: #594d00;
+    font-size: 13px;
+  }
+
+  .dosdonts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .dd {
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: #fff;
+  }
+  .dd h3 {
+    margin: 0 0 14px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+  .dd--do h3 { color: #0b7d39; }
+  .dd--dont h3 { color: #b44b12; }
+  .dd ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-subtle);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .dd li + li { margin-top: 8px; }
+
+  .footer {
+    margin-top: 22px;
+    padding: 18px 22px 10px;
+    text-align: center;
+    color: #748196;
+    font-size: 12px;
+  }
+  .footer code { font-size: 11px; }
+
+  @media (max-width: 1180px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar {
+      position: relative;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 24px;
+    }
+    .sidebar__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+    .main { padding: 20px; }
+    .hero__grid,
+    .quickstart,
+    .font-grid,
+    .mini-grid,
+    .shadow-grid,
+    .component-grid,
+    .voice-grid,
+    .dosdonts,
+    .swatch-grid,
+    .breakpoints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 720px) {
+    .main { padding: 14px; }
+    .hero, .section { padding: 22px 18px; border-radius: 20px; }
+    .hero__grid,
+    .quickstart,
+    .font-grid,
+    .mini-grid,
+    .shadow-grid,
+    .component-grid,
+    .voice-grid,
+    .dosdonts,
+    .swatch-grid,
+    .breakpoints,
+    .sidebar__facts { grid-template-columns: 1fr; }
+    .kv__row { grid-template-columns: 1fr; }
+    .table__header,
+    .table__row,
+    .type-header,
+    .type-row,
+    .motion-header,
+    .motion-row { grid-template-columns: 1fr; }
+    .file-item { grid-template-columns: 1fr; }
+    .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand__eyebrow">Actual CSS Snapshot</div>
+      <div class="brand__title">LEGO</div>
+      <div class="brand__sub">2026-04-23에 `https://www.lego.com/en-us`에서 수집한 Next.js CSS 기준. 기존 문서의 "레드 CTA" 가설을 실제 토큰으로 교체한 리포트.</div>
+    </div>
+
+    <div>
+      <div class="sidebar__label">Contents</div>
+      <ul class="nav">
+        <li><a href="#hero" class="is-active"><span class="nav__num">00</span><span>핵심 요약</span></a></li>
+        <li><a href="#provenance"><span class="nav__num">01</span><span>출처와 수집 로그</span></a></li>
+        <li><a href="#typography"><span class="nav__num">02</span><span>폰트와 타이포</span></a></li>
+        <li><a href="#colors"><span class="nav__num">03</span><span>컬러 검증</span></a></li>
+        <li><a href="#tokens"><span class="nav__num">04</span><span>간격·반경·섀도우·모션</span></a></li>
+        <li><a href="#components"><span class="nav__num">05</span><span>컴포넌트 레시피</span></a></li>
+        <li><a href="#voice"><span class="nav__num">06</span><span>카피와 DO / DON'T</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar__facts">
+      <div class="fact">
+        <div class="fact__k mono">Brand Color</div>
+        <div class="fact__v">#E3000B</div>
+      </div>
+      <div class="fact">
+        <div class="fact__k mono">Primary UI</div>
+        <div class="fact__v">#005AD2</div>
+      </div>
+      <div class="fact">
+        <div class="fact__k mono">Custom Props</div>
+        <div class="fact__v">1128</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="hero" id="hero">
+      <div class="pill">LEGO CSS Snapshot · 2026-04-23</div>
+      <h1>LEGO <span class="sub">— 로고 레드와 UI 액션 블루를 분리하는 현재 design system</span></h1>
+      <p class="hero__lede">실제 CSS를 다시 수집해 보니, 현재 `lego.com/en-us`는 로고 팔레트와 인터랙션 팔레트를 분리한다. `#E3000B`는 브랜드 토큰으로 남아 있지만, 기본 `.sk-button`과 링크는 `#005AD2` 계열을 사용한다. 노랑도 `#FFCF00`이 아니라 `#FFED00 / #FFD400 / #FFD502` 축으로 구현된다.</p>
+
+      <div class="hero__grid">
+        <div class="metric">
+          <div class="metric__label">HTML</div>
+          <div class="metric__value">948,369 B</div>
+          <div class="metric__hint">Next.js pages router hybrid</div>
+        </div>
+        <div class="metric">
+          <div class="metric__label">CSS</div>
+          <div class="metric__value">309,769 B</div>
+          <div class="metric__hint">12 files, main bundle 216,321 B</div>
+        </div>
+        <div class="metric">
+          <div class="metric__label">Token Prefix</div>
+          <div class="metric__value mono">--ds-*</div>
+          <div class="metric__hint">986 design-system props</div>
+        </div>
+        <div class="metric">
+          <div class="metric__label">Font Split</div>
+          <div class="metric__value">Cera Pro / Typewell</div>
+          <div class="metric__hint">UI vs brand mode</div>
+        </div>
+      </div>
+
+      <div class="quickstart">
+        <div class="step">
+          <div class="step__label">Step 1</div>
+          <div class="step__text">기본 UI는 <code>Cera Pro</code>를 쓰고, 브랜드 모드에서만 <code>LEGO Typewell</code>을 올린다.</div>
+        </div>
+        <div class="step">
+          <div class="step__label">Step 2</div>
+          <div class="step__text">surface는 <code>#FFFFFF / #F7F7F7 / #F2F2F2</code>, 본문은 <code>#141414</code>, 보조 텍스트는 <code>#636363</code>.</div>
+        </div>
+        <div class="step">
+          <div class="step__label">Step 3</div>
+          <div class="step__text">기본 액션은 <code>#005AD2</code>, 브랜드 액센트는 <code>#FFD502</code>, 로고 레드는 <code>#E3000B</code>로 분리한다.</div>
+        </div>
+      </div>
+
+      <div class="note"><strong>가장 큰 수정 포인트</strong>: 기존 LEGO 예시는 CTA를 `#E3000B` 중심으로 설명했지만, 2026-04-23 수집 CSS에서 기본 버튼 `.sk-button`은 <code>--ds-color-action-primary-enabled → #005AD2</code>를 사용한다. 이 리포트는 그 차이를 반영한다.</div>
+    </section>
+
+    <section class="section" id="provenance">
+      <div class="section__eyebrow">01. Provenance</div>
+      <h2 class="section__title">출처와 수집 로그</h2>
+      <p class="section__lede">이번 업데이트는 `curl_cffi`의 Chrome impersonation 세션으로 HTML과 CSS를 직접 다시 수집해 작성했다. exact match가 없는 요청값은 추측 대신 `N/A`로 처리했다.</p>
+
+      <div class="kv">
+        <div class="kv__row"><div class="kv__k">Source URL</div><div><code>https://www.lego.com/en-us</code></div></div>
+        <div class="kv__row"><div class="kv__k">Fetched</div><div><code>2026-04-23</code></div></div>
+        <div class="kv__row"><div class="kv__k">Extractor</div><div><code>curl_cffi.requests.Session(impersonate="chrome")</code> + Referer `https://www.google.com/`</div></div>
+        <div class="kv__row"><div class="kv__k">Custom Properties</div><div>`1128` unique props, 그중 `986`개가 `--ds-*`</div></div>
+        <div class="kv__row"><div class="kv__k">Main Bundle</div><div><code>/_next/static/css/1bc34d511a435e5f.css</code> · `216321` bytes</div></div>
+      </div>
+
+      <div class="table" style="margin-top:18px;">
+        <div class="table__header">
+          <div class="table__head">Requested</div>
+          <div class="table__head">Status</div>
+          <div class="table__head">Observed Token</div>
+          <div class="table__head">Note</div>
+        </div>
+        <div class="table__row">
+          <div><code>#E3000B</code></div>
+          <div class="verify-ok">confirmed</div>
+          <div><code>--ds-color-brand-logo-corporate-red: #e3000b</code></div>
+          <div>exact match</div>
+        </div>
+        <div class="table__row">
+          <div><code>#FFCF00</code></div>
+          <div class="verify-na">N/A</div>
+          <div><code>N/A</code></div>
+          <div>exact token absent. nearest: `#FFED00 / #FFD400 / #FFD502`</div>
+        </div>
+        <div class="table__row">
+          <div><code>#006DB7</code></div>
+          <div class="verify-na">N/A</div>
+          <div><code>N/A</code></div>
+          <div>exact token absent. nearest: `--ds-color-brand-bright-blue: #006CB7`</div>
+        </div>
+      </div>
+
+      <div class="file-list">
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/1bc34d511a435e5f.css</code><div class="file-size">216321 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/1bc34d511a435e5f.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/d80a510ada61d8f7.css</code><div class="file-size">21959 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/d80a510ada61d8f7.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/476653c009098383.css</code><div class="file-size">20678 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/476653c009098383.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/aa6fcd107f606ec8.css</code><div class="file-size">12649 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/aa6fcd107f606ec8.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/c1bc796e3fb4a2d5.css</code><div class="file-size">12430 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/c1bc796e3fb4a2d5.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/43341d25485cc380.css</code><div class="file-size">12107 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/43341d25485cc380.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/c614d264da0c42e3.css</code><div class="file-size">8629 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/c614d264da0c42e3.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/98c752df3e9c3ab6.css</code><div class="file-size">2247 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/98c752df3e9c3ab6.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/1331829dd8dc9072.css</code><div class="file-size">1065 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/1331829dd8dc9072.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/7e5af1acad2f2c5e.css</code><div class="file-size">970 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/7e5af1acad2f2c5e.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/ef07c4b2488ac61d.css</code><div class="file-size">584 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/ef07c4b2488ac61d.css">Copy URL</button></div>
+        <div class="file-item"><code>https://www.lego.com/_next/static/css/b9fbca678ed9d6f1.css</code><div class="file-size">130 B</div><button class="copy-btn" data-copy="https://www.lego.com/_next/static/css/b9fbca678ed9d6f1.css">Copy URL</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="typography">
+      <div class="section__eyebrow">02. Typography</div>
+      <h2 class="section__title">기본 UI는 Cera Pro, 브랜드 모드는 Typewell</h2>
+      <p class="section__lede">현재 global CSS는 `Cera Pro`를 일반 UI 폰트로 쓰고, 브랜드 모드에서만 `LEGO Typewell`을 토큰에 올린다. display/heading scale도 대부분 `700` weight 중심이다.</p>
+
+      <div class="font-grid">
+        <div class="card">
+          <h3>Cera Pro</h3>
+          <p>기본 UI font. `100 / 400 / 500 / 700 / 900`와 italic 변형이 self-hosted `woff2`로 로드된다.</p>
+        </div>
+        <div class="card">
+          <h3>LEGO Typewell</h3>
+          <p>`[data-mode="brand"]`에서 `--ds-font-font-family`를 대체한다. 일반 UI가 아니라 브랜드성 headline 레이어용이다.</p>
+        </div>
+        <div class="card">
+          <h3>Noto Sans KR / JP / SC</h3>
+          <p>`html[lang="ko"]`, `ja`, `zh`에서 locale override로 들어간다. 지역별 폰트 분기가 전역 토큰에 내장되어 있다.</p>
+        </div>
+      </div>
+
+      <div class="type-table" style="margin-top:18px;">
+        <div class="type-header">
+          <div class="type-head">Token</div>
+          <div class="type-head">Size</div>
+          <div class="type-head">Weight</div>
+          <div class="type-head">LH</div>
+          <div class="type-head">Tracking</div>
+          <div class="type-head">Usage</div>
+        </div>
+        <div class="type-row"><div><code>display-lg</code></div><div><code>clamp(3.875rem, 1.08163rem + 11.9184vi, 13rem)</code></div><div>700</div><div>1.15</div><div>-0.02em</div><div>대형 hero</div></div>
+        <div class="type-row"><div><code>display-sm</code></div><div><code>clamp(3.1875rem, 1.3125rem + 8vi, 9.3125rem)</code></div><div>700</div><div>1.15</div><div>-0.02em</div><div>브랜드 headline</div></div>
+        <div class="type-row"><div><code>heading-6xl</code></div><div><code>clamp(2.5rem, 1.4477rem + 4.4898vi, 5.9375rem)</code></div><div>700</div><div>1.15</div><div>-0.01em</div><div>섹션 hero</div></div>
+        <div class="type-row"><div><code>heading-3xl</code></div><div><code>clamp(1.75rem, 1.34821rem + 1.71429vi, 3.0625rem)</code></div><div>700</div><div>1.35</div><div>0</div><div>대형 section title</div></div>
+        <div class="type-row"><div><code>heading-md</code></div><div><code>clamp(1.125rem, 1.08674rem + 0.163265vi, 1.25rem)</code></div><div>700</div><div>1.5</div><div>0</div><div>작은 heading</div></div>
+        <div class="type-row"><div><code>body-md</code></div><div><code>1rem</code></div><div>400 / 500 / 700</div><div>1.5</div><div>0</div><div>기본 body</div></div>
+        <div class="type-row"><div><code>body-sm</code></div><div><code>0.875rem</code></div><div>400 / 500 / 700</div><div>1.62</div><div>0.01em</div><div>메타</div></div>
+        <div class="type-row"><div><code>label-xs</code></div><div><code>0.75rem</code></div><div>400 / 500 / 700</div><div>1.75</div><div>0.01em</div><div>micro label</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="colors">
+      <div class="section__eyebrow">03. Colors</div>
+      <h2 class="section__title">요청값 검증과 실제 토큰 팔레트</h2>
+      <p class="section__lede">이번 수집의 핵심은 "LEGO라서 노랑은 `#FFCF00`, 파랑은 `#006DB7`일 것" 같은 관성적 가정을 지우는 데 있다. exact match가 없는 값은 그대로 `N/A`로 두고, 실제 CSS 토큰만 노출한다.</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="logo">Logo</button>
+        <button class="filter-btn" data-filter="ui">UI Action</button>
+        <button class="filter-btn" data-filter="neutral">Neutral</button>
+        <button class="filter-btn" data-filter="semantic">Semantic</button>
+      </div>
+
+      <div class="swatch-grid">
+        <article class="swatch" data-group="logo">
+          <div class="swatch__color" style="background:#e3000b;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-brand-logo-corporate-red</div>
+            <div class="swatch__hex">#E3000B</div>
+            <div class="swatch__use">exact logo red</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#E3000B">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="logo">
+          <div class="swatch__color" style="background:#ffed00;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-brand-logo-yellow</div>
+            <div class="swatch__hex">#FFED00</div>
+            <div class="swatch__use">closest logo yellow, not `#FFCF00`</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#FFED00">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="logo">
+          <div class="swatch__color" style="background:#006cb7;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-brand-bright-blue</div>
+            <div class="swatch__hex">#006CB7</div>
+            <div class="swatch__use">closest brand blue, not `#006DB7`</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#006CB7">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="logo">
+          <div class="swatch__color" style="background:#ffd400;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-brand-bright-yellow</div>
+            <div class="swatch__hex">#FFD400</div>
+            <div class="swatch__use">brand palette yellow</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#FFD400">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="ui">
+          <div class="swatch__color" style="background:#005ad2;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-interactive-primary-enabled</div>
+            <div class="swatch__hex">#005AD2</div>
+            <div class="swatch__use">default button / link</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#005AD2">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="ui">
+          <div class="swatch__color" style="background:#0045b7;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-interactive-primary-hovered</div>
+            <div class="swatch__hex">#0045B7</div>
+            <div class="swatch__use">primary hover</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#0045B7">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="ui">
+          <div class="swatch__color" style="background:#011c58;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-interactive-primary-pressed</div>
+            <div class="swatch__hex">#011C58</div>
+            <div class="swatch__use">primary pressed</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#011C58">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="ui">
+          <div class="swatch__color" style="background:#ffd502;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-interactive-brand-enabled</div>
+            <div class="swatch__hex">#FFD502</div>
+            <div class="swatch__use">brand accent action</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#FFD502">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="ui">
+          <div class="swatch__color" style="background:#fac400;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-interactive-brand-hovered</div>
+            <div class="swatch__hex">#FAC400</div>
+            <div class="swatch__use">yellow hover</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#FAC400">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="neutral">
+          <div class="swatch__color" style="background:#ffffff;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-surface-background-base-default</div>
+            <div class="swatch__hex">#FFFFFF</div>
+            <div class="swatch__use">page base</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#FFFFFF">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="neutral">
+          <div class="swatch__color" style="background:#f7f7f7;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-surface-background-base-layer-1</div>
+            <div class="swatch__hex">#F7F7F7</div>
+            <div class="swatch__use">subdued layer</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#F7F7F7">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="neutral">
+          <div class="swatch__color" style="background:#f2f2f2;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-surface-background-base-layer-2</div>
+            <div class="swatch__hex">#F2F2F2</div>
+            <div class="swatch__use">muted layer</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#F2F2F2">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="semantic">
+          <div class="swatch__color" style="background:#141414;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-content-default</div>
+            <div class="swatch__hex">#141414</div>
+            <div class="swatch__use">body text</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#141414">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="semantic">
+          <div class="swatch__color" style="background:#636363;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-content-subtle</div>
+            <div class="swatch__hex">#636363</div>
+            <div class="swatch__use">secondary text</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#636363">Copy Hex</button></div>
+          </div>
+        </article>
+
+        <article class="swatch" data-group="semantic">
+          <div class="swatch__color" style="background:#b0b0b0;"></div>
+          <div class="swatch__meta">
+            <div class="swatch__token">--ds-color-stroke-default</div>
+            <div class="swatch__hex">#B0B0B0</div>
+            <div class="swatch__use">default border</div>
+            <div class="swatch__actions"><button class="copy-btn" data-copy="#B0B0B0">Copy Hex</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="tokens">
+      <div class="section__eyebrow">04. Tokens</div>
+      <h2 class="section__title">8pt grid가 아니라 11px부터 시작하는 비정형 rhythm</h2>
+      <p class="section__lede">spacing, radius, shadow, breakpoints까지 전부 `--ds-*`로 정리되어 있지만, 값은 흔한 SaaS 템플릿보다 훨씬 LEGO 특유의 리듬을 가진다.</p>
+
+      <div class="mini-grid">
+        <div class="card">
+          <h3>Spacing Insight</h3>
+          <p>`11 / 18 / 22 / 25 / 29 / 43 / 50 / 58 / 66 / 86 / 100px`처럼 비등간격 scale. 8pt로 재정규화하면 LEGO의 rhythm이 사라진다.</p>
+        </div>
+        <div class="card">
+          <h3>Radius Insight</h3>
+          <p>buttons는 `999px` pill, cards는 `8 / 12 / 16px` 계열. 화면 전체가 둥글기보다 역할별로 반경이 분리된다.</p>
+        </div>
+        <div class="card">
+          <h3>Container</h3>
+          <p>`.Layout_layout__7aSvA`가 `max-width: 100em`을 쓰므로 최대 콘텐츠 폭은 `1600px`다.</p>
+        </div>
+        <div class="card">
+          <h3>Motion Insight</h3>
+          <p>전역 애니메이션보다 컴포넌트별 timing token 사용. `.25s linear`, `.3s`, `.4s`, `.5s`가 자주 보인다.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <div class="sidebar__label">Spacing Scale</div>
+        <div class="space-table">
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-100</div><div class="space-row__value">11px</div><div class="space-row__bar" style="width:11px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-150</div><div class="space-row__value">18px</div><div class="space-row__bar" style="width:18px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-200</div><div class="space-row__value">22px</div><div class="space-row__bar" style="width:22px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-250</div><div class="space-row__value">25px</div><div class="space-row__bar" style="width:25px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-300</div><div class="space-row__value">29px</div><div class="space-row__bar" style="width:29px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-400</div><div class="space-row__value">43px</div><div class="space-row__bar" style="width:43px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-500</div><div class="space-row__value">50px</div><div class="space-row__bar" style="width:50px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-600</div><div class="space-row__value">58px</div><div class="space-row__bar" style="width:58px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-700</div><div class="space-row__value">66px</div><div class="space-row__bar" style="width:66px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-800</div><div class="space-row__value">86px</div><div class="space-row__bar" style="width:86px;"></div></div>
+          <div class="space-row"><div class="space-row__token">--ds-layout-spacing-1000</div><div class="space-row__value">100px</div><div class="space-row__bar" style="width:100px;"></div></div>
+        </div>
+      </div>
+
+      <div class="mini-grid" style="margin-top:18px;">
+        <div class="card">
+          <div class="sidebar__label">Radius 4px</div>
+          <div class="radius-box" style="border-radius:4px;"></div>
+        </div>
+        <div class="card">
+          <div class="sidebar__label">Radius 8px</div>
+          <div class="radius-box" style="border-radius:8px;"></div>
+        </div>
+        <div class="card">
+          <div class="sidebar__label">Radius 16px</div>
+          <div class="radius-box" style="border-radius:16px;"></div>
+        </div>
+        <div class="card">
+          <div class="sidebar__label">Radius 999px</div>
+          <div class="radius-box" style="border-radius:999px;"></div>
+        </div>
+      </div>
+
+      <div class="shadow-grid" style="margin-top:18px;">
+        <div class="shadow-card">
+          <div class="shadow-card__demo" style="box-shadow:0 1px 3px 0 #0003, 0 1px 2px -1px #00000052;"></div>
+          <div class="shadow-card__name">xs</div>
+          <div class="shadow-card__value">0 1px 3px 0 #0003, 0 1px 2px -1px #00000052</div>
+        </div>
+        <div class="shadow-card">
+          <div class="shadow-card__demo" style="box-shadow:0 3px 6px 0 #0003, 0 2px 4px -2px #00000052;"></div>
+          <div class="shadow-card__name">sm</div>
+          <div class="shadow-card__value">0 3px 6px 0 #0003, 0 2px 4px -2px #00000052</div>
+        </div>
+        <div class="shadow-card">
+          <div class="shadow-card__demo" style="box-shadow:0 6px 12px 1px #0003, 0 4px 8px -3px #00000052;"></div>
+          <div class="shadow-card__name">md</div>
+          <div class="shadow-card__value">0 6px 12px 1px #0003, 0 4px 8px -3px #00000052</div>
+        </div>
+        <div class="shadow-card">
+          <div class="shadow-card__demo" style="box-shadow:0 12px 24px 0 #0003, 0 8px 16px 0 #00000052;"></div>
+          <div class="shadow-card__name">lg</div>
+          <div class="shadow-card__value">0 12px 24px 0 #0003, 0 8px 16px 0 #00000052</div>
+        </div>
+        <div class="shadow-card">
+          <div class="shadow-card__demo" style="box-shadow:0 16px 40px 4px #0003, 0 12px 24px 0 #00000052;"></div>
+          <div class="shadow-card__name">xl</div>
+          <div class="shadow-card__value">0 16px 40px 4px #0003, 0 12px 24px 0 #00000052</div>
+        </div>
+      </div>
+
+      <div class="breakpoints" style="margin-top:18px;">
+        <div class="breakpoint-card"><div class="breakpoint-card__token">--ds-breakpoint-xs</div><div class="breakpoint-card__value">23.4375em</div><div class="breakpoint-card__px">375px</div></div>
+        <div class="breakpoint-card"><div class="breakpoint-card__token">--ds-breakpoint-sm</div><div class="breakpoint-card__value">36.25em</div><div class="breakpoint-card__px">580px</div></div>
+        <div class="breakpoint-card"><div class="breakpoint-card__token">--ds-breakpoint-md</div><div class="breakpoint-card__value">56.25em</div><div class="breakpoint-card__px">900px</div></div>
+        <div class="breakpoint-card"><div class="breakpoint-card__token">--ds-breakpoint-lg</div><div class="breakpoint-card__value">75em</div><div class="breakpoint-card__px">1200px</div></div>
+        <div class="breakpoint-card"><div class="breakpoint-card__token">--ds-breakpoint-xl</div><div class="breakpoint-card__value">100em</div><div class="breakpoint-card__px">1600px</div></div>
+      </div>
+
+      <div class="motion-table" style="margin-top:18px;">
+        <div class="motion-header">
+          <div class="motion-head">Pattern</div>
+          <div class="motion-head">Value</div>
+          <div class="motion-head">Observed In</div>
+        </div>
+        <div class="motion-row"><div><code>height / transform</code></div><div><code>.25s linear</code></div><div>accordion / simple transforms</div></div>
+        <div class="motion-row"><div><code>menu show / hide</code></div><div><code>.3s</code></div><div>menu transitions</div></div>
+        <div class="motion-row"><div><code>toggle token</code></div><div><code>--_toggle-animation-duration: .4s</code></div><div>toggle / switch behavior</div></div>
+        <div class="motion-row"><div><code>tray token</code></div><div><code>--sk-tray-animation-speed: .5s</code></div><div>tray / drawer motion</div></div>
+        <div class="motion-row"><div><code>promo cycle</code></div><div><code>display 5s / slide-in .5s / slide-out .3s</code></div><div>rotating banners</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="components">
+      <div class="section__eyebrow">05. Components</div>
+      <h2 class="section__title">실제 클래스에서 읽은 컴포넌트 레시피</h2>
+      <p class="section__lede">DS utilities와 CSS Modules가 섞여 있으므로, 디자인을 따라가려면 토큰만이 아니라 대표 클래스 패턴도 같이 이해해야 한다.</p>
+
+      <div class="component-grid">
+        <article class="card component">
+          <h3>Primary Pill Button</h3>
+          <div class="component__demo"><div class="demo-button">Add to bag</div></div>
+          <div class="component__spec">
+            <div><code>.sk-button</code>는 background를 <code>--ds-color-action-primary-enabled</code>에서 받는다.</div>
+            <div><code>.sk-button--medium</code>는 height `60px`, 좌우 padding `22px`, font-size `1rem`.</div>
+            <div>즉 default CTA는 로고 레드가 아니라 블루 action token이다.</div>
+          </div>
+          <div class="code-block"><code>.sk-button {
+  background-color: var(--ds-color-action-primary-enabled);
+  border-radius: var(--ds-border-radius-round);
+  color: var(--ds-color-text-on-primary);
+}
+
+.sk-button--medium {
+  --_button-height: var(--ds-layout-size-500);
+  --_button-padding: var(--ds-layout-spacing-200);
+  font-size: 1rem;
+  font-weight: 500;
+}</code></div>
+        </article>
+
+        <article class="card component">
+          <h3>Display / Heading Utilities</h3>
+          <div class="component__demo"><div class="demo-heading">Build your own headline</div></div>
+          <div class="component__spec">
+            <div><code>.display-*</code>, <code>.heading-*</code>는 모두 <code>font-weight: 700</code> 계열이다.</div>
+            <div>사이즈는 모두 <code>--ds-screen-text-font-size-*</code> 토큰에서 가져온다.</div>
+            <div>기본 폰트는 locale / mode에 따라 <code>--ds-font-font-family</code>가 바뀐다.</div>
+          </div>
+          <div class="code-block"><code>.display-sm,
+.display-md,
+.display-lg,
+.heading-sm,
+.heading-md,
+.heading-lg,
+.heading-xl,
+.heading-2xl,
+.heading-3xl,
+.heading-4xl,
+.heading-5xl,
+.heading-6xl {
+  font-family: var(--ds-font-font-family);
+  font-weight: 700;
+}</code></div>
+        </article>
+
+        <article class="card component">
+          <h3>Content Card Shell</h3>
+          <div class="component__demo">
+            <div class="demo-card">
+              <div class="mono">ContentCard</div>
+              <div style="font-size:22px;font-weight:700;line-height:1.2;">A flexible editorial card</div>
+              <div style="color:#636363;font-size:14px;">`gap: var(--ds-spacing-xs)`와 `max-width: 756px`가 현재 card shell의 기본 rhythm이다.</div>
+            </div>
+          </div>
+          <div class="component__spec">
+            <div>표준 card shell은 세로 flex + `gap: 22px` 구조다.</div>
+            <div>editorial variant는 padding이 breakpoint에 따라 확장된다.</div>
+            <div>radius보다 spacing과 surface hierarchy가 시각 구분에 더 중요하다.</div>
+          </div>
+          <div class="code-block"><code>.ContentCard_contentCard__RaobR.ContentCard_standard__WGdOH {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-xs);
+  max-width: 756px;
+}</code></div>
+        </article>
+
+        <article class="card component">
+          <h3>Brand Accent Chip</h3>
+          <div class="component__demo"><div class="demo-chip">Ages 8+</div></div>
+          <div class="component__spec">
+            <div>노랑은 exact `#FFCF00`이 아니라 `#FFD502` 축을 쓴다.</div>
+            <div>배지 / promotional accent에 잘 맞고, red 전체 도배보다 LEGO답다.</div>
+            <div>hover는 `#FAC400`, pressed는 `#EF9F00`.</div>
+          </div>
+          <div class="code-block"><code>:root {
+  --lego-ui-brand: #FFD502;
+  --lego-ui-brand-hover: #FAC400;
+  --lego-ui-brand-pressed: #EF9F00;
+}</code></div>
+        </article>
+      </div>
+
+      <div class="code-panel" style="margin-top:18px;">
+        <div class="tabs">
+          <button class="tab is-active" data-tab="css">Drop-in CSS</button>
+          <button class="tab" data-tab="tailwind">Tailwind</button>
+        </div>
+        <div class="tab-panel is-active" data-panel="css">
+<pre><code>:root {
+  --lego-logo-red: #E3000B;
+  --lego-logo-yellow: #FFED00;
+  --lego-brand-blue: #006CB7;
+
+  --lego-ui-primary: #005AD2;
+  --lego-ui-primary-hover: #0045B7;
+  --lego-ui-primary-pressed: #011C58;
+
+  --lego-ui-brand: #FFD502;
+  --lego-ui-brand-hover: #FAC400;
+  --lego-ui-brand-pressed: #EF9F00;
+
+  --lego-surface-base: #FFFFFF;
+  --lego-surface-subdued: #F7F7F7;
+  --lego-surface-muted: #F2F2F2;
+  --lego-text-default: #141414;
+  --lego-text-subtle: #636363;
+  --lego-stroke-default: #B0B0B0;
+  --lego-stroke-subtle: #CBCBCB;
+
+  --lego-space-3xs: 11px;
+  --lego-space-2xs: 18px;
+  --lego-space-xs: 22px;
+  --lego-space-sm: 25px;
+  --lego-space-md: 29px;
+  --lego-space-lg: 43px;
+
+  --lego-radius-sm: 4px;
+  --lego-radius-md: 8px;
+  --lego-radius-lg: 16px;
+  --lego-radius-pill: 999px;
+}</code></pre>
+        </div>
+        <div class="tab-panel" data-panel="tailwind">
+<pre><code>export default {
+  theme: {
+    extend: {
+      colors: {
+        lego: {
+          logoRed: "#E3000B",
+          logoYellow: "#FFED00",
+          brandBlue: "#006CB7",
+          primary: "#005AD2",
+          primaryHover: "#0045B7",
+          primaryPressed: "#011C58",
+          accent: "#FFD502",
+          accentHover: "#FAC400",
+          accentPressed: "#EF9F00",
+          surface: "#FFFFFF",
+          subdued: "#F7F7F7",
+          muted: "#F2F2F2",
+          text: "#141414",
+          subtle: "#636363",
+          stroke: "#B0B0B0",
+          strokeSubtle: "#CBCBCB",
+        },
+      },
+      fontFamily: {
+        sans: ['"Cera Pro"', "sans-serif"],
+        display: ['"LEGO Typewell"', '"Cera Pro"', "sans-serif"],
+      },
+      spacing: {
+        "lego-3xs": "11px",
+        "lego-2xs": "18px",
+        "lego-xs": "22px",
+        "lego-sm": "25px",
+        "lego-md": "29px",
+        "lego-lg": "43px",
+      },
+      borderRadius: {
+        lego: "8px",
+        "lego-lg": "16px",
+        "lego-pill": "999px",
+      },
+    },
+  },
+};</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="voice">
+      <div class="section__eyebrow">06. Voice + Rules</div>
+      <h2 class="section__title">카피는 분류를 우선하고, 시각은 구조적 플레이를 만든다</h2>
+      <p class="section__lede">HTML에서 보이는 텍스트도 브랜드 감성보다 탐색 정보에 더 집중한다. tone은 활기차지만 문장은 차분한 commerce taxonomy다.</p>
+
+      <div class="voice-grid">
+        <article class="voice-card">
+          <div class="voice-card__label">Navigation Verbs</div>
+          <div class="voice-card__title">Shop / Discover / Help</div>
+          <div class="voice-card__body">행동 유도는 짧고 직접적이다. 슬로건 대신 탐색 가능한 메뉴 구조를 우선한다.</div>
+          <div class="voice-card__example">"Shop" · "Discover" · "Help"</div>
+        </article>
+        <article class="voice-card">
+          <div class="voice-card__label">Taxonomy First</div>
+          <div class="voice-card__title">theme, age, price, interests</div>
+          <div class="voice-card__body">카피의 역할은 감정 자극보다 분류다. 사용자는 카테고리와 필터를 빠르게 읽어야 한다.</div>
+          <div class="voice-card__example">"Sets by theme" · "Age" · "Price ranges" · "Interests"</div>
+        </article>
+        <article class="voice-card">
+          <div class="voice-card__label">Explicit Qualifiers</div>
+          <div class="voice-card__title">나이와 가격을 숨기지 않는다</div>
+          <div class="voice-card__body">`1.5+`, `18+`, `Under $25`처럼 선택 판단에 필요한 qualifiers를 노출한다.</div>
+          <div class="voice-card__example">"1.5+" · "18+" · "Under $25" · "Over $100"</div>
+        </article>
+        <article class="voice-card">
+          <div class="voice-card__label">Trademark Discipline</div>
+          <div class="voice-card__title">파트너 브랜드명을 정확히 유지</div>
+          <div class="voice-card__body">라이선스 IP가 많아서 브랜드명 표기 규율이 강하다. 카피도 playful하되 naming은 엄격하다.</div>
+          <div class="voice-card__example">"LEGO® Animal Crossing™" · "Nike x LEGO® Collection"</div>
+        </article>
+      </div>
+
+      <div class="dosdonts">
+        <div class="dd dd--do">
+          <h3>Do</h3>
+          <ul>
+            <li>로고 레드와 기본 액션 블루를 분리한다.</li>
+            <li>기본 UI는 `Cera Pro`, 브랜드 display는 `LEGO Typewell`로 나눈다.</li>
+            <li>spacing은 `11 / 18 / 22 / 25 / 29 / 43...` 실제 scale을 유지한다.</li>
+            <li>surface는 `white / subdued / muted` 3층 구조로 정리한다.</li>
+            <li>buttons는 pill, cards는 `8~16px` 반경에서 관리한다.</li>
+          </ul>
+        </div>
+        <div class="dd dd--dont">
+          <h3>Don't</h3>
+          <ul>
+            <li>모든 CTA를 `#E3000B`로 통일하지 않는다.</li>
+            <li>CSS에 없는 `#FFCF00`, `#006DB7`를 사실처럼 채우지 않는다.</li>
+            <li>spacing을 8pt grid로 재정규화하지 않는다.</li>
+            <li>body까지 `LEGO Typewell`로 덮지 않는다.</li>
+            <li>dark theme를 기본 페이지 분위기로 오해하지 않는다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      `insane-design/lego` · CSS snapshot from <code>https://www.lego.com/en-us</code> · main bundle <code>/_next/static/css/1bc34d511a435e5f.css</code> · unique custom properties <code>1128</code>
+    </div>
+  </main>
+</div>
+
+<script>
+  const copyButtons = document.querySelectorAll('[data-copy]');
+  copyButtons.forEach((button) => {
+    button.addEventListener('click', async () => {
+      const original = button.textContent;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = 'Copied';
+      } catch (error) {
+        button.textContent = 'Failed';
+      }
+      setTimeout(() => {
+        button.textContent = original;
+      }, 1200);
+    });
+  });
+
+  const filterButtons = document.querySelectorAll('[data-filter]');
+  const swatches = document.querySelectorAll('.swatch');
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const group = button.dataset.filter;
+      filterButtons.forEach((item) => item.classList.toggle('is-active', item === button));
+      swatches.forEach((swatch) => {
+        const visible = group === 'all' || swatch.dataset.group === group;
+        swatch.classList.toggle('is-hidden', !visible);
+      });
+    });
+  });
+
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.tab;
+      tabs.forEach((item) => item.classList.toggle('is-active', item === tab));
+      panels.forEach((panel) => panel.classList.toggle('is-active', panel.dataset.panel === id));
+    });
+  });
+
+  const links = document.querySelectorAll('.nav a');
+  const sections = [...document.querySelectorAll('main [id]')];
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    links.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${visible.target.id}`));
+  }, { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] });
+  sections.forEach((section) => observer.observe(section));
+</script>
+</body>
+</html>

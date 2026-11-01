@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samsung Electronics — Design System Report</title>
+<style>
+  :root {
+    --brand:        #2189FF;
+    --brand-navy:   #1428A0;
+    --brand-link:   #006BEA;
+    --error:        #FA2337;
+    --fg:           #212425;
+    --fg-muted:     #707070;
+    --fg-subtle:    #8F8F8F;
+    --fg-disabled:  #B2B2B2;
+    --bg:           #ffffff;
+    --surface:      #F7F7F7;
+    --surface-alt:  #FAFAFA;
+    --border:       #D9D9D9;
+    --border-light: #EBEBEB;
+    --font-primary: 'Samsung Sharp Sans', 'SamsungOneKorean', Dotum, 'Apple SD Gothic Neo', -apple-system, Arial, sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-primary);
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.5;
+    font-size: 15px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px 80px; }
+  section { margin-bottom: 64px; }
+  h2.sec-title {
+    font-size: 28px; font-weight: 700; color: var(--fg);
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--brand);
+    margin-bottom: 32px;
+  }
+  h3.sub-title {
+    font-size: 13px; font-weight: 700; color: var(--fg-muted);
+    margin: 28px 0 14px; text-transform: uppercase; letter-spacing: .06em;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0a1628 0%, #1428A0 50%, #2189FF 100%);
+    color: #fff;
+    padding: 64px 48px;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    margin-bottom: 56px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 32px; flex-wrap: wrap;
+  }
+  .hero-left h1 { font-size: 40px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+  .hero-left .sub { font-size: 16px; opacity: .75; margin-bottom: 24px; }
+  .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px; padding: 6px 14px;
+    font-size: 13px; font-weight: 700;
+  }
+  .brand-pill {
+    background: #2189FF;
+    color: #fff;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .04em;
+    box-shadow: 0 8px 32px rgba(33,137,255,.45);
+    text-align: center;
+  }
+  .brand-pill .hex { font-size: 17px; margin-bottom: 4px; font-weight: 700; }
+  /* Color grid */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .swatch {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+    position: relative;
+    user-select: none;
+  }
+  .swatch:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.1); }
+  .swatch-color { height: 72px; }
+  .swatch-info { padding: 10px 12px; background: #fff; }
+  .swatch-hex { font-size: 13px; font-weight: 700; font-family: 'SF Mono', 'Menlo', monospace; color: var(--fg); margin-bottom: 2px; }
+  .swatch-name { font-size: 11px; color: var(--fg-muted); }
+  .swatch-count { font-size: 10px; color: var(--brand); font-weight: 700; }
+  .copied-toast {
+    position: absolute; inset: 0;
+    background: rgba(33,137,255,.85);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 13px;
+    opacity: 0; transition: opacity .2s;
+    border-radius: var(--radius-lg);
+    pointer-events: none;
+  }
+  .swatch.copied .copied-toast { opacity: 1; }
+  /* Token table */
+  .token-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .token-table th {
+    text-align: left; padding: 10px 16px;
+    background: var(--surface); color: var(--fg-muted);
+    font-size: 11px; text-transform: uppercase; letter-spacing: .06em;
+    font-weight: 700; border-bottom: 1px solid var(--border);
+  }
+  .token-table td { padding: 11px 16px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+  .token-table tr:last-child td { border-bottom: none; }
+  .token-table tr:hover td { background: var(--surface); }
+  .tk { font-family: 'SF Mono','Menlo',monospace; font-size: 13px; color: var(--brand); font-weight: 700; }
+  .tv { font-family: 'SF Mono','Menlo',monospace; font-size: 13px; color: var(--fg); }
+  .color-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); margin-right: 8px; vertical-align: middle; }
+  /* Typography */
+  .typo-row { display: flex; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--border-light); }
+  .typo-label { width: 160px; flex-shrink: 0; font-size: 12px; color: var(--fg-subtle); }
+  .typo-sample { flex: 1; color: var(--fg); }
+  .typo-meta { font-size: 11px; color: var(--fg-subtle); white-space: nowrap; }
+  /* Spacing */
+  .space-grid { display: flex; flex-direction: column; gap: 12px; }
+  .space-row { display: flex; align-items: center; gap: 16px; }
+  .space-label { width: 140px; font-size: 12px; color: var(--fg-muted); font-weight: 700; flex-shrink: 0; }
+  .space-bar { height: 24px; background: var(--brand); border-radius: 4px; opacity: .7; transition: opacity .15s; }
+  .space-bar:hover { opacity: 1; }
+  .space-val { font-size: 12px; color: var(--fg-subtle); font-family: monospace; }
+  /* Radius */
+  .radius-grid { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-end; }
+  .radius-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .radius-box { background: var(--brand); width: 64px; height: 64px; opacity: .8; }
+  .radius-label { font-size: 12px; color: var(--fg-muted); text-align: center; }
+  /* Components */
+  .component-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 20px; }
+  .btn-demo { padding: 12px 24px; border-radius: var(--radius-md); font-family: var(--font-primary); font-size: 14px; font-weight: 700; cursor: default; border: none; transition: opacity .15s; }
+  .btn-demo:hover { opacity: .85; }
+  .btn-primary { background: var(--brand); color: #fff; }
+  .btn-outline { background: transparent; color: var(--brand); border: 1.5px solid var(--brand); }
+  .btn-dark { background: var(--fg); color: #fff; }
+  .btn-error { background: var(--error); color: #fff; }
+  .card-demo { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; width: 220px; }
+  .card-img-ph { height: 120px; background: var(--surface); border-radius: var(--radius-md); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; color: var(--fg-subtle); font-size: 12px; }
+  .card-tag { font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--fg); }
+  .card-price { font-size: 18px; font-weight: 700; color: var(--fg); margin-bottom: 12px; }
+  .card-cta { background: var(--brand); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; display: inline-block; }
+  /* Carousel demo */
+  .carousel-demo { background: var(--surface); border-radius: var(--radius-lg); padding: 24px; display: flex; gap: 16px; overflow: hidden; }
+  .carousel-slide { flex-shrink: 0; width: 200px; background: #fff; border-radius: var(--radius-lg); padding: 16px; text-align: center; border: 1px solid var(--border); }
+  .carousel-product-img { height: 120px; background: linear-gradient(135deg, #F7F7F7, #EBEBEB); border-radius: var(--radius-md); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--fg-subtle); }
+  .carousel-slide-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .carousel-slide-price { font-size: 16px; font-weight: 700; color: var(--brand); }
+  /* DO/DON'T */
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .do-box, .dont-box { padding: 24px; border-radius: var(--radius-lg); }
+  .do-box { background: #f0fff4; border: 1.5px solid #22c55e; }
+  .dont-box { background: #fff0f0; border: 1.5px solid var(--error); }
+  .do-box h4 { color: #16a34a; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .dont-box h4 { color: var(--error); font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+  .do-box li, .dont-box li { font-size: 13px; color: var(--fg); margin-bottom: 8px; padding-left: 20px; position: relative; list-style: none; }
+  .do-box li::before { content: '\2713'; position: absolute; left: 0; color: #16a34a; font-weight: 700; }
+  .dont-box li::before { content: '\2717'; position: absolute; left: 0; color: var(--error); font-weight: 700; }
+  /* Provenance */
+  .prov-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .prov-table tr { border-bottom: 1px solid var(--border-light); }
+  .prov-table tr:last-child { border-bottom: none; }
+  .prov-table td { padding: 12px 0; color: var(--fg); }
+  .prov-table td:first-child { color: var(--fg-muted); width: 160px; font-weight: 700; font-size: 12px; }
+  .prov-table code { background: var(--surface); padding: 2px 8px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+  /* Sticky nav */
+  .sticky-nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-light); padding: 0 32px; }
+  .sticky-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; overflow-x: auto; }
+  .nav-link { padding: 16px 18px; font-size: 13px; font-weight: 700; color: var(--fg-muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s, border-color .15s; }
+  .nav-link:hover { color: var(--brand); border-bottom-color: var(--brand); }
+  .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .badge { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px 16px; font-size: 13px; font-weight: 700; }
+  .badge span { color: var(--brand); }
+  .tag { display: inline-block; background: rgba(33,137,255,.1); color: var(--brand); border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 700; margin: 2px; }
+  .tag-navy { background: rgba(20,40,160,.1); color: var(--brand-navy); }
+  .tag-gray { background: var(--surface); color: var(--fg-muted); }
+  @media (max-width: 768px) {
+    .hero { padding: 40px 24px; }
+    .hero-left h1 { font-size: 28px; }
+    .do-dont { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="sticky-nav">
+  <div class="sticky-nav-inner">
+    <a href="#overview" class="nav-link">개요</a>
+    <a href="#colors" class="nav-link">색상</a>
+    <a href="#tokens" class="nav-link">토큰</a>
+    <a href="#typography" class="nav-link">타이포그래피</a>
+    <a href="#spacing" class="nav-link">스페이싱</a>
+    <a href="#radius" class="nav-link">Radius</a>
+    <a href="#components" class="nav-link">컴포넌트</a>
+    <a href="#carousel" class="nav-link">Carousel</a>
+    <a href="#dodont" class="nav-link">DO/DON'T</a>
+    <a href="#provenance" class="nav-link">출처</a>
+  </div>
+</nav>
+
+<div class="hero" id="overview">
+  <div class="hero-left">
+    <h1>Samsung Electronics</h1>
+    <p class="sub">Design System Report · samsung.com/sec · 2026-04-23</p>
+    <div class="hero-meta">
+      <span class="chip">Schema 3.1</span>
+      <span class="chip">Consumer Electronics</span>
+      <span class="chip">Clean Tech Light</span>
+      <span class="chip">16개 CSS · 5.5MB</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="brand-pill">
+      <span class="hex">#2189FF</span>
+      <span>Samsung Blue</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="badge-row">
+    <div class="badge">Brand <span>#2189FF</span></div>
+    <div class="badge">Font <span>Samsung Sharp Sans</span></div>
+    <div class="badge">Radius <span>20px</span></div>
+    <div class="badge">Surface <span>#F7F7F7</span></div>
+    <div class="badge">Error <span>#FA2337</span></div>
+    <div class="badge">Tokens <span>30개</span></div>
+  </div>
+
+  <!-- Colors -->
+  <section id="colors">
+    <h2 class="sec-title">색상 시스템</h2>
+
+    <h3 class="sub-title">Brand Blue — 삼성 블루 (클릭하면 복사)</h3>
+    <div class="color-grid">
+      <div class="swatch" data-hex="#2189FF">
+        <div class="swatch-color" style="background:#2189FF"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#2189FF</div>
+          <div class="swatch-name">Samsung Blue ★</div>
+          <div class="swatch-count">574x · CTA, 링크, active</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#2188FF">
+        <div class="swatch-color" style="background:#2188FF"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#2188FF</div>
+          <div class="swatch-name">Brand Alt</div>
+          <div class="swatch-count">67x · 블루 variant</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#1428A0">
+        <div class="swatch-color" style="background:#1428A0"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#1428A0</div>
+          <div class="swatch-name">Deep Navy</div>
+          <div class="swatch-count">39x · dark accent</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#006BEA">
+        <div class="swatch-color" style="background:#006BEA"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#006BEA</div>
+          <div class="swatch-name">Brand Link</div>
+          <div class="swatch-count">14x · 링크 hover</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#0370FF">
+        <div class="swatch-color" style="background:#0370FF"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#0370FF</div>
+          <div class="swatch-name">Brand Dark</div>
+          <div class="swatch-count">13x · 블루 강조</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">중립 회색 (Gray Ramp)</h3>
+    <div class="color-grid">
+      <div class="swatch" data-hex="#212425">
+        <div class="swatch-color" style="background:#212425"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#212425</div>
+          <div class="swatch-name">Near-Black Text</div>
+          <div class="swatch-count">88x · 본문</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#313131">
+        <div class="swatch-color" style="background:#313131"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#313131</div>
+          <div class="swatch-name">Strong Text</div>
+          <div class="swatch-count">26x · 강조</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#707070">
+        <div class="swatch-color" style="background:#707070"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#707070</div>
+          <div class="swatch-name">Body Secondary ★</div>
+          <div class="swatch-count">1019x · 최다 중립</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#8F8F8F">
+        <div class="swatch-color" style="background:#8F8F8F"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#8F8F8F</div>
+          <div class="swatch-name">Text Muted</div>
+          <div class="swatch-count">98x · muted</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#B2B2B2">
+        <div class="swatch-color" style="background:#B2B2B2"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#B2B2B2</div>
+          <div class="swatch-name">Muted / Inactive</div>
+          <div class="swatch-count">214x · inactive</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#A6A6A6">
+        <div class="swatch-color" style="background:#A6A6A6"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#A6A6A6</div>
+          <div class="swatch-name">Disabled</div>
+          <div class="swatch-count">43x · disabled</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">서피스 / 배경 / 보더</h3>
+    <div class="color-grid">
+      <div class="swatch" data-hex="#D9D9D9">
+        <div class="swatch-color" style="background:#D9D9D9"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#D9D9D9</div>
+          <div class="swatch-name">Border ★</div>
+          <div class="swatch-count">449x · divider</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#EBEBEB">
+        <div class="swatch-color" style="background:#EBEBEB"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#EBEBEB</div>
+          <div class="swatch-name">Surface Border</div>
+          <div class="swatch-count">327x · subtle</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#F7F7F7">
+        <div class="swatch-color" style="background:#F7F7F7"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#F7F7F7</div>
+          <div class="swatch-name">Surface ★</div>
+          <div class="swatch-count">344x · 기본 bg</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#FAFAFA">
+        <div class="swatch-color" style="background:#FAFAFA"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#FAFAFA</div>
+          <div class="swatch-name">Near White</div>
+          <div class="swatch-count">98x · near white</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#ffffff">
+        <div class="swatch-color" style="background:#ffffff;border-bottom:1px solid #EBEBEB"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#FFFFFF</div>
+          <div class="swatch-name">Page Background</div>
+          <div class="swatch-count">기본값</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Semantic / Accent</h3>
+    <div class="color-grid">
+      <div class="swatch" data-hex="#FA2337">
+        <div class="swatch-color" style="background:#FA2337"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#FA2337</div>
+          <div class="swatch-name">Error Red</div>
+          <div class="swatch-count">54x · 오류, 할인</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+      <div class="swatch" data-hex="#000000">
+        <div class="swatch-color" style="background:#000000"></div>
+        <div class="swatch-info">
+          <div class="swatch-hex">#000000</div>
+          <div class="swatch-name">Pure Black</div>
+          <div class="swatch-count">24x · themeActive</div>
+        </div>
+        <div class="copied-toast">복사됨!</div>
+      </div>
+    </div>
+
+    <h3 class="sub-title">색상 빈도 순위 (실제 CSS)</h3>
+    <table class="token-table">
+      <thead><tr><th>순위</th><th>색상</th><th>Hex</th><th>빈도</th><th>용도</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span class="color-dot" style="background:#707070"></span></td><td class="tv">#707070</td><td>1019x</td><td>중립 gray — 본문 secondary</td></tr>
+        <tr><td>2</td><td><span class="color-dot" style="background:#2189FF"></span></td><td class="tv">#2189FF</td><td>574x</td><td>삼성 블루 ★ — CTA, 링크</td></tr>
+        <tr><td>3</td><td><span class="color-dot" style="background:#D9D9D9"></span></td><td class="tv">#D9D9D9</td><td>449x</td><td>border, divider</td></tr>
+        <tr><td>4</td><td><span class="color-dot" style="background:#F7F7F7"></span></td><td class="tv">#F7F7F7</td><td>344x</td><td>surface bg</td></tr>
+        <tr><td>5</td><td><span class="color-dot" style="background:#EBEBEB"></span></td><td class="tv">#EBEBEB</td><td>327x</td><td>surface border</td></tr>
+        <tr><td>6</td><td><span class="color-dot" style="background:#B2B2B2"></span></td><td class="tv">#B2B2B2</td><td>214x</td><td>muted / inactive</td></tr>
+        <tr><td>7</td><td><span class="color-dot" style="background:#DDDDDD"></span></td><td class="tv">#DDDDDD</td><td>118x</td><td>light border</td></tr>
+        <tr><td>8</td><td><span class="color-dot" style="background:#8F8F8F"></span></td><td class="tv">#8F8F8F</td><td>98x</td><td>text muted</td></tr>
+        <tr><td>9</td><td><span class="color-dot" style="background:#FAFAFA"></span></td><td class="tv">#FAFAFA</td><td>98x</td><td>near white surface</td></tr>
+        <tr><td>10</td><td><span class="color-dot" style="background:#212425"></span></td><td class="tv">#212425</td><td>88x</td><td>near-black text</td></tr>
+        <tr><td>11</td><td><span class="color-dot" style="background:#2188FF"></span></td><td class="tv">#2188FF</td><td>67x</td><td>brand blue variant</td></tr>
+        <tr><td>12</td><td><span class="color-dot" style="background:#FA2337"></span></td><td class="tv">#FA2337</td><td>54x</td><td>error / warning red</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Tokens -->
+  <section id="tokens">
+    <h2 class="sec-title">CSS 커스텀 프로퍼티 (전체 30개)</h2>
+
+    <h3 class="sub-title">Carousel 시스템 (--cpCarousel-*) — 13개</h3>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td class="tk">--cpCarousel-size-picture</td><td class="tv">312px</td><td>제품 이미지 영역 크기</td></tr>
+        <tr><td class="tk">--cpCarousel-title-component</td><td class="tv">40px</td><td>섹션 타이틀 폰트 크기</td></tr>
+        <tr><td class="tk">--cpCarousel-title-list</td><td class="tv">22px</td><td>리스트 항목 제목</td></tr>
+        <tr><td class="tk">--cpCarousel-title-sub</td><td class="tv">20px</td><td>서브 타이틀</td></tr>
+        <tr><td class="tk">--cpCarousel-title-minHeight</td><td class="tv">5.9925vw</td><td>타이틀 최소 높이 (유동)</td></tr>
+        <tr><td class="tk">--cpCarousel-fontsize-description</td><td class="tv">16px</td><td>제품 설명 폰트</td></tr>
+        <tr><td class="tk">--cpCarousel-fontsize-price</td><td class="tv">20px</td><td>가격 폰트</td></tr>
+        <tr><td class="tk">--cpCarousel-fontsize-flag</td><td class="tv">16px</td><td>플래그/배지 폰트</td></tr>
+        <tr><td class="tk">--cpCarousel-fontsize-date</td><td class="tv">12px</td><td>날짜/메타 폰트</td></tr>
+        <tr><td class="tk">--cpCarousel-gap-innr</td><td class="tv">60px</td><td>carousel 내부 좌우 여백</td></tr>
+        <tr><td class="tk">--cpCarousel-gap-swiper</td><td class="tv">1.9975vw</td><td>슬라이드 간격 (유동)</td></tr>
+        <tr><td class="tk">--cpCarousel-gap-price</td><td class="tv">8px</td><td>가격 요소 간격</td></tr>
+        <tr><td class="tk">--cpCarousel-gap-flag</td><td class="tv">16px</td><td>플래그 간격</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-title">Swiper.js 변수 — 5개</h3>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td class="tk">--swiper-navigation-color</td><td class="tv">#ffffff</td><td>carousel 화살표 색상</td></tr>
+        <tr><td class="tk">--swiper-navigation-size</td><td class="tv">44px</td><td>화살표 버튼 크기</td></tr>
+        <tr><td class="tk">--swiper-pagination-color</td><td class="tv">#ffffff</td><td>pagination dot 색상</td></tr>
+        <tr><td class="tk">--swiper-preloader-color</td><td class="tv">#fff</td><td>로딩 색상</td></tr>
+        <tr><td class="tk">--swiper-theme-color</td><td class="tv">#007aff</td><td>Swiper 기본 테마 색</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-title">GNB / UI 상태 변수 — 12개</h3>
+    <table class="token-table">
+      <thead><tr><th>Token</th><th>Value</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td class="tk">--gnb04-top</td><td class="tv">0</td><td>GNB sticky 위치 offset</td></tr>
+        <tr><td class="tk">--gnb04-rightmenu-top</td><td class="tv">0</td><td>우측 메뉴 top offset</td></tr>
+        <tr><td class="tk">--gnb04-utility-user-height</td><td class="tv">0</td><td>유틸리티 바 높이</td></tr>
+        <tr><td class="tk">--themeColorActive</td><td class="tv">#000</td><td>active 탭 색상</td></tr>
+        <tr><td class="tk">--themeColorinActive</td><td class="tv">#fff</td><td>inactive 탭 색상</td></tr>
+        <tr><td class="tk">--cateBgColor</td><td class="tv"><span class="color-dot" style="background:#f7f7f7"></span>#f7f7f7</td><td>카테고리 배경색</td></tr>
+        <tr><td class="tk">--l1-container-current-height</td><td class="tv">0</td><td>L1 nav 현재 높이</td></tr>
+        <tr><td class="tk">--underline</td><td class="tv">after</td><td>밑줄 pseudo 제어</td></tr>
+        <tr><td class="tk">--with-icon</td><td class="tv">after</td><td>아이콘 pseudo 제어</td></tr>
+        <tr><td class="tk">--active</td><td class="tv">last-of-type</td><td>active pseudo selector</td></tr>
+        <tr><td class="tk">--right</td><td class="tv">after</td><td>우측 pseudo 제어</td></tr>
+        <tr><td class="tk">--show</td><td class="tv">after</td><td>표시 pseudo 제어</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Typography -->
+  <section id="typography">
+    <h2 class="sec-title">타이포그래피</h2>
+    <div>
+      <div class="typo-row">
+        <div class="typo-label">component-title<br><small>--cpCarousel-title-component</small></div>
+        <div class="typo-sample" style="font-size:40px;font-weight:700;line-height:1.2">최신 Galaxy 제품</div>
+        <div class="typo-meta">40px / 700</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-label">list-title<br><small>--cpCarousel-title-list</small></div>
+        <div class="typo-sample" style="font-size:22px;font-weight:700">Galaxy S25 Ultra</div>
+        <div class="typo-meta">22px / 700</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-label">sub-title<br><small>--cpCarousel-title-sub</small></div>
+        <div class="typo-sample" style="font-size:20px;font-weight:700">AI 카메라 신기능 체험</div>
+        <div class="typo-meta">20px / 700</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-label">price<br><small>--cpCarousel-fontsize-price</small></div>
+        <div class="typo-sample" style="font-size:20px;font-weight:700">&#8361;1,290,000</div>
+        <div class="typo-meta">20px / 700</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-label">description<br><small>--cpCarousel-fontsize-description</small></div>
+        <div class="typo-sample" style="font-size:16px;font-weight:400;color:#707070">삼성의 최신 AI 기능으로 사진을 더욱 생동감 있게 담아보세요.</div>
+        <div class="typo-meta">16px / 400</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-label">flag<br><small>--cpCarousel-fontsize-flag</small></div>
+        <div class="typo-sample" style="font-size:16px;font-weight:700;color:#2189FF">신상품</div>
+        <div class="typo-meta">16px / 700</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-label">date<br><small>--cpCarousel-fontsize-date</small></div>
+        <div class="typo-sample" style="font-size:12px;font-weight:400;color:#8F8F8F">2026-04-23</div>
+        <div class="typo-meta">12px / 400</div>
+      </div>
+    </div>
+    <h3 class="sub-title">폰트 스택</h3>
+    <table class="token-table">
+      <thead><tr><th>역할</th><th>Stack</th></tr></thead>
+      <tbody>
+        <tr><td>Primary (영문+한국어)</td><td class="tv">'Samsung Sharp Sans', 'SamsungOneKorean', Dotum, 'Apple SD Gothic Neo', Arial, sans-serif</td></tr>
+        <tr><td>Korean UI</td><td class="tv">'SamsungOneKorean', dotum, sans-serif</td></tr>
+        <tr><td>대체 (오픈소스)</td><td class="tv">Inter / Pretendard (영문), Noto Sans KR (한국어)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Spacing -->
+  <section id="spacing">
+    <h2 class="sec-title">스페이싱 시스템</h2>
+    <div class="space-grid">
+      <div class="space-row">
+        <div class="space-label">xs / 4px</div>
+        <div class="space-bar" style="width:4px"></div>
+        <div class="space-val">4px</div>
+      </div>
+      <div class="space-row">
+        <div class="space-label">gap-price / 8px</div>
+        <div class="space-bar" style="width:8px"></div>
+        <div class="space-val">--cpCarousel-gap-price: 8px</div>
+      </div>
+      <div class="space-row">
+        <div class="space-label">sm / 12px</div>
+        <div class="space-bar" style="width:12px"></div>
+        <div class="space-val">12px</div>
+      </div>
+      <div class="space-row">
+        <div class="space-label">gap-flag / 16px</div>
+        <div class="space-bar" style="width:16px"></div>
+        <div class="space-val">--cpCarousel-gap-flag: 16px</div>
+      </div>
+      <div class="space-row">
+        <div class="space-label">md / 24px ★</div>
+        <div class="space-bar" style="width:24px"></div>
+        <div class="space-val">24px — 가장 많이 쓰임 (194x)</div>
+      </div>
+      <div class="space-row">
+        <div class="space-label">lg / 36px</div>
+        <div class="space-bar" style="width:36px"></div>
+        <div class="space-val">36px</div>
+      </div>
+      <div class="space-row">
+        <div class="space-label">gap-innr / 60px</div>
+        <div class="space-bar" style="width:60px"></div>
+        <div class="space-val">--cpCarousel-gap-innr: 60px</div>
+      </div>
+      <div class="space-row">
+        <div class="space-label">gap-swiper / vw</div>
+        <div class="space-bar" style="width:1.9975vw;min-width:20px;background:#1428A0"></div>
+        <div class="space-val">--cpCarousel-gap-swiper: 1.9975vw (유동)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Radius -->
+  <section id="radius">
+    <h2 class="sec-title">Border Radius</h2>
+    <div class="radius-grid">
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:0"></div>
+        <div class="radius-label">0<br><small>풀블리드 이미지</small><br><span class="tag tag-gray">188x</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:6px"></div>
+        <div class="radius-label">6px<br><small>소형 요소</small><br><span class="tag tag-gray">84x</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:8px"></div>
+        <div class="radius-label">8px<br><small>중간 요소</small><br><span class="tag tag-gray">68x</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:10px"></div>
+        <div class="radius-label">10px<br><small>버튼, 입력창</small><br><span class="tag">315x</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:1.3889vw"></div>
+        <div class="radius-label">1.3889vw<br><small>유동 radius</small><br><span class="tag tag-gray">189x</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:20px"></div>
+        <div class="radius-label">20px ★<br><small>카드 주력</small><br><span class="tag">408x</span></div>
+      </div>
+      <div class="radius-item">
+        <div class="radius-box" style="border-radius:50%;width:64px;height:64px"></div>
+        <div class="radius-label">50%<br><small>아이콘 버튼</small><br><span class="tag tag-gray">216x</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components -->
+  <section id="components">
+    <h2 class="sec-title">컴포넌트 프리뷰</h2>
+    <h3 class="sub-title">버튼 시스템</h3>
+    <div class="component-row">
+      <button class="btn-demo btn-primary">구매하기</button>
+      <button class="btn-demo btn-outline">더 알아보기</button>
+      <button class="btn-demo btn-dark">색상 선택</button>
+      <button class="btn-demo btn-error">품절</button>
+    </div>
+    <h3 class="sub-title">제품 카드</h3>
+    <div class="component-row">
+      <div class="card-demo">
+        <div class="card-img-ph">제품 이미지 312px</div>
+        <div class="card-tag">신상품</div>
+        <div class="card-title">Galaxy S25 Ultra</div>
+        <div class="card-price">&#8361;1,629,000</div>
+        <span class="card-cta">구매하기</span>
+      </div>
+      <div class="card-demo" style="background:#F7F7F7">
+        <div class="card-img-ph">제품 이미지</div>
+        <div class="card-tag" style="color:#1428A0">베스트셀러</div>
+        <div class="card-title">Galaxy Tab S10 FE</div>
+        <div class="card-price">&#8361;629,000</div>
+        <span class="card-cta" style="background:#212425">자세히 보기</span>
+      </div>
+    </div>
+    <h3 class="sub-title">입력 / 검색</h3>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <input type="text" placeholder="제품 검색..." style="height:44px;padding:0 16px;border:1px solid #D9D9D9;border-radius:10px;font-family:var(--font-primary);font-size:14px;color:#212425;background:#fff;outline:none;width:240px">
+      <input type="text" placeholder="포커스 상태" style="height:44px;padding:0 16px;border:2px solid #2189FF;border-radius:10px;font-family:var(--font-primary);font-size:14px;color:#212425;background:#fff;outline:none;width:240px;box-shadow:0 0 0 3px rgba(33,137,255,.15)">
+    </div>
+  </section>
+
+  <!-- Carousel -->
+  <section id="carousel">
+    <h2 class="sec-title">Carousel 시스템 프리뷰</h2>
+    <p style="color:#707070;font-size:14px;margin-bottom:20px">--cpCarousel-* 13개 토큰으로 통제 · Swiper.js 기반</p>
+    <div class="carousel-demo">
+      <div class="carousel-slide">
+        <div class="carousel-product-img">312px</div>
+        <div class="carousel-slide-title">Galaxy S25 Ultra</div>
+        <div class="carousel-slide-price">&#8361;1,629,000</div>
+      </div>
+      <div class="carousel-slide">
+        <div class="carousel-product-img">312px</div>
+        <div class="carousel-slide-title">Galaxy Z Fold 7</div>
+        <div class="carousel-slide-price">&#8361;2,099,000</div>
+      </div>
+      <div class="carousel-slide">
+        <div class="carousel-product-img">312px</div>
+        <div class="carousel-slide-title">Galaxy Buds 3 Pro</div>
+        <div class="carousel-slide-price">&#8361;259,000</div>
+      </div>
+    </div>
+    <div style="margin-top:24px;padding:20px;background:#F7F7F7;border-radius:20px">
+      <div style="font-size:12px;font-weight:700;color:#707070;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em">Carousel 토큰 요약</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span class="tag">size-picture: 312px</span>
+        <span class="tag">title: 40px</span>
+        <span class="tag">list: 22px</span>
+        <span class="tag">price: 20px</span>
+        <span class="tag">gap-innr: 60px</span>
+        <span class="tag tag-navy">gap-swiper: 1.9975vw</span>
+        <span class="tag tag-gray">swiper-nav: #fff / 44px</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DO/DON'T -->
+  <section id="dodont">
+    <h2 class="sec-title">DO / DON'T</h2>
+    <div class="do-dont">
+      <div class="do-box">
+        <h4>DO — 이렇게 하세요</h4>
+        <ul>
+          <li>배경은 #ffffff 또는 #F7F7F7 — 제품 이미지가 주인공</li>
+          <li>브랜드 블루 #2189FF는 CTA 버튼, 링크, active badge에만</li>
+          <li>카드 radius는 20px — 부드러운 소비자 친화 모서리</li>
+          <li>carousel은 --cpCarousel-* 토큰으로만 제어</li>
+          <li>vw 단위 사용 — 다양한 화면에서 일관 비율감</li>
+          <li>body text #707070 / heading #212425</li>
+          <li>버튼 height 44px — 터치 타겟 최소 기준</li>
+          <li>폰트 bold/700은 헤드라인과 가격에만</li>
+        </ul>
+      </div>
+      <div class="dont-box">
+        <h4>DON'T — 하지 마세요</h4>
+        <ul>
+          <li>#2189FF를 배경 면적으로 쓰지 말 것</li>
+          <li>에러 레드 #FA2337을 디자인 accent로 쓰지 말 것</li>
+          <li>radius를 0으로 모든 요소에 적용 금지</li>
+          <li>딥 네이비 #1428A0을 primary CTA에 쓰지 말 것</li>
+          <li>border-radius 100px 이상 사용 금지</li>
+          <li>중간 회색 #707070을 헤드라인 텍스트에 쓰지 말 것</li>
+          <li>Swiper 없이 --swiper-* 변수 단독 참조 금지</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drop-in CSS -->
+  <section id="dropin">
+    <h2 class="sec-title">Drop-in CSS</h2>
+    <p style="color:#707070;font-size:14px;margin-bottom:20px">루트 스타일시트에 복사해서 바로 사용하세요.</p>
+    <pre style="background:#0a1628;color:#e2e8f0;padding:28px;border-radius:20px;overflow-x:auto;font-size:13px;line-height:1.7;font-family:'SF Mono','Menlo',monospace"><code>/* Samsung Electronics — copy into your root stylesheet */
+:root {
+  /* Fonts */
+  --samsung-font-primary: 'Samsung Sharp Sans', 'SamsungOneKorean',
+    Dotum, 'Apple SD Gothic Neo', Arial, sans-serif;
+  --samsung-font-korean: 'SamsungOneKorean', dotum, sans-serif;
+
+  /* Brand Blue */
+  --samsung-brand:        #2189FF;   /* CTA, 링크, active ★ */
+  --samsung-brand-navy:   #1428A0;   /* dark accent */
+  --samsung-brand-link:   #006BEA;   /* 링크 hover */
+  --samsung-error:        #FA2337;   /* 오류, 경고 */
+
+  /* Text */
+  --samsung-fg:           #212425;   /* 본문 near-black */
+  --samsung-fg-muted:     #707070;   /* secondary — 1019x */
+  --samsung-fg-subtle:    #8F8F8F;   /* muted */
+  --samsung-fg-disabled:  #B2B2B2;   /* disabled */
+
+  /* Surfaces */
+  --samsung-bg:           #ffffff;
+  --samsung-surface:      #F7F7F7;   /* 기본 서피스 — 344x */
+  --samsung-surface-alt:  #FAFAFA;
+  --samsung-border:       #D9D9D9;   /* 보더 — 449x */
+  --samsung-border-light: #EBEBEB;   /* 서피스 보더 */
+
+  /* Carousel System */
+  --cpCarousel-size-picture:         312px;
+  --cpCarousel-title-component:      40px;
+  --cpCarousel-title-list:           22px;
+  --cpCarousel-title-sub:            20px;
+  --cpCarousel-title-minHeight:      5.9925vw;
+  --cpCarousel-fontsize-description: 16px;
+  --cpCarousel-fontsize-price:       20px;
+  --cpCarousel-fontsize-flag:        16px;
+  --cpCarousel-fontsize-date:        12px;
+  --cpCarousel-gap-innr:             60px;
+  --cpCarousel-gap-swiper:           1.9975vw;
+  --cpCarousel-gap-price:            8px;
+  --cpCarousel-gap-flag:             16px;
+
+  /* Radius */
+  --samsung-radius-sm:    6px;
+  --samsung-radius-md:    10px;    /* 버튼, 입력창 */
+  --samsung-radius-lg:    20px;    /* 카드 ★ */
+  --samsung-radius-full:  50%;
+
+  /* Spacing */
+  --samsung-space-xs:  4px;
+  --samsung-space-sm:  12px;
+  --samsung-space-md:  24px;   /* 최다 사용 194x */
+  --samsung-space-lg:  36px;
+  --samsung-space-xl:  60px;   /* carousel 내부 */
+}
+
+body {
+  font-family: var(--samsung-font-primary);
+  font-weight: 400;
+  color: var(--samsung-fg);
+  background: var(--samsung-bg);
+  line-height: 1.5;
+}
+
+/* CTA Primary */
+.btn-primary {
+  background: var(--samsung-brand);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--samsung-radius-md);
+  padding: 12px 24px;
+  font-family: var(--samsung-font-primary);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-primary:hover { opacity: 0.88; }
+
+/* Card */
+.product-card {
+  background: var(--samsung-bg);
+  border: 1px solid var(--samsung-border);
+  border-radius: var(--samsung-radius-lg);
+  padding: 20px;
+}
+.product-card .price {
+  font-size: var(--cpCarousel-fontsize-price);
+  font-weight: 700;
+  color: var(--samsung-fg);
+}
+
+/* Input */
+.input-base {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--samsung-border);
+  border-radius: var(--samsung-radius-md);
+  font-family: var(--samsung-font-primary);
+  font-size: 14px;
+  color: var(--samsung-fg);
+  background: var(--samsung-bg);
+  outline: none;
+}
+.input-base:focus {
+  border-color: var(--samsung-brand);
+  box-shadow: 0 0 0 3px rgba(33, 137, 255, 0.15);
+}</code></pre>
+  </section>
+
+  <!-- Provenance -->
+  <section id="provenance">
+    <h2 class="sec-title">출처 &amp; 메타데이터</h2>
+    <table class="prov-table">
+      <tr><td>Source URL</td><td><code>https://www.samsung.com/sec/</code></td></tr>
+      <tr><td>Fetched</td><td>2026-04-23</td></tr>
+      <tr><td>CSS Files</td><td>16개 파일, 총 5.5MB</td></tr>
+      <tr><td>주요 파일</td><td><code>common.css</code> (434KB), <code>component.css</code> (635KB), <code>layout.css</code> (210KB)</td></tr>
+      <tr><td>Extractor</td><td>curl_cffi Chrome TLS 우회 + CSS 직접 파싱 (AI 추론 없음)</td></tr>
+      <tr><td>Token prefix</td><td><code>--cpCarousel-</code> 13개, <code>--swiper-</code> 5개, <code>--gnb04-</code> 3개</td></tr>
+      <tr><td>Schema</td><td>3.1</td></tr>
+      <tr><td>색상 빈도 1위</td><td>#707070 (1019x) — 중립 gray</td></tr>
+      <tr><td>브랜드 컬러</td><td>#2189FF (574x) — 삼성 블루</td></tr>
+      <tr><td>Bold direction</td><td>Clean Tech Light</td></tr>
+      <tr><td>Aesthetic</td><td>Consumer Electronics</td></tr>
+      <tr><td>Signature</td><td>samsung_blue_gradient</td></tr>
+    </table>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  var swatches = document.querySelectorAll('.swatch');
+  swatches.forEach(function(el) {
+    el.addEventListener('click', function() {
+      var hex = el.getAttribute('data-hex');
+      if (!hex) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(hex).catch(function() {});
+      }
+      el.classList.add('copied');
+      setTimeout(function() { el.classList.remove('copied'); }, 900);
+    });
+  });
+  document.querySelectorAll('.nav-link').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      var id = a.getAttribute('href').replace('#','');
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "C:\\Users\\imda0\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\scripts\\build_registration_evidence.py",
+    "--evidence",
+    "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154412369931Z\\test_stale_future_timezone_query_source\\timezone\\maker.json",
+    "--facts",
+    "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154412369931Z\\test_stale_future_timezone_query_source\\timezone\\facts.json",
+    "--expected-query",
+    "수납함",
+    "--expected-source-url",
+    "https://search.shopping.naver.com/search/all?query=수납함",
+    "--out",
+    "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154412369931Z\\test_stale_future_timezone_query_source\\timezone\\report.json",
+    "--patch-out",
+    "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154412369931Z\\test_stale_future_timezone_query_source\\timezone\\patch.json",
+    "--plan-out",
+    "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154412369931Z\\test_stale_future_timezone_query_source\\timezone\\plan.json",
+    "--coupang-evidence",
+    "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154412369931Z\\test_stale_future_timezone_query_source\\timezone\\native.json"
+  ],
+  "cwd": "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register",
+  "returncode": 2,
+  "stdout": "{\"reportCreated\": true, \"registrationReady\": false, \"promotionReady\": false, \"blockerCount\": 10, \"report\": \"C:\\\\Users\\\\imda0\\\\.codex\\\\skills\\\\maker-selling-register\\\\.omo\\\\evidence\\\\registration-adapter\\\\20261013T154412369931Z\\\\test_stale_future_timezone_query_source\\\\timezone\\\\report.json\"}\n",
+  "stderr": ""
+}

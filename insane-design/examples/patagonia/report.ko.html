@@ -1,0 +1,1520 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Patagonia — Design System Report</title>
+<style>
+  :root {
+    --brand-color: #FA4616;
+    --brand-orange: #F47B29;
+    --brand-amber: #FEB904;
+    --brand-green: #32B67A;
+    --brand-green-deep: #61845B;
+    --brand-green-dark: #485643;
+    --pata-black: #000;
+    --pata-white: #FFF;
+    --pata-surface: #F5F5F5;
+    --pata-surface-dark: #121212;
+    --pata-meta: #4A4A4A;
+    --pata-info: #91ABE9;
+    --report-bg: #F7F7F6;
+    --report-fg: #111110;
+    --report-card: #FFFFFE;
+    --report-muted: #ECEBE7;
+    --report-border: #D8D4CC;
+    --report-soft: #666258;
+    --report-code: #161513;
+    --report-radius: 16px;
+    --report-radius-sm: 10px;
+    --report-shadow: 0 16px 40px rgba(17, 17, 16, .08);
+    --font-sans: "Pretendard Variable", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--report-fg);
+    background:
+      radial-gradient(circle at top right, rgba(250, 70, 22, .10), transparent 24%),
+      radial-gradient(circle at left 20%, rgba(97, 132, 91, .10), transparent 26%),
+      var(--report-bg);
+    line-height: 1.65;
+  }
+  a { color: inherit; text-decoration: none; }
+  code, pre { font-family: var(--font-mono); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .toc {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    padding: 28px 24px 32px 32px;
+    border-right: 1px solid var(--report-border);
+    background: rgba(255, 255, 254, .82);
+    backdrop-filter: blur(14px);
+    overflow-y: auto;
+  }
+  .toc__brand {
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--report-border);
+  }
+  .toc__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(250, 70, 22, .08);
+    color: #8A3114;
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .toc__eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--brand-color);
+  }
+  .toc__title { font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+  .toc__sub { margin-top: 6px; color: var(--report-soft); font-size: 13px; }
+  .toc__group { margin-bottom: 18px; }
+  .toc__label {
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: var(--report-soft);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .toc__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .toc__list a {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: var(--report-soft);
+    font-size: 14px;
+    transition: background .16s ease, color .16s ease, transform .16s ease;
+  }
+  .toc__list a:hover {
+    background: var(--report-muted);
+    color: var(--report-fg);
+    transform: translateX(2px);
+  }
+  .toc__num {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: #958F83;
+  }
+  .toc__foot {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--report-border);
+    color: var(--report-soft);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .main { padding: 32px; }
+  .hero,
+  .section {
+    margin: 0 auto 24px;
+    max-width: 1120px;
+    background: var(--report-card);
+    border: 1px solid rgba(216, 212, 204, .9);
+    border-radius: 24px;
+    box-shadow: var(--report-shadow);
+  }
+
+  .hero {
+    overflow: hidden;
+    background:
+      linear-gradient(135deg, rgba(17, 17, 16, .02), rgba(17, 17, 16, 0)),
+      linear-gradient(120deg, rgba(97, 132, 91, .08), rgba(250, 70, 22, .10)),
+      var(--report-card);
+  }
+  .hero__inner { padding: 40px; }
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--report-muted);
+    color: var(--report-soft);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .hero__eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--brand-color);
+  }
+  .hero__title {
+    margin: 18px 0 14px;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -.05em;
+  }
+  .hero__title .sub {
+    display: block;
+    margin-top: 10px;
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    color: var(--report-soft);
+    font-weight: 500;
+  }
+  .hero__lede {
+    max-width: 760px;
+    margin: 0 0 20px;
+    font-size: 16px;
+    color: #4D493F;
+  }
+  .hero__note {
+    max-width: 760px;
+    margin: 0 0 24px;
+    padding: 14px 16px;
+    border-left: 3px solid var(--brand-color);
+    background: rgba(250, 70, 22, .08);
+    border-radius: 12px;
+    color: #5A3729;
+    font-size: 14px;
+  }
+  .hero__screenshot {
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(17, 17, 16, .08);
+    background: #E9E5DE;
+  }
+  .hero__screenshot img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .qs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .qs__card {
+    padding: 18px;
+    border-radius: 18px;
+    background: #141311;
+    color: #F2F1EC;
+    border: 1px solid rgba(255, 255, 255, .08);
+  }
+  .qs__label {
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #AAA491;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .qs__card pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .qs__warning {
+    grid-column: 1 / -1;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #F8EFE7;
+    border: 1px solid rgba(250, 70, 22, .22);
+    color: #654638;
+    font-size: 14px;
+  }
+  .hero__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .stat {
+    padding: 18px;
+    border-radius: 18px;
+    background: #FBFAF6;
+    border: 1px solid var(--report-border);
+  }
+  .stat__label {
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--report-soft);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .stat__value {
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+    font-weight: 700;
+  }
+  .stat__value--mono { font-family: var(--font-mono); font-size: 20px; }
+  .stat__hint { margin-top: 8px; color: var(--report-soft); font-size: 12px; }
+
+  .section { padding: 28px 28px 30px; }
+  .section__num {
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--report-soft);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .section__title {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -.05em;
+  }
+  .section__lede {
+    margin: 0 0 20px;
+    max-width: 760px;
+    color: #4D493F;
+    font-size: 15px;
+  }
+
+  .card {
+    background: #FBFAF6;
+    border: 1px solid var(--report-border);
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    display: grid;
+    gap: 14px;
+  }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .label {
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--report-soft);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .kv {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(216, 212, 204, .7);
+    font-size: 14px;
+  }
+  .kv:last-child { border-bottom: 0; padding-bottom: 0; }
+  .kv__k { font-family: var(--font-mono); color: var(--report-soft); }
+  .kv__v code,
+  .chip code {
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: var(--report-muted);
+    font-size: 12px;
+  }
+
+  .type-stack {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .type-stack__row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(216, 212, 204, .7);
+  }
+  .type-stack__row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .type-stack__name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--report-soft);
+  }
+  .type-stack__desc { font-size: 14px; }
+
+  .type-preview { display: grid; gap: 12px; }
+  .type-preview__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 18px;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: 18px;
+    border: 1px solid var(--report-border);
+    background: #FFFDF8;
+  }
+  .type-preview__sample { color: var(--pata-black); }
+  .type-preview__sample.serif { font-family: var(--font-serif); }
+  .type-preview__meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--report-soft);
+    line-height: 1.6;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+  }
+  .sw {
+    min-height: 116px;
+    padding: 10px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 3px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.35;
+    border: 1px solid rgba(17, 17, 16, .08);
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .sw:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 28px rgba(17, 17, 16, .14);
+  }
+  .sw--dark { color: #FFF; }
+  .sw--light { color: #111110; }
+  .sw__name { opacity: .72; }
+
+  .semantic-list { display: grid; gap: 10px; }
+  .semantic {
+    display: grid;
+    grid-template-columns: 22px 160px 110px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #FFFDF8;
+    border: 1px solid rgba(216, 212, 204, .7);
+    font-size: 14px;
+  }
+  .semantic__chip {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(17, 17, 16, .08);
+  }
+  .semantic__name,
+  .dominant__rank,
+  .space__name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--report-soft);
+  }
+  .semantic__hex { font-family: var(--font-mono); }
+
+  .dominant {
+    display: grid;
+    gap: 12px;
+  }
+  .dominant__bar {
+    display: flex;
+    height: 22px;
+    overflow: hidden;
+    border-radius: 999px;
+    border: 1px solid rgba(17, 17, 16, .08);
+  }
+  .dominant__seg { min-width: 20px; }
+  .dominant__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+  .dominant__item {
+    display: grid;
+    grid-template-columns: 24px 1fr 70px;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+  }
+  .dominant__chip {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1px solid rgba(17, 17, 16, .08);
+  }
+  .dominant__hex { font-family: var(--font-mono); }
+
+  .space-list { display: grid; gap: 10px; }
+  .space {
+    display: grid;
+    grid-template-columns: 120px 120px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .space__value {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--report-soft);
+  }
+  .space__track {
+    height: 12px;
+    border-radius: 999px;
+    background: #E7E2D8;
+    overflow: hidden;
+  }
+  .space__fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--brand-green-deep), var(--brand-color));
+  }
+
+  .radius-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .radius-card {
+    text-align: center;
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid var(--report-border);
+    background: #FFFDF8;
+  }
+  .radius-card__shape {
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, rgba(97, 132, 91, .18), rgba(250, 70, 22, .16));
+    border: 1px solid rgba(17, 17, 16, .08);
+  }
+  .radius-card__name { font-family: var(--font-mono); font-size: 12px; }
+  .radius-card__meta { margin-top: 6px; font-size: 12px; color: var(--report-soft); }
+
+  .shadow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .shadow-demo {
+    min-height: 160px;
+    padding: 18px;
+    border-radius: 18px;
+    background: #FFF;
+    border: 1px solid rgba(17, 17, 16, .08);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .shadow-demo__title { font-family: var(--font-mono); font-size: 12px; margin-bottom: 8px; }
+  .shadow-demo__meta { color: var(--report-soft); font-size: 13px; }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .table th,
+  .table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(216, 212, 204, .7);
+    text-align: left;
+    vertical-align: top;
+  }
+  .table th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--report-soft);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .table tr:last-child td { border-bottom: 0; }
+
+  .note {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--report-muted);
+    color: #4D493F;
+    font-size: 14px;
+  }
+
+  .pattern-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pattern-card h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    letter-spacing: -.03em;
+  }
+  .pattern-card ul { margin: 0; padding-left: 18px; }
+  .pattern-card li { margin-bottom: 6px; }
+  .pattern-card pre,
+  .component-card pre,
+  .export pre {
+    margin: 0;
+    padding: 16px;
+    overflow-x: auto;
+    border-radius: 14px;
+    background: var(--report-code);
+    color: #F2F1EC;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .component-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .component-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .component-card__title {
+    font-size: 16px;
+    letter-spacing: -.03em;
+    font-weight: 700;
+  }
+  .copy-btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 12px;
+    background: #1F1D19;
+    color: #F2F1EC;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .component-demo {
+    margin-bottom: 14px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #F1EEE8;
+    border: 1px solid rgba(17, 17, 16, .08);
+  }
+  .component-meta {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .component-meta .row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+  }
+  .component-meta .k {
+    font-family: var(--font-mono);
+    color: var(--report-soft);
+    font-size: 11px;
+  }
+
+  .demo-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .demo-btn {
+    padding: .9rem 2.8rem;
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 700;
+    border: 0;
+  }
+  .demo-btn--dark { background: #000; color: #FFF; }
+  .demo-btn--light { background: #FFF; color: #000; border: 1px solid #CCC; }
+  .demo-btn--orange { background: #FA4616; color: #FFF; }
+
+  .demo-nav {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: .8rem;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    border-radius: 14px;
+    background: #FFF;
+    border: 1px solid rgba(17, 17, 16, .08);
+  }
+  .demo-nav__logo {
+    width: 92px;
+    height: 18px;
+    border-radius: 999px;
+    background: #000;
+  }
+  .demo-nav__links {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .demo-nav__links span,
+  .demo-nav__icons span {
+    height: 12px;
+    border-radius: 999px;
+    background: #D8D4CC;
+    display: block;
+  }
+  .demo-nav__links span:nth-child(1) { width: 70px; }
+  .demo-nav__links span:nth-child(2) { width: 82px; }
+  .demo-nav__links span:nth-child(3) { width: 62px; }
+  .demo-nav__icons { display: flex; gap: 8px; justify-content: flex-end; }
+  .demo-nav__icons span { width: 14px; }
+
+  .demo-cardtile {
+    border-radius: 8px;
+    overflow: hidden;
+    background: #F5F5F5;
+    border: 1px solid rgba(17, 17, 16, .08);
+  }
+  .demo-cardtile__image {
+    aspect-ratio: 1.2;
+    background: linear-gradient(120deg, rgba(97, 132, 91, .45), rgba(17, 17, 16, .05));
+  }
+  .demo-cardtile__content {
+    padding: 18px;
+  }
+  .demo-cardtile__eyebrow {
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--report-soft);
+    text-transform: uppercase;
+  }
+  .demo-cardtile__title {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    line-height: 1;
+    letter-spacing: -.05em;
+  }
+
+  .demo-product {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .demo-product__img {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    background: linear-gradient(140deg, rgba(250, 70, 22, .18), rgba(97, 132, 91, .18));
+    border: 1px solid rgba(17, 17, 16, .08);
+  }
+  .demo-product__price {
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .demo-product__price .sale { color: #FA4616; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .tab {
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 14px;
+    background: var(--report-muted);
+    color: var(--report-soft);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .tab.is-active {
+    background: #1F1D19;
+    color: #F2F1EC;
+  }
+  .pane { display: none; }
+  .pane.is-active { display: block; }
+
+  .do-dont {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .verdict {
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 1px solid var(--report-border);
+  }
+  .verdict--do {
+    background: rgba(97, 132, 91, .12);
+    border-color: rgba(97, 132, 91, .22);
+  }
+  .verdict--dont {
+    background: rgba(250, 70, 22, .10);
+    border-color: rgba(250, 70, 22, .18);
+  }
+  .verdict h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .verdict ul { margin: 0; padding-left: 18px; }
+  .verdict li { margin-bottom: 10px; }
+
+  .footer {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 6px 4px 24px;
+    color: var(--report-soft);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc {
+      position: relative;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--report-border);
+    }
+    .main { padding: 20px; }
+  }
+
+  @media (max-width: 860px) {
+    .qs,
+    .hero__stats,
+    .grid-4,
+    .grid-3,
+    .grid-2,
+    .shadow-grid,
+    .pattern-grid,
+    .component-grid,
+    .do-dont,
+    .radius-grid {
+      grid-template-columns: 1fr;
+    }
+    .type-preview__item,
+    .semantic,
+    .space {
+      grid-template-columns: 1fr;
+    }
+    .dominant__list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc">
+    <div class="toc__brand">
+      <div class="toc__eyebrow">Live CSS Audit</div>
+      <div class="toc__title">Patagonia</div>
+      <div class="toc__sub">Demandware / Salesforce Commerce Cloud 디자인 리포트</div>
+    </div>
+
+    <div class="toc__group">
+      <div class="toc__label">Overview</div>
+      <ul class="toc__list">
+        <li><a href="#hero"><span class="toc__num">00</span><span>한눈에 보기</span></a></li>
+        <li><a href="#provenance"><span class="toc__num">01</span><span>출처와 수집 기준</span></a></li>
+        <li><a href="#stack"><span class="toc__num">02</span><span>테크 스택</span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc__group">
+      <div class="toc__label">Foundations</div>
+      <ul class="toc__list">
+        <li><a href="#type"><span class="toc__num">03</span><span>타이포그래피</span></a></li>
+        <li><a href="#colors"><span class="toc__num">04</span><span>컬러</span></a></li>
+        <li><a href="#spacing"><span class="toc__num">05</span><span>스페이싱</span></a></li>
+        <li><a href="#radius"><span class="toc__num">06</span><span>라디우스</span></a></li>
+        <li><a href="#shadows"><span class="toc__num">07</span><span>섀도우</span></a></li>
+        <li><a href="#motion"><span class="toc__num">08</span><span>모션</span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc__group">
+      <div class="toc__label">Patterns</div>
+      <ul class="toc__list">
+        <li><a href="#layout-patterns"><span class="toc__num">09</span><span>레이아웃 패턴</span></a></li>
+        <li><a href="#components"><span class="toc__num">10</span><span>컴포넌트</span></a></li>
+        <li><a href="#export"><span class="toc__num">11</span><span>코드 익스포트</span></a></li>
+        <li><a href="#verdict"><span class="toc__num">12</span><span>Do / Don't</span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc__foot">
+      `insane-design/examples/patagonia/report.ko.html`<br>
+      fetched 2026-04-23<br>
+      live font check: Ridgeway Sans / Copernicus
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="hero" class="hero">
+      <div class="hero__inner">
+        <div class="hero__eyebrow">Patagonia live CSS</div>
+        <h1 class="hero__title">
+          흑백이 먼저고, 자연색은 늦게 나온다.
+          <span class="sub">현재 Patagonia 홈은 `Avenir`가 아니라 `Ridgeway Sans` + `Copernicus`, 기본 UI 앵커는 `#000` / `#FFF`다.</span>
+        </h1>
+        <p class="hero__lede">
+          `https://www.patagonia.com/home/` 에서 직접 가져온 Demandware CSS 8개와 인라인 스타일 3개를 다시 읽어,
+          실제 사용 중인 폰트·색상·스페이싱·컴포넌트 규칙만 정리했다. 기존 예시의 `Avenir Next W02 Light` 가설은
+          live CSS 기준으로 성립하지 않는다.
+        </p>
+        <div class="hero__note">
+          확인 결과 `Avenir Next W02 Light`는 2026-04-23 live HTML/CSS에 없다.
+          예시 폴더의 기존 `_inline.css`는 site failover용 legacy 조각으로 보이며, 현재 홈 UI 기준은
+          `Ridgeway Sans`와 `Copernicus`다.
+        </div>
+
+        <div class="hero__screenshot">
+          <img src="screenshots/hero-cropped.png" alt="Patagonia 홈 히어로 스크린샷">
+        </div>
+
+        <div class="qs">
+          <div class="qs__card">
+            <div class="qs__label">Quick Start 01</div>
+<pre>body {
+  font-family: "Ridgeway Sans", system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.5;
+}</pre>
+          </div>
+          <div class="qs__card">
+            <div class="qs__label">Quick Start 02</div>
+<pre>:root {
+  --bg: #FFF;
+  --fg: #000;
+  --surface: #F5F5F5;
+  --surface-dark: #121212;
+}</pre>
+          </div>
+          <div class="qs__card">
+            <div class="qs__label">Quick Start 03</div>
+<pre>:root {
+  --brand: #FA4616;
+  --warning: #FEB904;
+  --success: #32B67A;
+  --earth: #61845B;
+}</pre>
+          </div>
+          <div class="qs__warning">
+            페이지 전체를 `#32B67A`나 `#61845B`로 칠하면 Patagonia처럼 보이지 않는다.
+            현재 홈은 검정/흰색이 1차 레이어이고, 자연색은 상태·캠페인·테마 accent다.
+          </div>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <div class="stat__label">CSS Files</div>
+            <div class="stat__value">8 + 3</div>
+            <div class="stat__hint">외부 CSS 8개, 인라인 style 3개</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">CSS Weight</div>
+            <div class="stat__value">1.76MB</div>
+            <div class="stat__hint">총 1,757,209자</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Primary Font</div>
+            <div class="stat__value stat__value--mono">Ridgeway Sans</div>
+            <div class="stat__hint">body/UI 300, Copernicus serif accent</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Core Pair</div>
+            <div class="stat__value stat__value--mono">#000 / #FFF</div>
+            <div class="stat__hint">default theme anchor</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="provenance" class="section">
+      <div class="section__num">01 · Provenance</div>
+      <h2 class="section__title">출처와 수집 기준</h2>
+      <p class="section__lede">
+        HTML 본문과 Demandware 정적 CSS를 직접 재수집했다. 이 리포트의 값은 전부 live CSS에서 확인된 값만 사용한다.
+      </p>
+      <div class="card">
+        <div class="kv"><div class="kv__k">Source URL</div><div class="kv__v"><code>https://www.patagonia.com/home/</code></div></div>
+        <div class="kv"><div class="kv__k">Fetched</div><div class="kv__v">2026-04-23</div></div>
+        <div class="kv"><div class="kv__k">Extractor</div><div class="kv__v"><code>curl_cffi.requests.Session(impersonate="safari")</code> + Demandware CSS regex</div></div>
+        <div class="kv"><div class="kv__k">HTML size</div><div class="kv__v">`384855` bytes</div></div>
+        <div class="kv"><div class="kv__k">CSS size</div><div class="kv__v">외부 `8`개 + 인라인 `<style>` `3`개, 총 `1757209`자</div></div>
+        <div class="kv"><div class="kv__k">Token prefix</div><div class="kv__v"><code>--pata-*</code>, <code>--bs-*</code></div></div>
+        <div class="kv"><div class="kv__k">Font check</div><div class="kv__v">live HTML/CSS에 `Avenir` 문자열 없음, `Ridgeway Sans` / `Copernicus` 확인</div></div>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <div class="section__num">02 · Tech Stack</div>
+      <h2 class="section__title">테크 스택</h2>
+      <p class="section__lede">
+        Patagonia 홈은 Bootstrap 5 변수층 위에 Patagonia 전용 theme/font 레이어와 Demandware 모듈 레이어를 얹어 놓은 구조다.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="label">Framework</div>
+          Salesforce Commerce Cloud / Demandware SSR<br>
+          <code>/on/demandware.static/.../v1776882045978/</code>
+        </div>
+        <div class="card">
+          <div class="label">Design System</div>
+          `--bs-*` Bootstrap foundation + `--pata-*` Patagonia theme/font vars
+        </div>
+        <div class="card">
+          <div class="label">Architecture</div>
+<pre>foundation  (--bs-*)   spacing / radius / semantic colors
+brand       (--pata-*) fonts / theme aliases
+modules     hero / nav / card / slider / product</pre>
+        </div>
+        <div class="card">
+          <div class="label">Class Naming</div>
+          `hero-main__*`, `primary-navigation__*`, `card__*`, `product-tile-simple__*`, `page-wrapper.is-*`
+        </div>
+        <div class="card">
+          <div class="label">Default Theme</div>
+          light — background `#FFF`, foreground `#000`
+        </div>
+        <div class="card">
+          <div class="label">Accent Model</div>
+          black/white base + named outdoor palette (`#FA4616`, `#FEB904`, `#32B67A`, `#61845B`)
+        </div>
+      </div>
+    </section>
+
+    <section id="type" class="section">
+      <div class="section__num">03 · Typography</div>
+      <h2 class="section__title">타이포그래피</h2>
+      <p class="section__lede">
+        현재 라이브 홈의 기준은 `Ridgeway Sans` 300 body + `Copernicus` 500 serif accent다. 기존 예시의 Avenir 계열은 현재 기준이 아니다.
+      </p>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div class="label">Font Stack</div>
+        <div class="type-stack">
+          <div class="type-stack__row"><div class="type-stack__name">Body / UI</div><div class="type-stack__desc">`Ridgeway Sans` — self-hosted woff/woff2, body weight `300`</div></div>
+          <div class="type-stack__row"><div class="type-stack__name">Serif accent</div><div class="type-stack__desc">`Copernicus` — `GalaxieCopernicus-Book.woff2` + italic</div></div>
+          <div class="type-stack__row"><div class="type-stack__name">Unused special</div><div class="type-stack__desc">`BT Belwe W01` var 존재, 홈 CSS 사용처는 미확인</div></div>
+          <div class="type-stack__row"><div class="type-stack__name">Monospace var</div><div class="type-stack__desc">`SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`</div></div>
+        </div>
+      </div>
+
+      <div class="type-preview">
+        <div class="type-preview__item">
+          <div class="type-preview__sample" style="font-size:64px;font-weight:500;line-height:1.1;letter-spacing:-.02em;">Hero headline</div>
+          <div class="type-preview__meta">`4rem -> 6.4rem`<br>`500` / `1.1` / `-0.02em`</div>
+        </div>
+        <div class="type-preview__item">
+          <div class="type-preview__sample serif" style="font-size:48px;font-weight:500;line-height:1.1;letter-spacing:-.05em;">Serif title</div>
+          <div class="type-preview__meta">`Copernicus` accent<br>`500` / `1.1` / `-0.03em ~ -0.05em`</div>
+        </div>
+        <div class="type-preview__item">
+          <div class="type-preview__sample" style="font-size:28px;font-weight:500;line-height:1.2;">Bootstrap heading</div>
+          <div class="type-preview__meta">`h1 -> 2.5rem`, `h2 -> 2rem`, `h3 -> 1.75rem`<br>공통 weight `500`</div>
+        </div>
+        <div class="type-preview__item">
+          <div class="type-preview__sample" style="font-size:16px;font-weight:300;line-height:1.5;">Body copy uses Ridgeway Sans at weight 300.</div>
+          <div class="type-preview__meta">`p-md 1.4rem -> 1.6rem`<br>`p-sm 1.2rem -> 1.4rem`</div>
+        </div>
+      </div>
+
+      <div class="note">
+        `Avenir Next W02 Light`는 예시 폴더의 과거 `_inline.css`에는 남아 있지만,
+        2026-04-23 기준 라이브 홈에는 나타나지 않는다.
+      </div>
+    </section>
+
+    <section id="colors" class="section">
+      <div class="section__num">04 · Colors</div>
+      <h2 class="section__title">컬러</h2>
+      <p class="section__lede">
+        Patagonia 홈의 핵심은 "검정/흰색 앵커 + 자연 팔레트 spot usage"다. 초록은 존재하지만 기본 배경이 아니다.
+      </p>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="label">Core UI Ramp</div>
+          <div class="swatches">
+            <div class="sw sw--dark" style="background:#000;"><div class="sw__name">primary</div><div>#000</div><div>text / nav / dark CTA</div></div>
+            <div class="sw sw--dark" style="background:#121212;"><div class="sw__name">dark surface</div><div>#121212</div><div>dark cards / popover</div></div>
+            <div class="sw sw--light" style="background:#4A4A4A;"><div class="sw__name">meta</div><div>#4A4A4A</div><div>secondary copy</div></div>
+            <div class="sw sw--light" style="background:#F5F5F5;"><div class="sw__name">surface</div><div>#F5F5F5</div><div>tile background</div></div>
+            <div class="sw sw--light" style="background:#FFF;"><div class="sw__name">page</div><div>#FFF</div><div>page background</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="label">Named Accent Palette</div>
+          <div class="swatches">
+            <div class="sw sw--dark" style="background:#FA4616;"><div class="sw__name">red-brand</div><div>#FA4616</div><div>sale / btn-orange</div></div>
+            <div class="sw sw--dark" style="background:#F47B29;"><div class="sw__name">campfire-orange</div><div>#F47B29</div><div>theme accent</div></div>
+            <div class="sw sw--light" style="background:#FEB904;"><div class="sw__name">yellow-utility</div><div>#FEB904</div><div>warning</div></div>
+            <div class="sw sw--dark" style="background:#32B67A;"><div class="sw__name">green-utility</div><div>#32B67A</div><div>success</div></div>
+            <div class="sw sw--light" style="background:#91ABE9;"><div class="sw__name">blue-utility</div><div>#91ABE9</div><div>focus / info</div></div>
+            <div class="sw sw--dark" style="background:#61845B;"><div class="sw__name">steppe-green</div><div>#61845B</div><div>earth accent</div></div>
+            <div class="sw sw--dark" style="background:#485643;"><div class="sw__name">industrial-green</div><div>#485643</div><div>deep earth accent</div></div>
+            <div class="sw sw--dark" style="background:#536657;"><div class="sw__name">hemlock-green</div><div>#536657</div><div>dark sage</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card">
+          <div class="label">Semantic aliases</div>
+          <div class="semantic-list">
+            <div class="semantic"><span class="semantic__chip" style="background:#000;"></span><span class="semantic__name">--bs-primary</span><span class="semantic__hex">#000</span><span>기본 버튼 / dark theme</span></div>
+            <div class="semantic"><span class="semantic__chip" style="background:#6C757D;"></span><span class="semantic__name">--bs-secondary</span><span class="semantic__hex">#6C757D</span><span>muted system text</span></div>
+            <div class="semantic"><span class="semantic__chip" style="background:#32B67A;"></span><span class="semantic__name">--bs-success</span><span class="semantic__hex">#32B67A</span><span>in-stock / valid</span></div>
+            <div class="semantic"><span class="semantic__chip" style="background:#FEB904;"></span><span class="semantic__name">--bs-warning</span><span class="semantic__hex">#FEB904</span><span>low stock / caution</span></div>
+            <div class="semantic"><span class="semantic__chip" style="background:#E10000;"></span><span class="semantic__name">--bs-danger</span><span class="semantic__hex">#E10000</span><span>checkout / out-of-stock</span></div>
+            <div class="semantic"><span class="semantic__chip" style="background:#91ABE9;"></span><span class="semantic__name">--bs-info</span><span class="semantic__hex">#91ABE9</span><span>focus ring / info</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="label">Dominant CSS frequencies</div>
+          <div class="dominant">
+            <div class="dominant__bar">
+              <div class="dominant__seg" style="background:#FFF;flex:746;"></div>
+              <div class="dominant__seg" style="background:#000;flex:721;"></div>
+              <div class="dominant__seg" style="background:#91ABE9;flex:284;"></div>
+              <div class="dominant__seg" style="background:#E10000;flex:88;"></div>
+              <div class="dominant__seg" style="background:#F5F5F5;flex:68;"></div>
+              <div class="dominant__seg" style="background:#32B67A;flex:56;"></div>
+              <div class="dominant__seg" style="background:#FA4616;flex:52;"></div>
+              <div class="dominant__seg" style="background:#FEB904;flex:42;"></div>
+            </div>
+            <div class="dominant__list">
+              <div class="dominant__item"><span class="dominant__chip" style="background:#FFF;"></span><span><span class="dominant__rank">1</span> <span class="dominant__hex">#FFF</span></span><span>746</span></div>
+              <div class="dominant__item"><span class="dominant__chip" style="background:#000;"></span><span><span class="dominant__rank">2</span> <span class="dominant__hex">#000</span></span><span>721</span></div>
+              <div class="dominant__item"><span class="dominant__chip" style="background:#91ABE9;"></span><span><span class="dominant__rank">3</span> <span class="dominant__hex">#91ABE9</span></span><span>284</span></div>
+              <div class="dominant__item"><span class="dominant__chip" style="background:#CCC;"></span><span><span class="dominant__rank">4</span> <span class="dominant__hex">#CCC</span></span><span>106</span></div>
+              <div class="dominant__item"><span class="dominant__chip" style="background:#E10000;"></span><span><span class="dominant__rank">5</span> <span class="dominant__hex">#E10000</span></span><span>88</span></div>
+              <div class="dominant__item"><span class="dominant__chip" style="background:#F5F5F5;"></span><span><span class="dominant__rank">6</span> <span class="dominant__hex">#F5F5F5</span></span><span>68</span></div>
+              <div class="dominant__item"><span class="dominant__chip" style="background:#32B67A;"></span><span><span class="dominant__rank">7</span> <span class="dominant__hex">#32B67A</span></span><span>56</span></div>
+              <div class="dominant__item"><span class="dominant__chip" style="background:#FA4616;"></span><span><span class="dominant__rank">8</span> <span class="dominant__hex">#FA4616</span></span><span>52</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        사용자 요구대로 `짙은 그린 + 오렌지/앰버 accent`는 실제 CSS에 존재한다.
+        다만 current home UI의 첫 인상은 여전히 `#000` / `#FFF` 기반 모노크롬이다.
+      </div>
+    </section>
+
+    <section id="spacing" class="section">
+      <div class="section__num">05 · Spacing</div>
+      <h2 class="section__title">스페이싱</h2>
+      <p class="section__lede">
+        Bootstrap gutter scale이 그대로 Patagonia 레이아웃 리듬이 된다. 기본 gutter는 `1.6rem`, 증분은 `.8rem`이다.
+      </p>
+      <div class="card">
+        <div class="space-list">
+          <div class="space"><div class="space__name">g-1</div><div class="space__value">0.8rem / 8px</div><div class="space__track"><div class="space__fill" style="width:8px;"></div></div></div>
+          <div class="space"><div class="space__name">g-2</div><div class="space__value">1.6rem / 16px</div><div class="space__track"><div class="space__fill" style="width:16px;"></div></div></div>
+          <div class="space"><div class="space__name">g-3</div><div class="space__value">2.4rem / 24px</div><div class="space__track"><div class="space__fill" style="width:24px;"></div></div></div>
+          <div class="space"><div class="space__name">g-4</div><div class="space__value">3.2rem / 32px</div><div class="space__track"><div class="space__fill" style="width:32px;"></div></div></div>
+          <div class="space"><div class="space__name">g-5</div><div class="space__value">4rem / 40px</div><div class="space__track"><div class="space__fill" style="width:40px;"></div></div></div>
+          <div class="space"><div class="space__name">g-8</div><div class="space__value">6.4rem / 64px</div><div class="space__track"><div class="space__fill" style="width:64px;"></div></div></div>
+          <div class="space"><div class="space__name">g-10</div><div class="space__value">8rem / 80px</div><div class="space__track"><div class="space__fill" style="width:80px;"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="radius" class="section">
+      <div class="section__num">06 · Radius</div>
+      <h2 class="section__title">라디우스</h2>
+      <p class="section__lede">
+        Patagonia는 모든 요소를 같은 radius로 밀어붙이지 않는다. pill CTA, soft card, medium-round overlay를 분리한다.
+      </p>
+      <div class="radius-grid">
+        <div class="radius-card"><div class="radius-card__shape" style="border-radius:4px;"></div><div class="radius-card__name">small</div><div class="radius-card__meta">4px</div></div>
+        <div class="radius-card"><div class="radius-card__shape" style="border-radius:8px;"></div><div class="radius-card__name">card</div><div class="radius-card__meta">8px</div></div>
+        <div class="radius-card"><div class="radius-card__shape" style="border-radius:1.6rem;"></div><div class="radius-card__name">overlay</div><div class="radius-card__meta">1.6rem</div></div>
+        <div class="radius-card"><div class="radius-card__shape" style="border-radius:3rem;"></div><div class="radius-card__name">button pill</div><div class="radius-card__meta">3rem</div></div>
+      </div>
+    </section>
+
+    <section id="shadows" class="section">
+      <div class="section__num">07 · Shadows</div>
+      <h2 class="section__title">섀도우</h2>
+      <p class="section__lede">
+        아주 많은 shadow가 있는 브랜드는 아니다. 하지만 sticky nav, slider arrow, popover에서는 명확한 부피감을 준다.
+      </p>
+      <div class="shadow-grid">
+        <div class="shadow-demo" style="box-shadow:0 .125rem .25rem #00000013;">
+          <div class="shadow-demo__title">--bs-box-shadow-sm</div>
+          <div class="shadow-demo__meta">0 .125rem .25rem #00000013</div>
+        </div>
+        <div class="shadow-demo" style="box-shadow:0 4px 5px #00000024,0 1px 10px #0000001f,0 2px 4px -1px #0003;">
+          <div class="shadow-demo__title">nav / slider figure</div>
+          <div class="shadow-demo__meta">0 4px 5px #00000024,<br>0 1px 10px #0000001f,<br>0 2px 4px -1px #0003</div>
+        </div>
+        <div class="shadow-demo" style="box-shadow:0 3rem 6rem #0000004d;">
+          <div class="shadow-demo__title">popover</div>
+          <div class="shadow-demo__meta">0 3rem 6rem #0000004d</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="motion" class="section">
+      <div class="section__num">08 · Motion</div>
+      <h2 class="section__title">모션</h2>
+      <p class="section__lede">
+        Patagonia의 모션은 flashy하지 않다. 대신 버튼, hero, 카드, 제품 hover에만 tactile response를 남긴다.
+      </p>
+      <div class="card">
+        <table class="table">
+          <thead>
+            <tr><th>Pattern</th><th>Value</th><th>Usage</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>button hover</td><td><code>.2s cubic-bezier(.235,0,.05,.95)</code></td><td>hover scale `1.044`</td></tr>
+            <tr><td>hero content</td><td><code>.6s cubic-bezier(.38,.41,.27,1) .4s</code></td><td>opacity + translate reveal</td></tr>
+            <tr><td>hero overlay</td><td><code>.4s cubic-bezier(.38,.41,.27,1)</code></td><td>on-image dimming</td></tr>
+            <tr><td>card tile</td><td><code>.3s cubic-bezier(.38,.41,.27,1)</code></td><td>tile hover transform</td></tr>
+            <tr><td>product image swap</td><td><code>.75s cubic-bezier(.38,.41,.27,1)</code></td><td>image crossfade / movement</td></tr>
+            <tr><td>slider nav hover</td><td><code>.2s cubic-bezier(.235,0,.05,.95)</code></td><td>hover scale `1.05`</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="layout-patterns" class="section">
+      <div class="section__num">09 · Layout Patterns</div>
+      <h2 class="section__title">레이아웃 패턴</h2>
+      <p class="section__lede">
+        Navigation, split hero, card tile, slider container 모두 같은 gutter scale 위에서 움직인다.
+      </p>
+      <div class="pattern-grid">
+        <div class="card pattern-card">
+          <h3>Primary navigation</h3>
+          <ul>
+            <li>background: `var(--pat-theme-back)` = `#FFF` 또는 `#000`</li>
+            <li>padding: mobile `0.8rem`, desktop `2.4rem`, pinned `1.2rem`</li>
+            <li>grid: `1fr 2fr 1fr`, gap `0.8rem`</li>
+            <li>logo width: `12rem`</li>
+          </ul>
+        </div>
+        <div class="card pattern-card">
+          <h3>Hero main v2</h3>
+          <ul>
+            <li>`992px+`에서 `50/50` split</li>
+            <li>`1200px+`에서 `40/60` 또는 `60/40` fine-tune</li>
+            <li>content max-width: `40em`</li>
+            <li>on-image overlay opacity: `.4`</li>
+          </ul>
+        </div>
+        <div class="card pattern-card">
+          <h3>Card tile</h3>
+<pre>.card__inner {
+  border-radius: 8px;
+  padding-top: 120.482%;
+  background: #F5F5F5;
+}
+
+.card__content {
+  padding: 3rem 3.2rem 2rem;
+}</pre>
+        </div>
+        <div class="card pattern-card">
+          <h3>Responsive breakpoints</h3>
+          <ul>
+            <li>`sm 576` — bootstrap grid entry</li>
+            <li>`md 768` — nav breathing room, hero width cap</li>
+            <li>`lg 992` — split hero, larger body scale</li>
+            <li>`xl 1200` — hero ratio fine-tune, type cap</li>
+            <li>`xxl 1400`, `xxxl 1600`, `xxxxl 1800` — wide utility tiers</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="components" class="section">
+      <div class="section__num">10 · Components</div>
+      <h2 class="section__title">컴포넌트</h2>
+      <p class="section__lede">
+        버튼, 네비게이션, 카드, 제품 타일만 봐도 현재 Patagonia UI가 black/white-first라는 사실이 드러난다.
+      </p>
+      <div class="component-grid">
+        <div class="card component-card">
+          <div class="component-card__head">
+            <div class="component-card__title">Pill buttons</div>
+            <button class="copy-btn" data-copy="cmp-buttons">Copy</button>
+          </div>
+          <div class="component-demo">
+            <div class="demo-btns">
+              <button class="demo-btn demo-btn--dark">Shop Men’s</button>
+              <button class="demo-btn demo-btn--light">Read Stories</button>
+              <button class="demo-btn demo-btn--orange">Sale</button>
+            </div>
+          </div>
+<pre id="cmp-buttons">&lt;button class="btn btn-dark"&gt;Shop Men’s&lt;/button&gt;
+&lt;button class="btn btn-light"&gt;Read Stories&lt;/button&gt;
+&lt;button class="btn btn-orange"&gt;Sale&lt;/button&gt;</pre>
+          <div class="component-meta">
+            <div class="row"><div class="k">padding</div><div>`0.9rem 2.8rem`</div></div>
+            <div class="row"><div class="k">radius</div><div>`3rem`</div></div>
+            <div class="row"><div class="k">font</div><div>`500`, `calc(1.285rem + .2625vw)`</div></div>
+            <div class="row"><div class="k">colors</div><div>dark `#000`, light `#FFF`, orange `#FA4616`</div></div>
+          </div>
+        </div>
+
+        <div class="card component-card">
+          <div class="component-card__head">
+            <div class="component-card__title">Primary navigation</div>
+            <button class="copy-btn" data-copy="cmp-nav">Copy</button>
+          </div>
+          <div class="component-demo">
+            <div class="demo-nav">
+              <div class="demo-nav__logo"></div>
+              <div class="demo-nav__links"><span></span><span></span><span></span></div>
+              <div class="demo-nav__icons"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+<pre id="cmp-nav">.primary-navigation {
+  padding: .8rem 0;
+  background: var(--pat-theme-back, #FFF);
+}
+
+@media (min-width: 768px) {
+  .primary-navigation { padding: 2.4rem 0; }
+}
+
+.sticky-header .is-pinned .primary-navigation {
+  padding: 1.2rem 0;
+  box-shadow: 0 4px 5px #00000024, 0 1px 10px #0000001f, 0 2px 4px -1px #0003;
+}</pre>
+          <div class="component-meta">
+            <div class="row"><div class="k">grid</div><div>`1fr 2fr 1fr`</div></div>
+            <div class="row"><div class="k">gap</div><div>`0.8rem`</div></div>
+            <div class="row"><div class="k">logo width</div><div>`12rem`</div></div>
+            <div class="row"><div class="k">theme</div><div>`#FFF` or `#000` wrapper driven</div></div>
+          </div>
+        </div>
+
+        <div class="card component-card">
+          <div class="component-card__head">
+            <div class="component-card__title">Card tile</div>
+            <button class="copy-btn" data-copy="cmp-card">Copy</button>
+          </div>
+          <div class="component-demo">
+            <div class="demo-cardtile">
+              <div class="demo-cardtile__image"></div>
+              <div class="demo-cardtile__content">
+                <div class="demo-cardtile__eyebrow">stories</div>
+                <div class="demo-cardtile__title">Earth-first editorial card</div>
+              </div>
+            </div>
+          </div>
+<pre id="cmp-card">.card-tile .card__inner {
+  border-radius: 8px;
+  padding-top: 120.482%;
+  background-color: #F5F5F5;
+  transition: transform .3s cubic-bezier(.38,.41,.27,1);
+}
+
+.is-dark .card-tile .card__inner {
+  background-color: #121212;
+}</pre>
+          <div class="component-meta">
+            <div class="row"><div class="k">surface</div><div>`#F5F5F5` light / `#121212` dark</div></div>
+            <div class="row"><div class="k">content</div><div>`3rem 3.2rem 2rem`</div></div>
+            <div class="row"><div class="k">title font</div><div>`Copernicus`, `500`, `-0.05em`</div></div>
+            <div class="row"><div class="k">ratio</div><div>`120.482%` inner, `58.2524%` image wrap</div></div>
+          </div>
+        </div>
+
+        <div class="card component-card">
+          <div class="component-card__head">
+            <div class="component-card__title">Product tile</div>
+            <button class="copy-btn" data-copy="cmp-product">Copy</button>
+          </div>
+          <div class="component-demo">
+            <div class="demo-product">
+              <div class="demo-product__img"></div>
+              <div>
+                <div style="margin-bottom:6px;font-weight:600;">Nano Puff Jacket</div>
+                <div class="demo-product__price"><span style="text-decoration:line-through;color:#4A4A4A;">$229</span> <span class="sale">$179</span></div>
+              </div>
+            </div>
+          </div>
+<pre id="cmp-product">.product-tile-simple__image {
+  width: 9.6rem;
+  height: 9.6rem;
+  aspect-ratio: 1;
+}
+
+.product-tile-simple .strike-through ~ .sales .value {
+  color: #FA4616;
+  font-weight: 300;
+}</pre>
+          <div class="component-meta">
+            <div class="row"><div class="k">image size</div><div>`9.6rem × 9.6rem`</div></div>
+            <div class="row"><div class="k">sale accent</div><div>`#FA4616`</div></div>
+            <div class="row"><div class="k">hover image</div><div>`.75s cubic-bezier(.38,.41,.27,1)`</div></div>
+            <div class="row"><div class="k">desktop vertical</div><div>`aspect-ratio: 315 / 380` at `992px+`</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="export" class="section export">
+      <div class="section__num">11 · Code Export</div>
+      <h2 class="section__title">코드 익스포트</h2>
+      <p class="section__lede">
+        현재 live CSS를 그대로 압축한 drop-in snippet. 복사 버튼으로 바로 가져갈 수 있다.
+      </p>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab is-active" data-tab="css">CSS snippet</button>
+          <button class="tab" data-tab="tokens">Token map</button>
+          <button class="copy-btn" data-copy-active>Copy active pane</button>
+        </div>
+
+        <div class="pane is-active" data-pane="css">
+<pre><code>/* Patagonia 2026-04-23 live CSS distilled */
+:root {
+  --pata-font-sans: "Ridgeway Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --pata-font-serif: "Copernicus", "Palatino Linotype", Palatino, Palladio, "URW Palladio L", "Book Antiqua", Baskerville, "Bookman Old Style", "Bitstream Charter", "Nimbus Roman No9 L", Garamond, "Apple Garamond", "ITC Garamond Narrow", "New Century Schoolbook", "Century Schoolbook", "Century Schoolbook L", Georgia, serif;
+  --pata-bg: #FFF;
+  --pata-fg: #000;
+  --pata-surface: #F5F5F5;
+  --pata-surface-dark: #121212;
+  --pata-brand: #FA4616;
+  --pata-warning: #FEB904;
+  --pata-success: #32B67A;
+  --pata-steppe: #61845B;
+  --pata-industrial: #485643;
+  --pata-info: #91ABE9;
+  --pata-radius-card: 8px;
+  --pata-radius-pill: 3rem;
+  --pata-shadow-elevated: 0 4px 5px #00000024, 0 1px 10px #0000001f, 0 2px 4px -1px #0003;
+}
+
+body {
+  font-family: var(--pata-font-sans);
+  font-weight: 300;
+  line-height: 1.5;
+  background: var(--pata-bg);
+  color: var(--pata-fg);
+}</code></pre>
+        </div>
+
+        <div class="pane" data-pane="tokens">
+<pre><code>{
+  "fonts": {
+    "body": "Ridgeway Sans",
+    "serif": "Copernicus",
+    "bodyWeight": 300,
+    "displayWeight": 500
+  },
+  "colors": {
+    "core": ["#000", "#FFF", "#F5F5F5", "#121212"],
+    "accent": ["#FA4616", "#F47B29", "#FEB904", "#32B67A", "#61845B", "#485643", "#91ABE9"]
+  },
+  "radius": {
+    "card": "8px",
+    "pill": "3rem",
+    "overlay": "1.6rem"
+  },
+  "motion": {
+    "hover": ".2s cubic-bezier(.235,0,.05,.95)",
+    "panel": ".3s-.6s cubic-bezier(.38,.41,.27,1)"
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="verdict" class="section">
+      <div class="section__num">12 · Do / Don't</div>
+      <h2 class="section__title">Do / Don't</h2>
+      <p class="section__lede">
+        Patagonia를 닮게 만드는 규칙은 생각보다 간단하다. 흑백 앵커를 지키고, 자연색은 소량만 써야 한다.
+      </p>
+      <div class="do-dont">
+        <div class="verdict verdict--do">
+          <h3>Do</h3>
+          <ul>
+            <li>`Ridgeway Sans` 300을 기본 body/UI 폰트로 두고, `Copernicus`는 serif accent로만 사용한다.</li>
+            <li>기본 페이지 톤은 `#FFF` / `#000` / `#F5F5F5` / `#121212`에 고정한다.</li>
+            <li>`#FA4616`, `#FEB904`, `#32B67A`, `#61845B`, `#485643`는 상태/테마/캠페인 accent로만 쓴다.</li>
+            <li>CTA는 `3rem` pill radius, 카드는 `8px`, overlay는 `1.6rem`로 계층별 반경을 나눈다.</li>
+            <li>hero와 card motion은 `.2s ~ .6s` cubic-bezier로 tactile하게만 유지한다.</li>
+          </ul>
+        </div>
+        <div class="verdict verdict--dont">
+          <h3>Don't</h3>
+          <ul>
+            <li>페이지 전체 배경을 `#32B67A`, `#61845B`, `#485643`로 두지 말 것. current home 기본 배경은 `#FFF`다.</li>
+            <li>primary CTA를 `#32B67A`나 `#FEB904`로 두지 말 것. 기본 CTA는 `#000` 또는 `#FFF`, 강한 브랜드 포인트만 `#FA4616`이다.</li>
+            <li>본문을 `font-weight: 400`으로 올리지 말 것. live body는 `300`이다.</li>
+            <li>`Avenir Next W02 Light`를 현재 기준 body font로 쓰지 말 것. live HTML/CSS에는 없다.</li>
+            <li>버튼과 카드에 `border-radius: 0`을 일괄 적용하지 말 것. pill CTA `3rem` + card `8px` 조합이 핵심이다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>Patagonia live CSS report · fetched 2026-04-23</div>
+      <div>`insane-design/examples/patagonia/design.md` 기반</div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const copyText = async (text, button) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      const original = button.textContent;
+      button.textContent = "Copied";
+      setTimeout(() => { button.textContent = original; }, 1400);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const target = document.getElementById(button.dataset.copy);
+      if (!target) return;
+      copyText(target.textContent, button);
+    });
+  });
+
+  document.querySelectorAll("[data-tab]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const root = button.closest(".card");
+      root.querySelectorAll("[data-tab]").forEach((tab) => tab.classList.remove("is-active"));
+      root.querySelectorAll("[data-pane]").forEach((pane) => pane.classList.remove("is-active"));
+      button.classList.add("is-active");
+      const pane = root.querySelector(`[data-pane="${button.dataset.tab}"]`);
+      if (pane) pane.classList.add("is-active");
+    });
+  });
+
+  document.querySelectorAll("[data-copy-active]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const root = button.closest(".card");
+      const pane = root.querySelector(".pane.is-active code");
+      if (!pane) return;
+      copyText(pane.textContent, button);
+    });
+  });
+</script>
+</body>
+</html>

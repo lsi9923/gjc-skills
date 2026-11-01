@@ -1,0 +1,7 @@
+interface:
+  display_name: "브라우저 한국어 라우팅"
+  short_description: "한국어 브라우저 요청을 Browser로 연결"
+  brand_color: "#2563EB"
+  default_prompt: "Use $browser-ko to open or inspect a web page from a Korean browser request."
+policy:
+  allow_implicit_invocation: true

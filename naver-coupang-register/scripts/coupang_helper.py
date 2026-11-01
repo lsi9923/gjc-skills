@@ -50,6 +50,7 @@ SOURCE_PRIORITY = [
     ("wingPopular", "윙 인기검색어 도구"),
     ("coupangAutocomplete", "쿠팡 자동완성"), ("coupangRelatedQueries", "쿠팡 관련검색어"),
     ("naverF12", "네이버 F12 근거"),
+    ("planKeywordSeeds", "확인된 상품 사실(plan keywordSeeds)"),
     ("keywords", "직접 입력(--keywords)"),
     ("keywordJson", "title_builder 근거"),
 ]
@@ -281,6 +282,24 @@ def main():
             brand_removed = list(dict.fromkeys(brand_removed + [nfc(b) for b in br if b]))
             if not name:
                 name = plan.get("cleanedName") or (plan.get("coupang") or {}).get("productName") or ""
+            seeds = (plan.get("keywordSeeds") or {}).get("seeds") or []
+            # 검색어는 소비자가 쓰는 표현만 쓴다(coupang-listing-seo 규칙 2·6).
+            # 원상품 제목 꼬리 키워드·이름 자체만 쓰고, 본문 번역 토큰(방지·스크린)과
+            # AI 생성 섹션 제목은 확인된 상품 사실이 아니므로 후보에서 뺀다.
+            curated = []
+            for s in seeds:
+                if not isinstance(s, dict):
+                    continue
+                src_name = str(s.get("source") or "")
+                kw = nfc(s.get("keyword"))
+                if not kw:
+                    continue
+                if src_name == "원상품 대표키워드(제목 꼬리)" or (
+                        src_name == "원상품명(전체)" and nlen(kw) <= 20
+                ):
+                    curated.append(kw)
+            if curated:
+                source_lists.setdefault("planKeywordSeeds", []).extend(curated)
         except Exception:
             pass
     if not name:

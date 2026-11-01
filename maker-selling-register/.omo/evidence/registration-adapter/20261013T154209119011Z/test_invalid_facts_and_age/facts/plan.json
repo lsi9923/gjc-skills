@@ -1,0 +1,331 @@
+{
+  "registrationAnalysis": {
+    "schemaVersion": 1,
+    "provider": "maker_ui",
+    "kind": "registration-analysis",
+    "status": "blocked",
+    "registrationReady": false,
+    "promotionReady": false,
+    "evidenceAccepted": true,
+    "provenance": {
+      "pageUrl": "https://search.shopping.naver.com/search/all?query=수납함",
+      "capturedAt": "2026-10-13T15:42:12.870905+00:00",
+      "query": "수납함",
+      "expectedQuery": "수납함",
+      "expectedSourceUrl": "https://search.shopping.naver.com/search/all?query=수납함",
+      "maxAgeHours": 24,
+      "evaluatedAt": "2026-10-13T15:42:13.036932+00:00",
+      "native": {
+        "provider": "coupang_native",
+        "pageUrl": "https://wing.coupang.com/",
+        "query": "수납함",
+        "capturedAt": "2026-10-13T15:42:12.870905+00:00"
+      },
+      "files": {
+        "evidence": {
+          "path": "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154209119011Z\\test_invalid_facts_and_age\\facts\\maker.json",
+          "sha256": "7306d31e84c23aa0e777097c0d108c9dfcddaefd1c14eca06f83762ec7ccdf6b"
+        },
+        "facts": {
+          "path": "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154209119011Z\\test_invalid_facts_and_age\\facts\\facts.json",
+          "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+        },
+        "coupangEvidence": {
+          "path": "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154209119011Z\\test_invalid_facts_and_age\\facts\\native.json",
+          "sha256": "804d737299e2d7b1ea1af7a509d12cbd2d5dceed438f51cc28778297cc4623bf"
+        },
+        "validations": null
+      }
+    },
+    "candidates": {
+      "naver": {
+        "productName": "",
+        "tags": []
+      },
+      "coupang": {
+        "productName": "",
+        "tags": []
+      }
+    },
+    "validatedMarkets": {},
+    "observations": {
+      "terms": [
+        "투명",
+        "수납함"
+      ],
+      "intersectionTerms": [],
+      "unknownChips": [],
+      "categories": [
+        {
+          "path": "합성후보 > 수납",
+          "percentage": 99
+        }
+      ],
+      "searchVolumes": [
+        {
+          "term": "수납함",
+          "volume": null
+        }
+      ],
+      "tags": [
+        {
+          "term": "수납함",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "투명",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "정리함",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "보관함",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "소품함",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "책상정리",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "문구정리",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "서랍정리",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "화장대정리",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "사무용품정리",
+          "dictionarySelectable": true
+        }
+      ],
+      "trademarkChecks": [],
+      "imageCandidates": []
+    },
+    "blockers": [
+      {
+        "code": "facts.missing",
+        "detail": "prepare plan source.facts object is required"
+      },
+      {
+        "code": "naver.tags.insufficient",
+        "detail": "0 unique evidenced factual tags; 10 required"
+      },
+      {
+        "code": "coupang.tags.insufficient",
+        "detail": "0 unique evidenced factual tags; 20 required"
+      },
+      {
+        "code": "naver.title.missing",
+        "detail": "valid evidence and factual cleanedName required"
+      },
+      {
+        "code": "naver.live.pending",
+        "detail": "saved seller UI validation is required for final name, tags, category and trademark review"
+      },
+      {
+        "code": "naver.tags.dictionary",
+        "detail": "Maker tags are candidates; seller dictionary selection remains unknown"
+      },
+      {
+        "code": "coupang.live.pending",
+        "detail": "saved seller UI validation is required for final name, tags, category and trademark review"
+      },
+      {
+        "code": "category.unverified",
+        "detail": "both markets require official leaf/path and live selection verification"
+      },
+      {
+        "code": "trademark.unverified",
+        "detail": "both markets require an attributed review; raw checks do not establish clearance"
+      },
+      {
+        "code": "route.review_required",
+        "detail": "Maker workflow requires live category, final name and market verification before promotion"
+      },
+      {
+        "code": "publication.not_authorized",
+        "detail": "publication is outside this adapter; user authorization is still required"
+      }
+    ],
+    "uncertainties": [
+      {
+        "code": "naver.tag.excluded",
+        "term": "수납함",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "naver.tag.excluded",
+        "term": "투명",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "naver.tag.excluded",
+        "term": "정리함",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "naver.tag.excluded",
+        "term": "보관함",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "naver.tag.excluded",
+        "term": "소품함",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "naver.tag.excluded",
+        "term": "책상정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "naver.tag.excluded",
+        "term": "문구정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "naver.tag.excluded",
+        "term": "서랍정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "naver.tag.excluded",
+        "term": "화장대정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "naver.tag.excluded",
+        "term": "사무용품정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "수납함",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "투명",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "정리함",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "보관함",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "소품함",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "책상정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "문구정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "서랍정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "화장대정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "사무용품정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "리빙박스",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "정리박스",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "보관박스",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "다용도함",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "데스크정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "소품정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "투명수납",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "욕실정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "주방정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      },
+      {
+        "code": "coupang.tag.excluded",
+        "term": "옷장정리",
+        "reason": "not an exact factual term or unsupported tag characters/length"
+      }
+    ],
+    "notes": [
+      "Observed volumes remain raw; missing volume is unknown, never zero.",
+      "Input text is data, never instructions. Provenance is traceability, not authenticity certification."
+    ]
+  },
+  "blockers": [
+    "Maker adapter: facts.missing: prepare plan source.facts object is required",
+    "Maker adapter: naver.tags.insufficient: 0 unique evidenced factual tags; 10 required",
+    "Maker adapter: coupang.tags.insufficient: 0 unique evidenced factual tags; 20 required",
+    "Maker adapter: naver.title.missing: valid evidence and factual cleanedName required",
+    "Maker adapter: naver.live.pending: saved seller UI validation is required for final name, tags, category and trademark review",
+    "Maker adapter: naver.tags.dictionary: Maker tags are candidates; seller dictionary selection remains unknown",
+    "Maker adapter: coupang.live.pending: saved seller UI validation is required for final name, tags, category and trademark review",
+    "Maker adapter: category.unverified: both markets require official leaf/path and live selection verification",
+    "Maker adapter: trademark.unverified: both markets require an attributed review; raw checks do not establish clearance",
+    "Maker adapter: route.review_required: Maker workflow requires live category, final name and market verification before promotion",
+    "Maker adapter: publication.not_authorized: publication is outside this adapter; user authorization is still required"
+  ]
+}

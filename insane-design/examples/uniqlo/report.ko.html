@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UNIQLO — Design System Report</title>
+<style>
+  :root {
+    --brand: #e00;
+    --ink: #000;
+    --ink-hover: #2a2a2a;
+    --ink-pressed: #3e3e3e;
+    --muted: #6a6a6a;
+    --disabled: #ababab;
+    --bg: #fff;
+    --bg-subtle: #f4f4f4;
+    --line: #dadada;
+    --link: #005db5;
+    --link-hover: #006ed7;
+    --positive: #00ab0f;
+    --brand-hover: #ef5555;
+    --brand-heart-hover: #dd3535;
+    --panel: #fafafa;
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+    --font-display: UniqloProRegular, system-ui, -apple-system, sans-serif;
+    --font-body: "Twemoji Country Flags", "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  a { color: inherit; text-decoration: none; }
+  code, pre, kbd { font-family: var(--font-mono); }
+  img { display: block; max-width: 100%; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .toc {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow: auto;
+    padding: 28px 24px 32px 32px;
+    border-right: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .toc__brand {
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .toc__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .toc__sub {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .toc__group {
+    margin-top: 18px;
+  }
+  .toc__label {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc li + li {
+    margin-top: 2px;
+  }
+  .toc a {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-size: 13px;
+    transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+  }
+  .toc a:hover {
+    border-color: var(--line);
+    color: var(--ink);
+    background: var(--panel);
+  }
+  .toc__num {
+    color: var(--disabled);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .toc__foot {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .main {
+    min-width: 0;
+  }
+
+  section, .hero, .footer {
+    padding: 56px 64px;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer {
+    border-bottom: 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 3vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+  }
+  .hero h1 span {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    font-family: var(--font-body);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .hero__lede {
+    max-width: 860px;
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .hero__image {
+    margin-top: 28px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .hero__image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .warning {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-left: 4px solid var(--brand);
+    background: #fff6f6;
+    color: var(--ink-hover);
+  }
+  .warning code {
+    background: #ffe5e5;
+    padding: 1px 5px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .stat {
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .stat__label {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .stat__value {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .stat__hint {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .quickstart {
+    margin-top: 28px;
+    border: 1px solid var(--line);
+  }
+  .quickstart__head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .quickstart__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .quickstart__grid pre {
+    margin: 0;
+    min-height: 100%;
+    padding: 18px;
+    background: #050505;
+    color: #f7f7f7;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow: auto;
+    border-right: 1px solid #1c1c1c;
+  }
+  .quickstart__grid pre:last-child {
+    border-right: 0;
+  }
+
+  .section__num {
+    margin: 0 0 10px;
+    color: var(--disabled);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .section__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1.15;
+  }
+  .section__lede {
+    max-width: 780px;
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .stack-grid,
+  .component-grid,
+  .export-grid,
+  .verdict-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .stack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .component-grid,
+  .verdict-grid,
+  .export-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card {
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .card__head {
+    margin: 0;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .card__body {
+    padding: 18px;
+  }
+  .card__body p:first-child {
+    margin-top: 0;
+  }
+  .card__body p:last-child {
+    margin-bottom: 0;
+  }
+  .card__body ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .card__body li + li {
+    margin-top: 8px;
+  }
+
+  .keyword-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .keyword {
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    font-size: 12px;
+    color: var(--ink-hover);
+  }
+
+  .table-wrap {
+    margin-top: 28px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+  }
+  th, td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    font-size: 14px;
+  }
+  th {
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .swatch {
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .swatch__chip {
+    height: 78px;
+    border-bottom: 1px solid var(--line);
+  }
+  .swatch__body {
+    padding: 12px;
+  }
+  .swatch__name {
+    margin: 0 0 4px;
+    font-size: 13px;
+  }
+  .swatch__hex {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-family: var(--font-mono);
+  }
+
+  .code {
+    margin-top: 20px;
+    border: 1px solid var(--line);
+    background: #050505;
+    color: #f7f7f7;
+    overflow: auto;
+  }
+  .code pre {
+    margin: 0;
+    padding: 18px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .agent-list {
+    margin-top: 20px;
+    padding-left: 18px;
+  }
+  .agent-list li + li {
+    margin-top: 10px;
+  }
+
+  .do-card {
+    border-top: 3px solid var(--ink);
+  }
+  .dont-card {
+    border-top: 3px solid var(--brand);
+  }
+
+  @media (max-width: 1200px) {
+    .stats,
+    .stack-grid,
+    .component-grid,
+    .export-grid,
+    .verdict-grid,
+    .swatch-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 980px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .toc {
+      position: relative;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    section, .hero, .footer {
+      padding: 36px 24px;
+    }
+    .quickstart__grid,
+    .stats,
+    .stack-grid,
+    .component-grid,
+    .export-grid,
+    .verdict-grid,
+    .swatch-grid {
+      grid-template-columns: 1fr;
+    }
+    .quickstart__grid pre {
+      border-right: 0;
+      border-bottom: 1px solid #1c1c1c;
+    }
+    .quickstart__grid pre:last-child {
+      border-bottom: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc">
+    <div class="toc__brand">
+      <h1 class="toc__title">UNIQLO</h1>
+      <div class="toc__sub">Design System Report</div>
+    </div>
+
+    <div class="toc__group">
+      <p class="toc__label">Overview</p>
+      <ul>
+        <li><a href="#hero"><span class="toc__num">00</span><span>한눈에 보기</span></a></li>
+        <li><a href="#mood"><span class="toc__num">01</span><span>분위기와 철학</span></a></li>
+        <li><a href="#provenance"><span class="toc__num">02</span><span>출처와 수집 기준</span></a></li>
+        <li><a href="#stack"><span class="toc__num">03</span><span>테크 스택</span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc__group">
+      <p class="toc__label">Foundations</p>
+      <ul>
+        <li><a href="#typography"><span class="toc__num">04</span><span>타이포그래피</span></a></li>
+        <li><a href="#colors"><span class="toc__num">05</span><span>컬러</span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc__group">
+      <p class="toc__label">Tokens</p>
+      <ul>
+        <li><a href="#spacing"><span class="toc__num">06</span><span>스페이싱</span></a></li>
+        <li><a href="#radius"><span class="toc__num">07</span><span>라디우스</span></a></li>
+        <li><a href="#shadows"><span class="toc__num">08</span><span>섀도우</span></a></li>
+        <li><a href="#motion"><span class="toc__num">09</span><span>모션</span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc__group">
+      <p class="toc__label">Structure</p>
+      <ul>
+        <li><a href="#layout-patterns"><span class="toc__num">10</span><span>레이아웃 패턴</span></a></li>
+        <li><a href="#responsive"><span class="toc__num">11</span><span>반응형</span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc__group">
+      <p class="toc__label">Patterns</p>
+      <ul>
+        <li><a href="#components"><span class="toc__num">12</span><span>컴포넌트</span></a></li>
+        <li><a href="#voice"><span class="toc__num">13</span><span>네이밍 톤</span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc__group">
+      <p class="toc__label">Code</p>
+      <ul>
+        <li><a href="#export"><span class="toc__num">14</span><span>CSS / Tailwind</span></a></li>
+        <li><a href="#agent"><span class="toc__num">15</span><span>에이전트 가이드</span></a></li>
+        <li><a href="#verdict"><span class="toc__num">16</span><span>Do / Don’t</span></a></li>
+      </ul>
+    </div>
+
+    <div class="toc__foot">
+      Generated from downloaded CSS only<br/>
+      Fetched 2026-04-23<br/>
+      3 bundles / 785,233 bytes
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="hero" class="hero">
+      <p class="eyebrow">Design System Report</p>
+      <h1>UNIQLO<span>brand-global-ec-uikit + ec-components</span></h1>
+      <p class="hero__lede">실제 CSS 3개 번들을 확인하면 UNIQLO의 시각 언어는 red-first라기보다 black/white/gray utility system에 가깝다. red는 분명 존재하지만 promo, error, favorite heart처럼 작은 상태 면적에 제한적으로만 쓰인다.</p>
+
+      <div class="hero__image">
+        <img src="screenshots/hero-cropped.png" alt="UNIQLO 홈페이지 스크린샷" />
+      </div>
+
+      <div class="warning">
+        다운로드한 세 개의 CSS 번들 안에서는 literal <code>#FF0000</code>가 발견되지 않았다. brand red 계열 literal은 <code>#e00</code>, <code>#ee3535</code>, <code>#ef5555</code>, <code>#dd3535</code>로 나타난다.
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <p class="stat__label">Source</p>
+          <p class="stat__value">uniqlo.com/us/en</p>
+          <p class="stat__hint">navigation CSS bundles</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label">Fetched</p>
+          <p class="stat__value">2026-04-23</p>
+          <p class="stat__hint">curl_cffi Safari impersonation</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label">Bundles</p>
+          <p class="stat__value">3</p>
+          <p class="stat__hint">559,312 / 136,687 / 89,234 bytes</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label">Confirmed `--ec-*`</p>
+          <p class="stat__value">11</p>
+          <p class="stat__hint">search, nav, tabs, product table</p>
+        </div>
+      </div>
+
+      <div class="quickstart">
+        <div class="quickstart__head">Quick Start — source-exact token set</div>
+        <div class="quickstart__grid">
+<pre>/* 1. typography */
+:root {
+  --font-display: UniqloProRegular, sans-serif;
+  --font-display-light: UniqloProLight, system-ui, -apple-system, sans-serif;
+  --font-body-en: "Twemoji Country Flags", "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-semi-bold: 600;
+  --letter-spacing-uniqlo-pro: 0.025rem;
+  --line-height-body: 1.5;
+}</pre>
+<pre>/* 2. colors */
+:root {
+  --fg: #000;
+  --fg-hover: #2a2a2a;
+  --fg-pressed: #3e3e3e;
+  --fg-muted: #6a6a6a;
+  --fg-disabled: #ababab;
+  --bg: #fff;
+  --bg-subtle: #f4f4f4;
+  --border: #dadada;
+  --brand-accent: #e00;
+  --brand-accent-hover: #ef5555;
+  --utility-link: #005db5;
+  --utility-link-hover: #006ed7;
+}</pre>
+<pre>/* 3. shape + layout */
+:root {
+  --radius-ui: 0;
+  --radius-pill: 999px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --nav-height-lg: 64px;
+  --nav-height-sm: 56px;
+  --target-min: 44px;
+}
+.button,
+.chip,
+.tab {
+  border-radius: var(--radius-ui);
+  min-height: var(--target-min);
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="mood">
+      <p class="section__num">01</p>
+      <h2 class="section__title">분위기와 철학</h2>
+      <p class="section__lede">UNIQLO의 downloaded CSS는 미니멀 브랜드 이미지를 구체적인 utility token으로 환원한다. black action surfaces, white canvas, gray separation, narrow red accents가 핵심이다.</p>
+
+      <div class="stack-grid">
+        <div class="card">
+          <h3 class="card__head">Monochrome First</h3>
+          <div class="card__body">
+            <p>literal color count 상위는 <code>#FFFFFF</code>, <code>#000000</code>, <code>#DADADA</code>, <code>#ABABAB</code> 순이다. red보다 white/black/gray가 더 자주 등장한다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card__head">Red Is Sparse</h3>
+          <div class="card__body">
+            <p><code>#e00</code> 계열은 <code>promotional</code>, <code>error</code>, <code>selected-heart</code>, red dot indicator 같은 작은 상태 면적에 집중된다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card__head">Typography Split</h3>
+          <div class="card__body">
+            <p>Latin UI는 <code>UniqloPro*</code> family가 담당하고, body text는 Helvetica/Arial/system stack으로 떨어진다. locale-specific selector 분기도 분명하다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card__head">Square Utility</h3>
+          <div class="card__body">
+            <p>button height 32/40/50/52용 radius token이 모두 <code>0</code>이다. rounded lifestyle card가 아니라 square retail utility grammar다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="keyword-row">
+        <span class="keyword">black primary ramp</span>
+        <span class="keyword">white canvas</span>
+        <span class="keyword">gray separators</span>
+        <span class="keyword">red promo/error</span>
+        <span class="keyword">blue utility</span>
+        <span class="keyword">UniqloPro + system</span>
+        <span class="keyword">44px targets</span>
+        <span class="keyword">64 / 56 header</span>
+      </div>
+    </section>
+
+    <section id="provenance">
+      <p class="section__num">02</p>
+      <h2 class="section__title">출처와 수집 기준</h2>
+      <p class="section__lede">값은 모두 실제 다운로드된 CSS literal, selector, custom property만 사용했다. HTML screenshot은 설명 보조 용도이고 token source는 전부 CSS다.</p>
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><th>Source URL</th><td><code>https://www.uniqlo.com/us/en</code></td></tr>
+            <tr><th>Extractor</th><td><code>python3 + curl_cffi</code> with <code>requests.Session(impersonate="safari")</code></td></tr>
+            <tr><th>Referer</th><td><code>https://www.uniqlo.com/</code></td></tr>
+            <tr><th>Bundle 1</th><td><code>brand-global-ec-uikit-ece049ccc6d736d49b41.css</code> — 559,312 bytes</td></tr>
+            <tr><th>Bundle 2</th><td><code>fr-ito-web-react-ece049ccc6d736d49b41.css</code> — 136,687 bytes</td></tr>
+            <tr><th>Bundle 3</th><td><code>ec-components-ece049ccc6d736d49b41.css</code> — 89,234 bytes</td></tr>
+            <tr><th>Total inspected CSS</th><td>785,233 bytes</td></tr>
+            <tr><th>@font-face</th><td><code>UniqloProRegular</code>, <code>UniqloProBold</code>, <code>UniqloProLight</code>, <code>swiper-icons</code></td></tr>
+            <tr><th>Confirmed <code>--ec-*</code></th><td>11 custom properties</td></tr>
+            <tr><th>Literal <code>#FF0000</code></th><td>not found in these bundles</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="stack">
+      <p class="section__num">03</p>
+      <h2 class="section__title">테크 스택</h2>
+      <p class="section__lede">downloaded asset naming과 selector structure 기준으로 정리한 CSS architecture 요약이다.</p>
+      <div class="stack-grid">
+        <div class="card">
+          <h3 class="card__head">Bundle split</h3>
+          <div class="card__body">
+            <p><code>brand-global-ec-uikit</code>가 global token과 utility layer를, <code>ec-components</code>가 search / tabs / product-table용 module token을 제공한다. <code>fr-ito-web-react</code>라는 asset name도 함께 확인된다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card__head">Class naming</h3>
+          <div class="card__body">
+            <p><code>.fr-ec-*</code>, <code>.ec-*</code>, <code>.navigation-*</code>, <code>.tab-group-*</code>, <code>.product-table*</code>처럼 기능명 중심 naming이다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card__head">Theme</h3>
+          <div class="card__body">
+            <p>default는 light다. <code>--fill-secondary-color: #fff</code>, <code>--fill-background-color: #f4f4f4</code>, <code>--text-primary-dark-color: #000</code>가 기본 축이다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card__head">Responsive</h3>
+          <div class="card__body">
+            <p>core breakpoints는 <code>599px</code>, <code>600px</code>, <code>959px</code>, <code>960px</code>, <code>1249px</code>다. <code>--grid-size-lg</code>는 1200px이다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="typography">
+      <p class="section__num">04</p>
+      <h2 class="section__title">타이포그래피</h2>
+      <p class="section__lede">Latin custom font와 locale-specific system stack이 동시에 존재한다. body text는 의외로 system stack 비중이 높고, display/UI만 custom family가 강하게 걸린다.</p>
+
+      <div class="stack-grid">
+        <div class="card">
+          <h3 class="card__head">Font stack</h3>
+          <div class="card__body">
+            <ul>
+              <li><code>UniqloProBold, system-ui, -apple-system, sans-serif</code></li>
+              <li><code>UniqloProRegular, sans-serif</code></li>
+              <li><code>UniqloProLight, system-ui, -apple-system, sans-serif</code></li>
+              <li><code>"Twemoji Country Flags", "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif</code></li>
+              <li><code>"Twemoji Country Flags", "ヒラギノ角ゴ Pro", ... , sans-serif</code></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card__head">Weights and rhythm</h3>
+          <div class="card__body">
+            <p>weights는 <code>300 / 400 / 500 / 600 / 700 / 800</code>. line-height token은 <code>1 / 1.1 / 1.2 / 1.3 / 1.4 / 1.5</code>. tracking token은 <code>0.025rem</code> 하나가 명시적으로 잡혀 있다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Scale</th><th>Token</th><th>Value</th><th>Representative selector</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Latin</td><td><code>--type-scale-latin-minus-2</code></td><td>0.75rem</td><td><code>.caption--small</code></td></tr>
+            <tr><td>Latin</td><td><code>--type-scale-latin-minus-1</code></td><td>0.875rem</td><td><code>.title--standard</code></td></tr>
+            <tr><td>Latin</td><td><code>--type-scale-latin-base</code></td><td>1rem</td><td><code>.label--small</code></td></tr>
+            <tr><td>Latin</td><td><code>--type-scale-latin-plus-1</code></td><td>1.125rem</td><td><code>.display--display5</code></td></tr>
+            <tr><td>Latin</td><td><code>--type-scale-latin-plus-2</code></td><td>1.25rem</td><td><code>.title--media-banner-product-name</code></td></tr>
+            <tr><td>CJK</td><td><code>--type-scale-cjk-minus-1</code></td><td>0.8125rem</td><td><code>.body--small</code></td></tr>
+            <tr><td>CJK</td><td><code>--type-scale-cjk-base</code></td><td>0.9375rem</td><td><code>.body--standard</code></td></tr>
+            <tr><td>CJK</td><td><code>--type-scale-cjk-plus-3</code></td><td>1.375rem</td><td><code>.display--display3</code></td></tr>
+            <tr><td>CJK</td><td><code>--type-scale-cjk-plus-5</code></td><td>1.875rem</td><td><code>.display--display2</code></td></tr>
+            <tr><td>CJK</td><td><code>--type-scale-cjk-plus-6</code></td><td>2.25rem</td><td><code>.display--display1</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="colors">
+      <p class="section__num">05</p>
+      <h2 class="section__title">컬러</h2>
+      <p class="section__lede">red·white·black 브랜드 인상은 분명하지만, CSS literal로 보면 white / black / gray가 더 자주 나온다. blue와 green은 utility/state 역할이다.</p>
+
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch__chip" style="background:#000;"></div><div class="swatch__body"><p class="swatch__name">Primary fill</p><p class="swatch__hex">#000</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#fff;"></div><div class="swatch__body"><p class="swatch__name">Secondary / white</p><p class="swatch__hex">#fff</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#f4f4f4;"></div><div class="swatch__body"><p class="swatch__name">Surface</p><p class="swatch__hex">#f4f4f4</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#dadada;"></div><div class="swatch__body"><p class="swatch__name">Divider</p><p class="swatch__hex">#dadada</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#6a6a6a;"></div><div class="swatch__body"><p class="swatch__name">Muted text</p><p class="swatch__hex">#6a6a6a</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#ababab;"></div><div class="swatch__body"><p class="swatch__name">Disabled</p><p class="swatch__hex">#ababab</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#e00;"></div><div class="swatch__body"><p class="swatch__name">Promo / error red</p><p class="swatch__hex">#e00</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#ef5555;"></div><div class="swatch__body"><p class="swatch__name">Red hover</p><p class="swatch__hex">#ef5555</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#dd3535;"></div><div class="swatch__body"><p class="swatch__name">Heart hover</p><p class="swatch__hex">#dd3535</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#005db5;"></div><div class="swatch__body"><p class="swatch__name">Noticeable</p><p class="swatch__hex">#005db5</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#006ed7;"></div><div class="swatch__body"><p class="swatch__name">Noticeable hover</p><p class="swatch__hex">#006ed7</p></div></div>
+        <div class="swatch"><div class="swatch__chip" style="background:#00ab0f;"></div><div class="swatch__body"><p class="swatch__name">Positive</p><p class="swatch__hex">#00ab0f</p></div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Rank</th><th>Hex</th><th>Count</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><code>#FFFFFF</code></td><td>266</td><td>canvas / neutral surfaces</td></tr>
+            <tr><td>2</td><td><code>#000000</code></td><td>188</td><td>text / fill / active state</td></tr>
+            <tr><td>3</td><td><code>#DADADA</code></td><td>172</td><td>lines / separators</td></tr>
+            <tr><td>4</td><td><code>#ABABAB</code></td><td>115</td><td>disabled / low-emphasis text</td></tr>
+            <tr><td>5</td><td><code>#EE0000</code></td><td>86</td><td>promo / error accent</td></tr>
+            <tr><td>6</td><td><code>#6A6A6A</code></td><td>81</td><td>muted text / secondary border</td></tr>
+            <tr><td>7</td><td><code>#F4F4F4</code></td><td>77</td><td>surface background</td></tr>
+            <tr><td>8</td><td><code>#005DB5</code></td><td>73</td><td>noticeable / link utility</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="spacing">
+      <p class="section__num">06</p>
+      <h2 class="section__title">스페이싱</h2>
+      <p class="section__lede">spacing scale은 4px base를 그대로 노출한다. 44px minimum target과 52px navigation spacing이 같이 보인다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Token</th><th>Value</th><th>Observed use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--spacing4</code></td><td>4px</td><td>app icon offset, tight gaps</td></tr>
+            <tr><td><code>--spacing8</code></td><td>8px</td><td>product tile bottom margin</td></tr>
+            <tr><td><code>--spacing12</code></td><td>12px</td><td>search button horizontal padding</td></tr>
+            <tr><td><code>--spacing16</code></td><td>16px</td><td>product table left padding</td></tr>
+            <tr><td><code>--spacing24</code></td><td>24px</td><td>navigation search right spacing token family</td></tr>
+            <tr><td><code>--spacing44</code></td><td>44px</td><td>minimum target size echo</td></tr>
+            <tr><td><code>--spacing52</code></td><td>52px</td><td>desktop gender tab left padding</td></tr>
+            <tr><td><code>--spacing88</code></td><td>88px</td><td>large spacing token</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="radius">
+      <p class="section__num">07</p>
+      <h2 class="section__title">라디우스</h2>
+      <p class="section__lede">generic radius token은 존재하지만 action/button tier의 raw radius token이 전부 0이어서 실제 인상은 매우 square하다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Token</th><th>Value</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--border-radius-pill</code></td><td>999px</td><td>pill / chip</td></tr>
+            <tr><td><code>--border-radius-round</code></td><td>0</td><td>core square bias</td></tr>
+            <tr><td><code>--border-radius-button-h-32</code></td><td>0</td><td>button radius</td></tr>
+            <tr><td><code>--border-radius-button-h-40</code></td><td>0</td><td>button radius</td></tr>
+            <tr><td><code>--border-radius-button-h-50</code></td><td>0</td><td>button radius</td></tr>
+            <tr><td><code>--border-radius-button-h-52</code></td><td>0</td><td>button radius</td></tr>
+            <tr><td><code>--borderRadius4</code></td><td>4px</td><td>generic small radius</td></tr>
+            <tr><td><code>--borderRadius8</code></td><td>8px</td><td>generic medium radius</td></tr>
+            <tr><td><code>--borderRadius12</code></td><td>12px</td><td>generic large radius</td></tr>
+            <tr><td><code>--borderRadius16</code></td><td>16px</td><td>generic extra radius</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="shadows">
+      <p class="section__num">08</p>
+      <h2 class="section__title">섀도우</h2>
+      <p class="section__lede">shadow는 존재하지만 black-on-white utility UI에 맞춰 매우 보수적이다. blur가 커져도 opacity는 낮다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Token</th><th>Value</th><th>Signal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--shadow-floating</code></td><td>0px 2px 4px #0003</td><td>floating surfaces</td></tr>
+            <tr><td><code>--shadow-floating-er</code></td><td>0px 0px 10px #0000001a</td><td>extended blur</td></tr>
+            <tr><td><code>--shadow-other</code></td><td>0px 2px 2px #0009</td><td>denser edge shadow</td></tr>
+            <tr><td><code>--shadow-chip</code></td><td>0px 0px 4px #000c</td><td>chip shadow</td></tr>
+            <tr><td><code>--shadowBottom1</code></td><td>0px 1px 1px #00000080</td><td>subtle elevation</td></tr>
+            <tr><td><code>--shadowBottom4</code></td><td>0px 2px 4px #0000001a</td><td>panel/flyout</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="motion">
+      <p class="section__num">09</p>
+      <h2 class="section__title">모션</h2>
+      <p class="section__lede">duration token은 150ms부터 500ms까지 있고 easing은 material-like cubic-bezier family다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Token</th><th>Value</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--animate-duration-shortest</code></td><td>150ms</td></tr>
+            <tr><td><code>--animate-duration-micro</code></td><td>180ms</td></tr>
+            <tr><td><code>--animate-duration-shorter</code></td><td>200ms</td></tr>
+            <tr><td><code>--animate-duration-enter</code></td><td>225ms</td></tr>
+            <tr><td><code>--animate-duration-normal</code></td><td>300ms</td></tr>
+            <tr><td><code>--animate-duration-complex</code></td><td>375ms</td></tr>
+            <tr><td><code>--animate-duration-macro</code></td><td>500ms</td></tr>
+            <tr><td><code>--animate-ease-in-out</code></td><td>cubic-bezier(0.4,0,0.2,1)</td></tr>
+            <tr><td><code>--animate-ease-out</code></td><td>cubic-bezier(0.0,0,0.2,1)</td></tr>
+            <tr><td><code>--animate-ease-sharp</code></td><td>cubic-bezier(0.4,0,0.6,1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="layout-patterns">
+      <p class="section__num">10</p>
+      <h2 class="section__title">레이아웃 패턴</h2>
+      <p class="section__lede">layout token은 매우 구체적이다. grid width, header height, logo size, tabs width, search width가 모두 custom property로 드러난다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Token</th><th>Value</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--root-font-size</code></td><td>16px</td><td>base font size</td></tr>
+            <tr><td><code>--min-target-size</code></td><td>44px</td><td>minimum tap area</td></tr>
+            <tr><td><code>--grid-size-lg</code></td><td>1200px</td><td>main grid width</td></tr>
+            <tr><td><code>--grid-size-lg-limit-with-fixed-margin</code></td><td>1248px</td><td>fixed margin threshold</td></tr>
+            <tr><td><code>--grid-size-lg-limit-with-auto-margin</code></td><td>1249px</td><td>auto margin threshold</td></tr>
+            <tr><td><code>--ec-navigation-header-height-lg</code></td><td>64px</td><td>desktop header</td></tr>
+            <tr><td><code>--ec-navigation-header-height-sm</code></td><td>56px</td><td>mobile header</td></tr>
+            <tr><td><code>--ec-tabs-max-width</code></td><td>412px</td><td>centered tabs</td></tr>
+            <tr><td><code>--ec-search-max-width</code></td><td>976px</td><td>navigation search content</td></tr>
+            <tr><td><code>--ec-product-table-content-gap</code></td><td>1px</td><td>comparison table gap</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code">
+<pre>.navigation-header__wrapper {
+  height: var(--ec-navigation-header-height-lg);
+}
+.navigation-search__content {
+  max-width: var(--ec-search-max-width);
+  width: 100%;
+}
+.navigation-header__gender-tab__center .tab-group-outer-wrapper {
+  max-width: var(--ec-tabs-max-width);
+  width: 100%;
+}</pre>
+      </div>
+    </section>
+
+    <section id="responsive">
+      <p class="section__num">11</p>
+      <h2 class="section__title">반응형</h2>
+      <p class="section__lede">599 / 959 / 960 경계가 search, navigation, logo sizing에 직접 연결된다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Breakpoint</th><th>Value</th><th>Observed behavior</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>small max</td><td>599px</td><td>header 56px, logo 63 × 28, search button 231px / 38px</td></tr>
+            <tr><td>medium min</td><td>600px</td><td>app download button wrapper hidden</td></tr>
+            <tr><td>medium max</td><td>959px</td><td>center gender tabs hidden, search width 324px</td></tr>
+            <tr><td>large min</td><td>960px</td><td>header 64px, search width 382px, center tabs restored</td></tr>
+            <tr><td>auto margin threshold</td><td>1249px</td><td>grid auto margin limit</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code">
+<pre>.ec-button--search-bar {
+  max-width: var(--ec-search-bar-button-max-width-lg);
+  padding: 0 var(--spacing12);
+  width: 100vw;
+}
+@media screen and (max-width:959px) {
+  .ec-button--search-bar { max-width: var(--ec-search-bar-button-max-width-md); }
+}
+@media screen and (max-width:599px) {
+  .ec-button--search-bar {
+    height: var(--ec-search-bar-button-height-sm);
+    max-width: var(--ec-search-bar-button-max-width-sm);
+  }
+}</pre>
+      </div>
+    </section>
+
+    <section id="components">
+      <p class="section__num">12</p>
+      <h2 class="section__title">컴포넌트</h2>
+      <p class="section__lede">`--ec-*` namespace는 navigation/search/product-table처럼 실제 e-commerce module에 집중된다.</p>
+      <div class="component-grid">
+        <div class="card">
+          <h3 class="card__head">Navigation header</h3>
+          <div class="card__body">
+            <ul>
+              <li>background — <code>#fff</code></li>
+              <li>wrapper height — <code>64px</code> / <code>56px</code></li>
+              <li>logo max size — <code>75px × 34px</code> / <code>63px × 28px</code></li>
+              <li>tabs max — <code>412px</code></li>
+              <li>search max — <code>976px</code></li>
+              <li>red dot indicator — <code>6px × 6px</code>, <code>background: #e00</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card__head">Search bar button</h3>
+          <div class="card__body">
+            <ul>
+              <li>desktop max width — <code>382px</code></li>
+              <li>tablet max width — <code>324px</code></li>
+              <li>mobile max width — <code>231px</code></li>
+              <li>mobile height — <code>38px</code></li>
+              <li>padding — <code>0 12px</code></li>
+              <li>tappable offset — <code>-3px</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card__head">Tab group</h3>
+          <div class="card__body">
+            <ul>
+              <li>border bottom — <code>1px solid #dadada</code></li>
+              <li>active tab color — <code>#000</code></li>
+              <li>active hover — <code>#2a2a2a</code></li>
+              <li>fit-content variation removes border and uses even spacing</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card__head">Product comparison table</h3>
+          <div class="card__body">
+            <ul>
+              <li>table left padding — <code>16px</code></li>
+              <li>inner gap — <code>1px</code></li>
+              <li>tile bottom margin — <code>8px</code></li>
+              <li>layout uses fixed table layout for comparison cells</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="voice">
+      <p class="section__num">13</p>
+      <h2 class="section__title">네이밍 톤</h2>
+      <p class="section__lede">CSS만 기준으로 보면 copy tone 자체보다 state/function naming이 훨씬 명확하게 드러난다.</p>
+      <div class="card">
+        <h3 class="card__head">Observed naming pattern</h3>
+        <div class="card__body">
+          <p><code>primary</code>, <code>secondary</code>, <code>promotional</code>, <code>noticeable</code>, <code>positive</code>, <code>selected-heart</code>, <code>navigation-search</code>, <code>product-table</code>처럼 utilitarian naming이 우세하다. 감성적인 naming보다 기능과 상태를 우선하는 retail utility 톤이다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="export">
+      <p class="section__num">14</p>
+      <h2 class="section__title">CSS / Tailwind Export</h2>
+      <p class="section__lede">아래 preset은 모두 실제 CSS literal과 custom property만으로 구성했다.</p>
+      <div class="export-grid">
+        <div class="card">
+          <h3 class="card__head">CSS tokens</h3>
+          <div class="code"><pre>:root {
+  --uq-font-display: UniqloProRegular, sans-serif;
+  --uq-font-display-light: UniqloProLight, system-ui, -apple-system, sans-serif;
+  --uq-font-body-en: "Twemoji Country Flags", "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, sans-serif;
+
+  --uq-fg: #000;
+  --uq-fg-hover: #2a2a2a;
+  --uq-fg-pressed: #3e3e3e;
+  --uq-fg-muted: #6a6a6a;
+  --uq-fg-disabled: #ababab;
+  --uq-bg: #fff;
+  --uq-bg-subtle: #f4f4f4;
+  --uq-border: #dadada;
+
+  --uq-brand: #e00;
+  --uq-brand-hover: #ef5555;
+  --uq-brand-heart-hover: #dd3535;
+  --uq-link: #005db5;
+  --uq-link-hover: #006ed7;
+  --uq-positive: #00ab0f;
+
+  --uq-radius: 0;
+  --uq-radius-pill: 999px;
+  --uq-shadow-floating: 0px 2px 4px #0003;
+
+  --uq-space-12: 12px;
+  --uq-space-16: 16px;
+  --uq-space-44: 44px;
+  --uq-space-52: 52px;
+
+  --uq-nav-h-lg: 64px;
+  --uq-nav-h-sm: 56px;
+  --uq-search-max: 976px;
+  --uq-tabs-max: 412px;
+}</pre></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card__head">Tailwind theme</h3>
+          <div class="code"><pre>export default {
+  theme: {
+    extend: {
+      colors: {
+        uniqlo: {
+          black: "#000",
+          blackHover: "#2a2a2a",
+          blackPressed: "#3e3e3e",
+          white: "#fff",
+          surface: "#f4f4f4",
+          border: "#dadada",
+          muted: "#6a6a6a",
+          disabled: "#ababab",
+          red: "#e00",
+          redHover: "#ef5555",
+          redHeartHover: "#dd3535",
+          blue: "#005db5",
+          blueHover: "#006ed7",
+          positive: "#00ab0f"
+        }
+      },
+      fontFamily: {
+        uniqlo: ["UniqloProRegular", "sans-serif"],
+        uniqloLight: ["UniqloProLight", "system-ui", "-apple-system", "sans-serif"],
+        body: ["Twemoji Country Flags", "Helvetica Neue", "Helvetica", "Arial", "system-ui", "-apple-system", "sans-serif"]
+      },
+      borderRadius: {
+        none: "0",
+        pill: "999px"
+      },
+      screens: {
+        uqMd: "600px",
+        uqLg: "960px"
+      }
+    }
+  }
+};</pre></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agent">
+      <p class="section__num">15</p>
+      <h2 class="section__title">에이전트 가이드</h2>
+      <p class="section__lede">실제 token을 유지하면서 UNIQLO-like UI를 생성하려면 아래 제약을 그대로 가져가면 된다.</p>
+      <ul class="agent-list">
+        <li><code>#fff</code> canvas, <code>#000</code> action, <code>#dadada</code> border, <code>#6a6a6a</code> muted text로 시작한다.</li>
+        <li>red accent는 <code>#e00</code> family만 사용하고 promotional / error / favorite heart처럼 작은 상태에 제한한다.</li>
+        <li>utility link/focus는 <code>#005db5</code> → <code>#006ed7</code> pair로 분리한다.</li>
+        <li>button, tab, chip의 기본 radius는 <code>0</code>으로 둔다.</li>
+        <li>44px minimum target, 64px desktop header, 56px mobile header, 382/324/231px search widths를 유지한다.</li>
+        <li>Latin display에는 <code>UniqloProRegular</code> / <code>UniqloProLight</code> family를 우선하고, body는 system stack으로 자연스럽게 떨어지게 둔다.</li>
+      </ul>
+    </section>
+
+    <section id="verdict">
+      <p class="section__num">16</p>
+      <h2 class="section__title">Do / Don’t</h2>
+      <p class="section__lede">downloaded CSS token과 충돌하지 않게 재현할 때의 기준선이다.</p>
+      <div class="verdict-grid">
+        <div class="card do-card">
+          <h3 class="card__head">Do</h3>
+          <div class="card__body">
+            <ul>
+              <li>black action ramp를 기본 동작색으로 사용한다.</li>
+              <li><code>#fff</code> / <code>#f4f4f4</code> / <code>#dadada</code> 위계로 surface를 나눈다.</li>
+              <li><code>#e00</code>를 작은 상태 color로만 사용한다.</li>
+              <li>button, tab, chip의 기본 corner를 square로 유지한다.</li>
+              <li>599 / 959 / 960 breakpoint 체계를 그대로 사용한다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card dont-card">
+          <h3 class="card__head">Don’t</h3>
+          <div class="card__body">
+            <ul>
+              <li><code>#FF0000</code> full-fill CTA를 primary button 기본값으로 두지 않는다.</li>
+              <li>12px / 16px rounded card를 기본 UI 문법으로 확대하지 않는다.</li>
+              <li><code>#005db5</code>를 브랜드 메인 컬러처럼 확대하지 않는다.</li>
+              <li>neutral text를 pure black 하나로만 처리하지 않는다. <code>#6a6a6a</code> / <code>#ababab</code> 계층을 유지한다.</li>
+              <li>search / nav / product table의 실제 max-width 수치를 임의로 바꾸지 않는다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      UNIQLO CSS report — generated from downloaded navigation bundles on 2026-04-23. Screenshot path: <code>screenshots/hero-cropped.png</code>.
+    </div>
+  </main>
+</div>
+</body>
+</html>

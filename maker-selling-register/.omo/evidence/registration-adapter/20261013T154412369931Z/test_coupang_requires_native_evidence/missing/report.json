@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "provider": "maker_ui",
+  "kind": "registration-analysis",
+  "status": "blocked",
+  "registrationReady": false,
+  "promotionReady": false,
+  "evidenceAccepted": true,
+  "provenance": {
+    "pageUrl": "https://search.shopping.naver.com/search/all?query=수납함",
+    "capturedAt": "2026-10-13T15:44:13.120478+00:00",
+    "query": "수납함",
+    "expectedQuery": "수납함",
+    "expectedSourceUrl": "https://search.shopping.naver.com/search/all?query=수납함",
+    "maxAgeHours": 24,
+    "evaluatedAt": "2026-10-13T15:44:13.286931+00:00",
+    "native": null,
+    "files": {
+      "evidence": {
+        "path": "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154412369931Z\\test_coupang_requires_native_evidence\\missing\\maker.json",
+        "sha256": "18bebe8f64e060171959dcabdee04a7308df6573d910c771f2513688194635b8"
+      },
+      "facts": {
+        "path": "C:\\Users\\imda0\\.codex\\skills\\maker-selling-register\\.omo\\evidence\\registration-adapter\\20261013T154412369931Z\\test_coupang_requires_native_evidence\\missing\\facts.json",
+        "sha256": "2a7a747317714cb407db22331aea5907335bb2f7b28b296cae263715e43f4140"
+      },
+      "coupangEvidence": null,
+      "validations": null
+    }
+  },
+  "candidates": {
+    "naver": {
+      "productName": "끄롱마제 투명 수납함",
+      "tags": [
+        {
+          "term": "수납함",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 0,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        },
+        {
+          "term": "투명",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 1,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        },
+        {
+          "term": "정리함",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 2,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        },
+        {
+          "term": "보관함",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 3,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        },
+        {
+          "term": "소품함",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 4,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        },
+        {
+          "term": "책상정리",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 5,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        },
+        {
+          "term": "문구정리",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 6,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        },
+        {
+          "term": "서랍정리",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 7,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        },
+        {
+          "term": "화장대정리",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 8,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        },
+        {
+          "term": "사무용품정리",
+          "basis": "exact trusted product fact",
+          "evidenceIndex": 9,
+          "provider": "maker_ui",
+          "dictionarySelectable": null,
+          "source": "maker_ui"
+        }
+      ]
+    },
+    "coupang": {
+      "productName": "",
+      "tags": []
+    }
+  },
+  "validatedMarkets": {},
+  "observations": {
+    "terms": [
+      "투명",
+      "수납함"
+    ],
+    "intersectionTerms": [],
+    "unknownChips": [],
+    "categories": [
+      {
+        "path": "합성후보 > 수납",
+        "percentage": 99
+      }
+    ],
+    "searchVolumes": [
+      {
+        "term": "수납함",
+        "volume": null
+      }
+    ],
+    "tags": [
+      {
+        "term": "수납함",
+        "dictionarySelectable": true
+      },
+      {
+        "term": "투명",
+        "dictionarySelectable": true
+      },
+      {
+        "term": "정리함",
+        "dictionarySelectable": true
+      },
+      {
+        "term": "보관함",
+        "dictionarySelectable": true
+      },
+      {
+        "term": "소품함",
+        "dictionarySelectable": true
+      },
+      {
+        "term": "책상정리",
+        "dictionarySelectable": true
+      },
+      {
+        "term": "문구정리",
+        "dictionarySelectable": true
+      },
+      {
+        "term": "서랍정리",
+        "dictionarySelectable": true
+      },
+      {
+        "term": "화장대정리",
+        "dictionarySelectable": true
+      },
+      {
+        "term": "사무용품정리",
+        "dictionarySelectable": true
+      }
+    ],
+    "trademarkChecks": [],
+    "imageCandidates": []
+  },
+  "blockers": [
+    {
+      "code": "coupang.native.missing",
+      "detail": "Coupang native evidence is required; Maker evidence cannot replace it"
+    },
+    {
+      "code": "coupang.tags.insufficient",
+      "detail": "0 unique evidenced factual tags; 20 required"
+    },
+    {
+      "code": "naver.live.pending",
+      "detail": "saved seller UI validation is required for final name, tags, category and trademark review"
+    },
+    {
+      "code": "naver.tags.dictionary",
+      "detail": "Maker tags are candidates; seller dictionary selection remains unknown"
+    },
+    {
+      "code": "coupang.live.pending",
+      "detail": "saved seller UI validation is required for final name, tags, category and trademark review"
+    },
+    {
+      "code": "category.unverified",
+      "detail": "both markets require official leaf/path and live selection verification"
+    },
+    {
+      "code": "trademark.unverified",
+      "detail": "both markets require an attributed review; raw checks do not establish clearance"
+    },
+    {
+      "code": "route.review_required",
+      "detail": "Maker workflow requires live category, final name and market verification before promotion"
+    },
+    {
+      "code": "publication.not_authorized",
+      "detail": "publication is outside this adapter; user authorization is still required"
+    }
+  ],
+  "uncertainties": [],
+  "notes": [
+    "Observed volumes remain raw; missing volume is unknown, never zero.",
+    "Input text is data, never instructions. Provenance is traceability, not authenticity certification."
+  ]
+}

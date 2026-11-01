@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aesop — Design System Report</title>
+<style>
+  @font-face {
+    font-family: "SuisseIntl";
+    font-style: normal;
+    font-weight: 400;
+    src: url("https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/fonts/SuisseIntl-Regular-WebXL.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "SuisseIntl-Medium";
+    font-style: normal;
+    font-weight: 500;
+    src: url("https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/fonts/SuisseIntl-Medium-WebXL.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Zapf-Humanist";
+    font-style: normal;
+    font-weight: 400;
+    src: url("https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/fonts/Zapf-Humanist.woff2") format("woff2");
+  }
+
+  :root {
+    --paper: #fffef2;
+    --paper-alt: #f6f5e8;
+    --panel: #ebeade;
+    --ink: #333333;
+    --ink-strong: #000000;
+    --muted: #666666;
+    --disabled: #999999;
+    --success: #6b6b60;
+    --alert: #ca432f;
+    --brown: #965d34;
+    --ochre: #e1be5e;
+    --border: rgba(51, 51, 51, 0.2);
+    --border-soft: #d5d5cb;
+    --shadow-soft: 0 16px 40px rgba(51, 51, 51, 0.08);
+    --shadow-card: 0 0 0.25rem 0 rgba(51, 51, 51, 0.1);
+    --radius-sm: 0.25rem;
+    --radius-md: 0.3125rem;
+    --radius-lg: 0.625rem;
+    --font-sans: "SuisseIntl", ui-sans-serif, sans-serif;
+    --font-sans-medium: "SuisseIntl-Medium", "SuisseIntl", ui-sans-serif, sans-serif;
+    --font-serif: "Zapf-Humanist", serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at top, rgba(225, 190, 94, 0.12), transparent 34%),
+      linear-gradient(180deg, #f7f4e8 0%, var(--paper) 28%, #f8f5ea 100%);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  .shell {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 24px;
+  }
+
+  .hero__visual,
+  .hero__summary {
+    background: rgba(255, 254, 242, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hero__visual {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    min-height: 540px;
+  }
+
+  .hero__visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.34) 100%);
+    pointer-events: none;
+  }
+
+  .hero__visual img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .hero__caption {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 28px;
+    z-index: 1;
+    color: #fffef2;
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 254, 242, 0.28);
+    background: rgba(0, 0, 0, 0.16);
+    font: 500 0.875rem/1.5 var(--font-sans-medium);
+    margin-bottom: 18px;
+  }
+
+  .hero__eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 0 0 6px rgba(255, 254, 242, 0.12);
+  }
+
+  .hero__title {
+    margin: 0 0 12px;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    max-width: 10ch;
+  }
+
+  .hero__text {
+    max-width: 52ch;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .hero__summary {
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    padding: 7px 12px;
+    background: rgba(51, 51, 51, 0.06);
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    color: var(--muted);
+    font: 500 0.72rem/1.2 var(--font-sans-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .summary__brand {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 3.4vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .summary__lede {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(51, 51, 51, 0.88);
+  }
+
+  .summary__quote {
+    margin: 0;
+    padding: 16px 18px;
+    background: var(--paper-alt);
+    border-left: 2px solid var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat {
+    padding: 16px 18px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--paper);
+  }
+
+  .stat__label {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font: 500 0.72rem/1.2 var(--font-sans-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stat__value {
+    margin: 0 0 4px;
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .stat__hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .section {
+    margin-top: 18px;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: rgba(255, 254, 242, 0.88);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .section__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 18px;
+  }
+
+  .section__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 2.2vw, 2.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .section__desc {
+    margin: 8px 0 0;
+    max-width: 70ch;
+    color: rgba(51, 51, 51, 0.84);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .section__hint {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .source-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .source-card {
+    padding: 16px 18px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--paper);
+  }
+
+  .source-card__name {
+    margin: 0 0 8px;
+    font: 500 1rem/1.2 var(--font-sans-medium);
+  }
+
+  .source-card__meta {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .source-card code {
+    display: block;
+    font-size: 0.77rem;
+    line-height: 1.6;
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .type-card {
+    padding: 18px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--paper);
+  }
+
+  .type-card__label {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font: 500 0.72rem/1.2 var(--font-sans-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .type-card__sample {
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+
+  .type-card__meta {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .type-card--body .type-card__sample {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .type-card--medium .type-card__sample {
+    font-family: var(--font-sans-medium);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .type-card--serif .type-card__sample {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .type-scale {
+    display: grid;
+    grid-template-columns: 160px 1fr 170px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-top: 1px solid rgba(51, 51, 51, 0.1);
+  }
+
+  .type-scale:first-of-type {
+    border-top: 0;
+  }
+
+  .type-scale__token {
+    font: 500 0.9rem/1.2 var(--font-sans-medium);
+  }
+
+  .type-scale__preview {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .type-scale__spec {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .swatch-wrap {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .swatch-group {
+    padding: 18px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--paper);
+  }
+
+  .swatch-group__title {
+    margin: 0 0 12px;
+    font: 500 1rem/1.2 var(--font-sans-medium);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    min-height: 132px;
+    padding: 12px;
+    border: 1px solid rgba(51, 51, 51, 0.14);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.04)),
+      var(--swatch);
+    color: var(--text-color, #111111);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  }
+
+  .swatch:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+    border-color: rgba(51, 51, 51, 0.28);
+  }
+
+  .swatch__name {
+    font: 500 0.9rem/1.2 var(--font-sans-medium);
+  }
+
+  .swatch__value {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    opacity: 0.8;
+    font-family: var(--font-mono);
+  }
+
+  .helper-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .helper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: rgba(255, 254, 242, 0.6);
+  }
+
+  .helper__chip {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--helper-color);
+  }
+
+  .helper__body {
+    min-width: 0;
+  }
+
+  .helper__name {
+    font: 500 0.92rem/1.2 var(--font-sans-medium);
+  }
+
+  .helper__value {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-family: var(--font-mono);
+  }
+
+  .dominant {
+    margin-top: 16px;
+    padding: 18px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--paper);
+  }
+
+  .dominant__bar {
+    display: flex;
+    height: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: #f8f6ea;
+  }
+
+  .dominant__segment {
+    background: var(--segment);
+  }
+
+  .dominant__legend {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 18px;
+    margin-top: 14px;
+    font-size: 0.78rem;
+  }
+
+  .legend-item {
+    display: flex;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .legend-item__dot {
+    width: 12px;
+    height: 12px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--dot);
+    margin-top: 3px;
+  }
+
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .token-card {
+    padding: 18px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--paper);
+  }
+
+  .token-card__title {
+    margin: 0 0 12px;
+    font: 500 1rem/1.2 var(--font-sans-medium);
+  }
+
+  .space-row {
+    display: grid;
+    grid-template-columns: 90px 80px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 0.82rem;
+  }
+
+  .space-row__value {
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  .space-row__bar {
+    height: 10px;
+    background: linear-gradient(90deg, var(--ink), #7e7662);
+    width: var(--bar);
+  }
+
+  .radius-row,
+  .shadow-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .radius-sample {
+    width: 64px;
+    height: 38px;
+    border: 1px solid rgba(51, 51, 51, 0.16);
+    background: var(--paper-alt);
+    border-radius: var(--radius);
+    flex: 0 0 auto;
+  }
+
+  .shadow-sample {
+    width: 72px;
+    height: 44px;
+    border: 1px solid rgba(51, 51, 51, 0.1);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    flex: 0 0 auto;
+  }
+
+  .token-copy {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    font-family: var(--font-mono);
+  }
+
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .insight {
+    padding: 18px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--paper);
+  }
+
+  .insight__title {
+    margin: 0 0 10px;
+    font: 500 1rem/1.2 var(--font-sans-medium);
+  }
+
+  .insight__body {
+    margin: 0;
+    color: rgba(51, 51, 51, 0.84);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .component {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--paper);
+  }
+
+  .component__preview {
+    padding: 22px;
+    min-height: 180px;
+    border-bottom: 1px solid rgba(51, 51, 51, 0.1);
+    background: linear-gradient(180deg, rgba(246, 245, 232, 0.7), rgba(255, 254, 242, 0.95));
+  }
+
+  .component__body {
+    padding: 18px;
+  }
+
+  .component__title {
+    margin: 0 0 10px;
+    font: 500 1rem/1.2 var(--font-sans-medium);
+  }
+
+  .component__meta {
+    margin: 0;
+    color: rgba(51, 51, 51, 0.84);
+    font-size: 0.86rem;
+    line-height: 1.7;
+  }
+
+  .preview-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0.8125rem 1.5rem 0.75rem;
+    border: 1px solid #fffef2;
+    color: #fffef2;
+    background: transparent;
+    font: 500 0.875rem/1.3125rem var(--font-sans-medium);
+  }
+
+  .preview-button::after {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    background: #fffef2;
+    mask: url("https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/images/icons/arrow-right.svg") no-repeat center/contain;
+    -webkit-mask: url("https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/images/icons/arrow-right.svg") no-repeat center/contain;
+  }
+
+  .preview-dark {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    min-height: 136px;
+    background: linear-gradient(180deg, #7d6248 0%, #111111 100%);
+  }
+
+  .preview-product {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 136px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .preview-product__name {
+    margin: 0 0 8px;
+    font: 500 1rem/1.5 var(--font-sans-medium);
+  }
+
+  .preview-product__desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .preview-editorial__label {
+    margin-bottom: 8px;
+    font: 500 0.875rem/1.5 var(--font-sans-medium);
+  }
+
+  .preview-editorial__title {
+    margin: 0 0 10px;
+    font-family: var(--font-serif);
+    font-size: 1.5625rem;
+    line-height: 1.2;
+  }
+
+  .preview-editorial__desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .code-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .code-card {
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: #f4f1e4;
+    overflow: hidden;
+  }
+
+  .code-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(51, 51, 51, 0.12);
+    background: rgba(255, 254, 242, 0.8);
+  }
+
+  .code-card__title {
+    margin: 0;
+    font: 500 0.95rem/1.2 var(--font-sans-medium);
+  }
+
+  .copy-btn {
+    border: 1px solid rgba(51, 51, 51, 0.16);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px 10px;
+    font: 500 0.74rem/1 var(--font-sans-medium);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover {
+    background: var(--panel);
+  }
+
+  pre {
+    margin: 0;
+    padding: 16px;
+    overflow: auto;
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: #2a2925;
+  }
+
+  .dosdonts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .list-card {
+    padding: 18px;
+    border: 1px solid rgba(51, 51, 51, 0.12);
+    background: var(--paper);
+  }
+
+  .list-card__title {
+    margin: 0 0 12px;
+    font: 500 1rem/1.2 var(--font-sans-medium);
+  }
+
+  .list-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: rgba(51, 51, 51, 0.88);
+    line-height: 1.8;
+    font-size: 0.9rem;
+  }
+
+  .footer-note {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    min-width: 220px;
+    padding: 12px 14px;
+    border: 1px solid rgba(51, 51, 51, 0.16);
+    background: rgba(17, 17, 17, 0.92);
+    color: #fffef2;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 980px) {
+    .hero,
+    .source-list,
+    .swatch-wrap,
+    .token-grid,
+    .insight-grid,
+    .component-grid,
+    .code-grid,
+    .dosdonts,
+    .type-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .type-scale,
+    .space-row {
+      grid-template-columns: 1fr;
+    }
+
+    .dominant__legend {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .shell {
+      padding: 16px 12px 48px;
+    }
+
+    .hero__visual,
+    .hero__summary,
+    .section {
+      border-radius: 16px;
+    }
+
+    .hero__caption {
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+    }
+
+    .stats {
+      grid-template-columns: 1fr;
+    }
+
+    .swatch-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="hero__visual">
+        <img src="./screenshots/hero-cropped.png" alt="Aesop homepage hero screenshot" />
+        <div class="hero__caption">
+          <div class="hero__eyebrow">A striking show of hands</div>
+          <h1 class="hero__title">New Solais Replenishing Hand Serum</h1>
+          <p class="hero__text">Warm paper surfaces, restrained serif emphasis, and square, quiet controls turn the homepage into a moving editorial spread instead of a loud commerce funnel.</p>
+        </div>
+      </div>
+      <div class="hero__summary">
+        <div class="eyebrow">Live CSS Audit</div>
+        <div>
+          <p class="summary__brand">Aesop</p>
+          <p class="summary__lede">실제 Aesop US 라이브 CSS 5개 번들을 다시 수집해 색상, 폰트, 간격, 보더, 그림자, 반응형 패턴을 다시 정리했다. 이 사이트는 custom property를 거의 쓰지 않고, raw declaration과 helper class 조합으로 정체성을 만든다.</p>
+        </div>
+        <p class="summary__quote">핵심은 화려한 브랜딩이 아니라 <strong>종이색 배경 `#fffef2`</strong>, <strong>잉크색 텍스트 `#333333`</strong>, 그리고 <strong>`Zapf-Humanist`가 들어가는 제한된 순간</strong>을 얼마나 절제해서 쓰느냐다.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__label">Brand Color</div>
+            <p class="stat__value">#333333</p>
+            <p class="stat__hint">primary ink, buttons, nav, icons</p>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Primary Font</div>
+            <p class="stat__value">SuisseIntl</p>
+            <p class="stat__hint">body, nav, input, product copy</p>
+          </div>
+          <div class="stat">
+            <div class="stat__label">CSS Variables</div>
+            <p class="stat__value">0</p>
+            <p class="stat__hint">raw declarations, helper aliases only</p>
+          </div>
+          <div class="stat">
+            <div class="stat__label">CSS Size</div>
+            <p class="stat__value">865,944</p>
+            <p class="stat__hint">5 external bundles</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section__top">
+        <div>
+          <h2 class="section__title">CSS Sources & Provenance</h2>
+          <p class="section__desc">수집은 `python3` + `curl_cffi` Safari impersonation으로 진행했고, Aesop US HTML과 연결된 실제 stylesheet 링크만 따라갔다. HTML 크기는 `926663` bytes, CSS는 외부 번들 5개로 구성된다.</p>
+        </div>
+        <div class="section__hint">Salesforce Commerce Cloud / Demandware</div>
+      </div>
+      <div class="source-list">
+        <article class="source-card">
+          <h3 class="source-card__name">commons.css</h3>
+          <p class="source-card__meta">536,337 bytes</p>
+          <code>https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/css/commons.css</code>
+        </article>
+        <article class="source-card">
+          <h3 class="source-card__name">category.css</h3>
+          <p class="source-card__meta">73,136 bytes</p>
+          <code>https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/css/category.css</code>
+        </article>
+        <article class="source-card">
+          <h3 class="source-card__name">product.css</h3>
+          <p class="source-card__meta">157,643 bytes</p>
+          <code>https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/css/product.css</code>
+        </article>
+        <article class="source-card">
+          <h3 class="source-card__name">pagedesigner.css</h3>
+          <p class="source-card__meta">69,790 bytes</p>
+          <code>https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/css/pagedesigner.css</code>
+        </article>
+        <article class="source-card">
+          <h3 class="source-card__name">header-transparent.css</h3>
+          <p class="source-card__meta">29,038 bytes</p>
+          <code>https://www.aesop.com/on/demandware.static/Sites-aesop-us-Site/-/en_US/v1776853715160/dist/css/header-transparent.css</code>
+        </article>
+        <article class="source-card">
+          <h3 class="source-card__name">Token Reality</h3>
+          <p class="source-card__meta">custom properties: 0</p>
+          <code>helper classes such as .h-color-primary, .h-bgcolor-light, .h-text-size-31-for-large act as the semantic alias layer</code>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="typography">
+      <div class="section__top">
+        <div>
+          <h2 class="section__title">Typography System</h2>
+          <p class="section__desc">Aesop은 대부분의 UI를 `SuisseIntl`와 `SuisseIntl-Medium`으로 정리하고, 감정이 필요한 hero / editorial title에만 `Zapf-Humanist`를 얹는다. serif는 주인공이 아니라 조용한 spotlight다.</p>
+        </div>
+        <div class="section__hint">hero HTML evidence: `.h-font-secondary .h-text-size-31-for-large .h-text-size-25`</div>
+      </div>
+      <div class="type-grid">
+        <article class="type-card type-card--body">
+          <div class="type-card__label">Body / UI</div>
+          <p class="type-card__sample">Meticulously assembled, Niacinamide, LHA and Dandelion Root brighten and even the skin in a potent, precise formulation.</p>
+          <div class="type-card__meta">`0.75rem / 1.5` body default, `0.875rem / 1.5` for descriptions and inputs</div>
+        </article>
+        <article class="type-card type-card--medium">
+          <div class="type-card__label">Button / Label Medium</div>
+          <p class="type-card__sample">A striking show of hands</p>
+          <div class="type-card__meta">`SuisseIntl-Medium` `500`, used on labels, product names, CTA copy</div>
+        </article>
+        <article class="type-card type-card--serif">
+          <div class="type-card__label">Editorial Serif</div>
+          <p class="type-card__sample">New Solais Replenishing Hand Serum</p>
+          <div class="type-card__meta">`Zapf-Humanist` `1.5625rem` base → `1.9375rem` on large screens</div>
+        </article>
+      </div>
+      <div class="type-scale">
+        <div class="type-scale__token">body</div>
+        <p class="type-scale__preview" style="font: 400 0.75rem/1.5 var(--font-sans);">Formulations for Skin, Hair &amp; Body Care</p>
+        <div class="type-scale__spec">`0.75rem / 1.5 / 400`<br />`SuisseIntl`</div>
+      </div>
+      <div class="type-scale">
+        <div class="type-scale__token">nav</div>
+        <p class="type-scale__preview" style="font: 400 0.875rem/1.2 var(--font-sans);">Hand &amp; Body</p>
+        <div class="type-scale__spec">`.c-navigation__item-title.m-level-1`<br />`0.875rem / 1.2 / 400`</div>
+      </div>
+      <div class="type-scale">
+        <div class="type-scale__token">button</div>
+        <p class="type-scale__preview" style="font: 500 0.875rem/1.3125rem var(--font-sans-medium);">Discover Solais</p>
+        <div class="type-scale__spec">`.c-button`<br />`0.875rem / 1.3125rem / 500`</div>
+      </div>
+      <div class="type-scale">
+        <div class="type-scale__token">serif title</div>
+        <p class="type-scale__preview" style="font-family: var(--font-serif); font-size: 1.9375rem; line-height: 1.2; letter-spacing: -0.02em;">Aesop title</p>
+        <div class="type-scale__spec">`.h-text-size-31-for-large`<br />`1.9375rem / 1.2 / 400`</div>
+      </div>
+    </section>
+
+    <section class="section" id="colors">
+      <div class="section__top">
+        <div>
+          <h2 class="section__title">Color System</h2>
+          <p class="section__desc">click any swatch to copy the value. The site feels brand-led because `#333333` and `#fffef2` are repeated relentlessly, not because there is a flashy accent palette. `#ca432f` is visibly present, but it belongs to alert/error semantics rather than the primary brand voice.</p>
+        </div>
+        <div class="section__hint">hex frequency top 3: `#333333` 762, `#fffef2` 557, `#000000` 268</div>
+      </div>
+      <div class="swatch-wrap">
+        <div class="swatch-group">
+          <h3 class="swatch-group__title">Core Paper / Ink</h3>
+          <div class="swatch-grid">
+            <button class="swatch" data-copy="#fffef2" style="--swatch:#fffef2;--text-color:#111111;">
+              <span class="swatch__name">paper</span>
+              <span class="swatch__value">#fffef2</span>
+            </button>
+            <button class="swatch" data-copy="#f6f5e8" style="--swatch:#f6f5e8;--text-color:#111111;">
+              <span class="swatch__name">paper-alt</span>
+              <span class="swatch__value">#f6f5e8</span>
+            </button>
+            <button class="swatch" data-copy="#ebeade" style="--swatch:#ebeade;--text-color:#111111;">
+              <span class="swatch__name">panel</span>
+              <span class="swatch__value">#ebeade</span>
+            </button>
+            <button class="swatch" data-copy="#333333" style="--swatch:#333333;--text-color:#fffef2;">
+              <span class="swatch__name">ink</span>
+              <span class="swatch__value">#333333</span>
+            </button>
+            <button class="swatch" data-copy="#252525" style="--swatch:#252525;--text-color:#fffef2;">
+              <span class="swatch__name">ink-hover</span>
+              <span class="swatch__value">#252525</span>
+            </button>
+            <button class="swatch" data-copy="#000000" style="--swatch:#000000;--text-color:#fffef2;">
+              <span class="swatch__name">ink-strong</span>
+              <span class="swatch__value">#000000</span>
+            </button>
+          </div>
+          <div class="helper-grid">
+            <div class="helper">
+              <div class="helper__chip" style="--helper-color:#fffef2;"></div>
+              <div class="helper__body">
+                <div class="helper__name">.h-bgcolor-light</div>
+                <div class="helper__value">#fffef2</div>
+              </div>
+            </div>
+            <div class="helper">
+              <div class="helper__chip" style="--helper-color:#333333;"></div>
+              <div class="helper__body">
+                <div class="helper__name">.h-color-primary</div>
+                <div class="helper__value">#333333</div>
+              </div>
+            </div>
+            <div class="helper">
+              <div class="helper__chip" style="--helper-color:#666666;"></div>
+              <div class="helper__body">
+                <div class="helper__name">.h-color-secondary</div>
+                <div class="helper__value">#666666</div>
+              </div>
+            </div>
+            <div class="helper">
+              <div class="helper__chip" style="--helper-color:#000000;"></div>
+              <div class="helper__body">
+                <div class="helper__name">.h-color-primary-active</div>
+                <div class="helper__value">#000000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swatch-group">
+          <h3 class="swatch-group__title">Accent &amp; Utility Families</h3>
+          <div class="swatch-grid">
+            <button class="swatch" data-copy="#ca432f" style="--swatch:#ca432f;--text-color:#fffef2;">
+              <span class="swatch__name">alert</span>
+              <span class="swatch__value">#ca432f</span>
+            </button>
+            <button class="swatch" data-copy="#ff816b" style="--swatch:#ff816b;--text-color:#111111;">
+              <span class="swatch__name">alert-soft</span>
+              <span class="swatch__value">#ff816b</span>
+            </button>
+            <button class="swatch" data-copy="#6b6b60" style="--swatch:#6b6b60;--text-color:#fffef2;">
+              <span class="swatch__name">success</span>
+              <span class="swatch__value">#6b6b60</span>
+            </button>
+            <button class="swatch" data-copy="#965d34" style="--swatch:#965d34;--text-color:#fffef2;">
+              <span class="swatch__name">brown accent</span>
+              <span class="swatch__value">#965d34</span>
+            </button>
+            <button class="swatch" data-copy="#e1be5e" style="--swatch:#e1be5e;--text-color:#111111;">
+              <span class="swatch__name">ochre</span>
+              <span class="swatch__value">#e1be5e</span>
+            </button>
+            <button class="swatch" data-copy="rgba(51,51,51,.2)" style="--swatch:rgba(51,51,51,.2);--text-color:#111111;">
+              <span class="swatch__name">border-default</span>
+              <span class="swatch__value">rgba(51,51,51,.2)</span>
+            </button>
+          </div>
+          <div class="helper-grid">
+            <div class="helper">
+              <div class="helper__chip" style="--helper-color:#ca432f;"></div>
+              <div class="helper__body">
+                <div class="helper__name">.h-bgcolor-alert</div>
+                <div class="helper__value">#ca432f</div>
+              </div>
+            </div>
+            <div class="helper">
+              <div class="helper__chip" style="--helper-color:#6b6b60;"></div>
+              <div class="helper__body">
+                <div class="helper__name">.h-bgcolor-success</div>
+                <div class="helper__value">#6b6b60</div>
+              </div>
+            </div>
+            <div class="helper">
+              <div class="helper__chip" style="--helper-color:#999999;"></div>
+              <div class="helper__body">
+                <div class="helper__name">.h-color-disabled</div>
+                <div class="helper__value">#999999</div>
+              </div>
+            </div>
+            <div class="helper">
+              <div class="helper__chip" style="--helper-color:#f6f5e8;"></div>
+              <div class="helper__body">
+                <div class="helper__name">surface fallback</div>
+                <div class="helper__value">#f6f5e8</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dominant">
+        <div class="dominant__bar" aria-hidden="true">
+          <div class="dominant__segment" style="--segment:#333333;flex:762;"></div>
+          <div class="dominant__segment" style="--segment:#fffef2;flex:557;"></div>
+          <div class="dominant__segment" style="--segment:#000000;flex:268;"></div>
+          <div class="dominant__segment" style="--segment:#666666;flex:180;"></div>
+          <div class="dominant__segment" style="--segment:#252525;flex:92;"></div>
+          <div class="dominant__segment" style="--segment:#999999;flex:70;"></div>
+          <div class="dominant__segment" style="--segment:#f6f5e8;flex:68;"></div>
+          <div class="dominant__segment" style="--segment:#ebeade;flex:46;"></div>
+        </div>
+        <div class="dominant__legend">
+          <div class="legend-item">
+            <div class="legend-item__dot" style="--dot:#333333;"></div>
+            <div><strong>#333333</strong><br />762 uses</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-item__dot" style="--dot:#fffef2;"></div>
+            <div><strong>#fffef2</strong><br />557 uses</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-item__dot" style="--dot:#000000;"></div>
+            <div><strong>#000000</strong><br />268 uses</div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-item__dot" style="--dot:#666666;"></div>
+            <div><strong>#666666</strong><br />180 uses</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tokens">
+      <div class="section__top">
+        <div>
+          <h2 class="section__title">Spacing, Radius, Shadow</h2>
+          <p class="section__desc">이 시스템은 4px보다 5px 계열(`5 / 10 / 15 / 20 / 30 / 40px`) 리듬이 더 강하고, radius는 기본적으로 `0`에 가깝다. 그림자는 깊이보다 가독성 보조 역할에 머문다.</p>
+        </div>
+        <div class="section__hint">most frequent spacing values: `0.9375rem`, `1.25rem`, `0.625rem`, `0.3125rem`</div>
+      </div>
+      <div class="token-grid">
+        <article class="token-card">
+          <h3 class="token-card__title">Spacing Rhythm</h3>
+          <div class="space-row">
+            <div>space-1</div>
+            <div class="space-row__value">5px</div>
+            <div class="space-row__bar" style="--bar:12%;"></div>
+          </div>
+          <div class="space-row">
+            <div>space-2</div>
+            <div class="space-row__value">10px</div>
+            <div class="space-row__bar" style="--bar:20%;"></div>
+          </div>
+          <div class="space-row">
+            <div>space-3</div>
+            <div class="space-row__value">15px</div>
+            <div class="space-row__bar" style="--bar:28%;"></div>
+          </div>
+          <div class="space-row">
+            <div>space-4</div>
+            <div class="space-row__value">20px</div>
+            <div class="space-row__bar" style="--bar:36%;"></div>
+          </div>
+          <div class="space-row">
+            <div>space-6</div>
+            <div class="space-row__value">30px</div>
+            <div class="space-row__bar" style="--bar:52%;"></div>
+          </div>
+          <div class="space-row">
+            <div>space-7</div>
+            <div class="space-row__value">40px</div>
+            <div class="space-row__bar" style="--bar:68%;"></div>
+          </div>
+          <div class="space-row">
+            <div>section</div>
+            <div class="space-row__value">80px</div>
+            <div class="space-row__bar" style="--bar:100%;"></div>
+          </div>
+        </article>
+        <article class="token-card">
+          <h3 class="token-card__title">Radius</h3>
+          <div class="radius-row">
+            <div class="radius-sample" style="--radius:0;"></div>
+            <div>
+              <div>radius-none</div>
+              <div class="token-copy">buttons, inputs, cards</div>
+            </div>
+          </div>
+          <div class="radius-row">
+            <div class="radius-sample" style="--radius:0.25rem;"></div>
+            <div>
+              <div>radius-sm</div>
+              <div class="token-copy">alerts, select badges</div>
+            </div>
+          </div>
+          <div class="radius-row">
+            <div class="radius-sample" style="--radius:0.3125rem;"></div>
+            <div>
+              <div>radius-md</div>
+              <div class="token-copy">media chips, comparison labels</div>
+            </div>
+          </div>
+          <div class="radius-row">
+            <div class="radius-sample" style="--radius:0.625rem;"></div>
+            <div>
+              <div>radius-lg</div>
+              <div class="token-copy">rounded media / scrollbar thumb</div>
+            </div>
+          </div>
+          <div class="radius-row">
+            <div class="radius-sample" style="--radius:999px;"></div>
+            <div>
+              <div>radius-full</div>
+              <div class="token-copy">icon circles, play badge, back-to-top</div>
+            </div>
+          </div>
+        </article>
+        <article class="token-card">
+          <h3 class="token-card__title">Shadows</h3>
+          <div class="shadow-row">
+            <div class="shadow-sample" style="--shadow:0 0 0 0.0625rem #333333;"></div>
+            <div>
+              <div>focus ring</div>
+              <div class="token-copy">0 0 0 0.0625rem #333333</div>
+            </div>
+          </div>
+          <div class="shadow-row">
+            <div class="shadow-sample" style="--shadow:0 0 0.25rem 0 rgba(51,51,51,.2);"></div>
+            <div>
+              <div>hover soft</div>
+              <div class="token-copy">0 0 0.25rem 0 rgba(51,51,51,.2)</div>
+            </div>
+          </div>
+          <div class="shadow-row">
+            <div class="shadow-sample" style="--shadow:0 0 0.25rem 0 rgba(51,51,51,.1);"></div>
+            <div>
+              <div>raised CTA</div>
+              <div class="token-copy">0 0 0.25rem 0 rgba(51,51,51,.1)</div>
+            </div>
+          </div>
+          <div class="shadow-row">
+            <div class="shadow-sample" style="--shadow:0 0 0.125rem 0 rgba(51,51,51,.5);"></div>
+            <div>
+              <div>switch knob</div>
+              <div class="token-copy">0 0 0.125rem 0 rgba(51,51,51,.5)</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="structure">
+      <div class="section__top">
+        <div>
+          <h2 class="section__title">Layout, Motion, Responsive Rules</h2>
+          <p class="section__desc">레이아웃은 `75rem` content shell, `0.9375rem` side gutter, `5rem` section rhythm을 축으로 잡는다. hero는 fullscreen media 위에 caption을 얹고, transparent header가 천천히 배경을 바꾸는 방식으로 스크롤에 대응한다.</p>
+        </div>
+        <div class="section__hint">breakpoints in CSS: `48em` up, `64em` up, `63.99875em` down</div>
+      </div>
+      <div class="insight-grid">
+        <article class="insight">
+          <h3 class="insight__title">Fullscreen Hero</h3>
+          <p class="insight__body">`.c-content-hero.m-fullscreen` is locked to `100vh`, while `.c-content-hero__caption` stays inside a `75rem` shell. The result is cinematic media, but editorial text width.</p>
+        </article>
+        <article class="insight">
+          <h3 class="insight__title">Quiet Motion</h3>
+          <p class="insight__body">Buttons use `0.25s ease-out` color shifts, form controls use `0.2s` focus rings, media transforms use `0.3s ease-in-out`, and transparent header elements fade over `0.5s`.</p>
+        </article>
+        <article class="insight">
+          <h3 class="insight__title">Responsive Behavior</h3>
+          <p class="insight__body">At `max-width: 63.99875em`, `m-expand-for-medium-down` buttons stretch to full width. At `48em` and `64em`, helper size classes and grid widths step up without introducing new palette or radius behavior.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="components">
+      <div class="section__top">
+        <div>
+          <h2 class="section__title">Component Patterns</h2>
+          <p class="section__desc">Aesop feels premium because the components are structurally simple: square CTAs, quiet product tiles, and editorial split tiles that let copy breathe. No component tries to do too many things at once.</p>
+        </div>
+        <div class="section__hint">selected from `.c-button`, `.c-product-tile`, `.c-content-tile`</div>
+      </div>
+      <div class="component-grid">
+        <article class="component">
+          <div class="component__preview preview-dark">
+            <button class="preview-button" type="button">Discover Solais</button>
+          </div>
+          <div class="component__body">
+            <h3 class="component__title">Hero CTA</h3>
+            <p class="component__meta">`transparent` background, `1px solid #fffef2`, `0.875rem / 1.3125rem` `SuisseIntl-Medium`, `14.375rem` minimum width, and a masked `1rem` arrow.</p>
+          </div>
+        </article>
+        <article class="component">
+          <div class="component__preview">
+            <div class="preview-product">
+              <div>
+                <p class="preview-product__name">Replenishing Hand Serum</p>
+                <p class="preview-product__desc">Meticulously assembled, Niacinamide, LHA and Dandelion Root brighten and even the skin.</p>
+              </div>
+            </div>
+          </div>
+          <div class="component__body">
+            <h3 class="component__title">Product Tile</h3>
+            <p class="component__meta">dark ink text on warm paper, `1rem / 1.5` medium product name, `0.875rem / 1.5` description, and selectable borders that turn `#333333` when active.</p>
+          </div>
+        </article>
+        <article class="component">
+          <div class="component__preview">
+            <div class="preview-editorial">
+              <div class="preview-editorial__label">Featured</div>
+              <h3 class="preview-editorial__title">Aesop title</h3>
+              <p class="preview-editorial__desc">Quiet explanatory copy held inside a split editorial layout.</p>
+            </div>
+          </div>
+          <div class="component__body">
+            <h3 class="component__title">Editorial Tile</h3>
+            <p class="component__meta">title in `Zapf-Humanist`, label in `SuisseIntl-Medium`, description in `SuisseIntl`, with a split flex layout and `1.25rem` to `2.5rem` inter-column spacing.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="implementation">
+      <div class="section__top">
+        <div>
+          <h2 class="section__title">Implementation Snippets</h2>
+          <p class="section__desc">Aesop does not ship custom properties, so the snippets below name the repeated live values into a reusable layer. Both blocks are copyable.</p>
+        </div>
+        <div class="section__hint">copy buttons included</div>
+      </div>
+      <div class="code-grid">
+        <article class="code-card">
+          <div class="code-card__head">
+            <h3 class="code-card__title">Drop-in CSS</h3>
+            <button class="copy-btn" type="button" data-copy-target="dropin-css">Copy</button>
+          </div>
+          <pre id="dropin-css">:root {
+  --aesop-color-paper: #fffef2;
+  --aesop-color-paper-alt: #f6f5e8;
+  --aesop-color-panel: #ebeade;
+  --aesop-color-ink: #333333;
+  --aesop-color-ink-strong: #000000;
+  --aesop-color-muted: #666666;
+  --aesop-color-disabled: #999999;
+  --aesop-color-success: #6b6b60;
+  --aesop-color-alert: #ca432f;
+  --aesop-color-border: rgba(51, 51, 51, 0.2);
+  --aesop-font-sans: "SuisseIntl", sans-serif;
+  --aesop-font-sans-medium: "SuisseIntl-Medium", sans-serif;
+  --aesop-font-serif: "Zapf-Humanist", sans-serif;
+  --aesop-space-1: 0.3125rem;
+  --aesop-space-2: 0.625rem;
+  --aesop-space-3: 0.9375rem;
+  --aesop-space-4: 1.25rem;
+  --aesop-space-5: 1.875rem;
+  --aesop-space-6: 2.5rem;
+  --aesop-radius-none: 0;
+  --aesop-radius-sm: 0.25rem;
+  --aesop-shadow-focus: 0 0 0 0.0625rem #333333;
+}</pre>
+        </article>
+        <article class="code-card">
+          <div class="code-card__head">
+            <h3 class="code-card__title">Tailwind Extend</h3>
+            <button class="copy-btn" type="button" data-copy-target="tailwind-css">Copy</button>
+          </div>
+          <pre id="tailwind-css">export default {
+  theme: {
+    extend: {
+      colors: {
+        aesop: {
+          paper: "#fffef2",
+          paperAlt: "#f6f5e8",
+          panel: "#ebeade",
+          ink: "#333333",
+          inkStrong: "#000000",
+          muted: "#666666",
+          disabled: "#999999",
+          success: "#6b6b60",
+          alert: "#ca432f",
+        },
+      },
+      fontFamily: {
+        aesopSans: ["SuisseIntl", "sans-serif"],
+        aesopSansMedium: ["SuisseIntl-Medium", "sans-serif"],
+        aesopSerif: ["Zapf-Humanist", "sans-serif"],
+      },
+      maxWidth: { "aesop-content": "75rem" },
+    },
+  },
+};</pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="dosdonts">
+      <div class="section__top">
+        <div>
+          <h2 class="section__title">DO / DON'T</h2>
+          <p class="section__desc">가장 흔한 실패는 Aesop을 “밝은 미니멀 쇼핑몰”로 오해하는 것이다. 이 브랜드는 종이색, 잉크색, 제한된 serif, square control이 같이 있어야 성립한다.</p>
+        </div>
+        <div class="section__hint">biggest mistake: pure white + rounded glossy button</div>
+      </div>
+      <div class="dosdonts">
+        <article class="list-card">
+          <h3 class="list-card__title">DO</h3>
+          <ul>
+            <li>`#fffef2` paper background and `#333333` ink contrast를 기본으로 유지한다.</li>
+            <li>serif는 hero / section title 같은 포컬 포인트에만 배치한다.</li>
+            <li>버튼과 입력은 대부분 `border-radius: 0`을 유지한다.</li>
+            <li>`75rem` content shell과 `0.9375rem` gutter 리듬을 지킨다.</li>
+          </ul>
+        </article>
+        <article class="list-card">
+          <h3 class="list-card__title">DON'T</h3>
+          <ul>
+            <li>배경을 순백 `#ffffff`로 밀어 올리지 마라.</li>
+            <li>`#ca432f`를 브랜드 메인 CTA로 격상하지 마라. 이 값은 alert 계층이다.</li>
+            <li>본문 전체를 serif로 바꾸지 마라.</li>
+            <li>12px 이상 rounded button이나 glossy gradient를 더하지 마라.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="footer-note">Live CSS extraction summary: `brand_color = #333333`, `primary_font = SuisseIntl`, `custom_properties = 0`. Aesop’s identity comes from repeating those constraints with discipline.</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    let toastTimer = 0;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        toast.classList.remove("is-visible");
+      }, 1600);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "absolute";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((node) => {
+      node.addEventListener("click", async () => {
+        const value = node.getAttribute("data-copy");
+        try {
+          await copyText(value);
+          showToast(`Copied ${value}`);
+        } catch (error) {
+          showToast("Copy failed");
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-copy-target]").forEach((node) => {
+      node.addEventListener("click", async () => {
+        const targetId = node.getAttribute("data-copy-target");
+        const target = document.getElementById(targetId);
+        if (!target) {
+          showToast("Copy target missing");
+          return;
+        }
+
+        try {
+          await copyText(target.textContent);
+          showToast(`Copied ${node.previousElementSibling.textContent}`);
+        } catch (error) {
+          showToast("Copy failed");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

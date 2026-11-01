@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "provider": "coupang_native",
+  "pageUrl": "https://wing.coupang.com/",
+  "capturedAt": "2026-10-13T15:42:13.228575+00:00",
+  "query": "수납함",
+  "panels": {
+    "tags": {
+      "state": "observed",
+      "data": [
+        {
+          "term": "수납함",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "투명",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "정리함",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "보관함",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "소품함",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "책상정리",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "문구정리",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "서랍정리",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "화장대정리",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "사무용품정리",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "리빙박스",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "정리박스",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "보관박스",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "다용도함",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "데스크정리",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "소품정리",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "투명수납",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "욕실정리",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "주방정리",
+          "source": "wingRecommended"
+        },
+        {
+          "term": "옷장정리",
+          "source": "wingRecommended"
+        }
+      ]
+    }
+  },
+  "tags": [
+    {
+      "term": "수납함",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "투명",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "정리함",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "보관함",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "소품함",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "책상정리",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "문구정리",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "서랍정리",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "화장대정리",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "사무용품정리",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "리빙박스",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "정리박스",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "보관박스",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "다용도함",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "데스크정리",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "소품정리",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "투명수납",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "욕실정리",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "주방정리",
+      "source": "wingRecommended"
+    },
+    {
+      "term": "옷장정리",
+      "source": "wingRecommended"
+    }
+  ]
+}

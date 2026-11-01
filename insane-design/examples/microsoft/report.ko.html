@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Microsoft — Live CSS Design Report</title>
+<style>
+  :root {
+    --legacy: #0067b8;
+    --accent: #0078d4;
+    --accent-hover: #006dc1;
+    --accent-pressed: #002948;
+    --surface: #ffffff;
+    --surface-alt: #f8f7f8;
+    --surface-soft: #f4fafd;
+    --border: #e7e7e7;
+    --border-strong: #b1b3b3;
+    --ink: #0e1726;
+    --ink-subtle: #17253d;
+    --muted: #616262;
+    --lavender: #c5b4e3;
+    --lavender-ink: #181223;
+    --shadow-1: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+    --shadow-3: 0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14);
+    --shadow-6: 0 0 8px rgba(0, 0, 0, 0.12), 0 32px 64px rgba(0, 0, 0, 0.14);
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+    --sidebar: 284px;
+    --max: 1280px;
+    --font-sans: "Segoe UI Variable Text", "Segoe UI", SegoeUI, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", SegoeUI, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Consolas, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background:
+      radial-gradient(circle at top right, rgba(0, 120, 212, 0.12), transparent 28%),
+      linear-gradient(180deg, #f7fbff 0%, #ffffff 260px);
+    line-height: 1.6;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    max-width: calc(var(--max) + var(--sidebar));
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    padding: 28px 24px 28px 32px;
+    border-right: 1px solid rgba(14, 23, 38, 0.08);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(18px);
+  }
+
+  .sidebar__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(0, 120, 212, 0.08);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .sidebar__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--legacy);
+    box-shadow: 0 0 0 4px rgba(0, 103, 184, 0.12);
+  }
+
+  .sidebar h1 {
+    margin: 18px 0 8px;
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .sidebar p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .sidebar__meta {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .mini-card {
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    border-radius: 14px;
+    box-shadow: var(--shadow-1);
+  }
+
+  .mini-card__label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .mini-card__value {
+    display: block;
+    margin-top: 4px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .nav {
+    display: grid;
+    gap: 6px;
+  }
+
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    color: var(--muted);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .nav a:hover {
+    background: rgba(0, 120, 212, 0.08);
+    color: var(--ink);
+  }
+
+  .nav__num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  .main {
+    min-width: 0;
+    padding: 32px 36px 64px;
+  }
+
+  section {
+    margin-bottom: 24px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    border-radius: 28px;
+    box-shadow: var(--shadow-1);
+  }
+
+  .hero {
+    overflow: hidden;
+    background:
+      radial-gradient(circle at top right, rgba(0, 120, 212, 0.16), transparent 30%),
+      linear-gradient(135deg, rgba(0, 103, 184, 0.08), rgba(197, 180, 227, 0.12)),
+      rgba(255, 255, 255, 0.95);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .section-head__meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--legacy);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .section-head h2 {
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .section-head p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    max-width: 720px;
+  }
+
+  .hero__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .hero__title {
+    margin: 12px 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 0.96;
+    letter-spacing: -0.05em;
+  }
+
+  .hero__title span {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__lede {
+    margin: 18px 0 0;
+    max-width: 640px;
+    font-size: 17px;
+    color: var(--ink-subtle);
+  }
+
+  .hero__badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 0;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    color: var(--ink-subtle);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .hero__panel,
+  .shot {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    border-radius: 24px;
+    box-shadow: var(--shadow-3);
+  }
+
+  .hero__panel {
+    padding: 20px 22px;
+  }
+
+  .hero__panel h3,
+  .shot h3 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--legacy);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hero__panel ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .hero__panel li {
+    color: var(--ink-subtle);
+  }
+
+  .audit {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(0, 103, 184, 0.08), rgba(197, 180, 227, 0.14));
+    border: 1px solid rgba(0, 103, 184, 0.16);
+  }
+
+  .audit b {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  .shot {
+    padding: 16px;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    border-radius: 18px;
+    box-shadow: var(--shadow-1);
+  }
+
+  .shot figcaption {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .stat {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    box-shadow: var(--shadow-1);
+  }
+
+  .stat__label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .stat__value {
+    display: block;
+    margin-top: 8px;
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+
+  .stat__hint {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    padding: 22px;
+    border-radius: 22px;
+    background: var(--surface);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    box-shadow: var(--shadow-1);
+  }
+
+  .card h3 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .key-value {
+    display: grid;
+    gap: 10px;
+  }
+
+  .kv {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(14, 23, 38, 0.08);
+  }
+
+  .kv:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .kv__k {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .kv__v {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .bundle-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .bundle {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(0, 120, 212, 0.04);
+    border: 1px solid rgba(0, 120, 212, 0.12);
+  }
+
+  .bundle strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  .bundle span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  details {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+  }
+
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  details ul {
+    margin: 12px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .type-rows,
+  .metric-rows,
+  .rule-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .type-row,
+  .metric-row,
+  .rule {
+    padding: 16px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+  }
+
+  .type-row__sample {
+    margin-bottom: 10px;
+  }
+
+  .type-row__meta,
+  .metric-row__meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .chip {
+    padding: 7px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(0, 120, 212, 0.08);
+    color: var(--ink-subtle);
+    font-size: 13px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .tab-button {
+    padding: 10px 14px;
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.86);
+    font: inherit;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .tab-button.is-active {
+    background: rgba(0, 120, 212, 0.1);
+    color: var(--ink);
+    border-color: rgba(0, 120, 212, 0.22);
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.is-active {
+    display: block;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 12px;
+  }
+
+  .swatch {
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow-1);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .swatch:hover,
+  .swatch.is-copied {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-3);
+    border-color: rgba(0, 120, 212, 0.24);
+  }
+
+  .swatch__tone {
+    height: 92px;
+  }
+
+  .swatch__meta {
+    padding: 12px;
+  }
+
+  .swatch__meta strong {
+    display: block;
+    font-size: 13px;
+  }
+
+  .swatch__meta span {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .semantic-table {
+    display: grid;
+    gap: 10px;
+  }
+
+  .semantic-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) 140px 160px;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+  }
+
+  .semantic-row code {
+    overflow-wrap: anywhere;
+  }
+
+  .color-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #fff;
+  }
+
+  .breakpoint-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .breakpoint {
+    display: grid;
+    grid-template-columns: 140px 120px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+  }
+
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .component {
+    padding: 20px;
+    border-radius: 22px;
+    background: var(--surface);
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    box-shadow: var(--shadow-1);
+  }
+
+  .component h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+  }
+
+  .preview {
+    margin: 16px 0;
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(0, 120, 212, 0.04), rgba(197, 180, 227, 0.1));
+    border: 1px solid rgba(0, 120, 212, 0.12);
+  }
+
+  .cta-preview {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #fff;
+    box-shadow: var(--shadow-1);
+    font-weight: 600;
+  }
+
+  .feature-preview {
+    display: grid;
+    gap: 14px;
+  }
+
+  .feature-preview__media {
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    background:
+      linear-gradient(135deg, rgba(0, 120, 212, 0.22), rgba(197, 180, 227, 0.18)),
+      #f4fafd;
+    border: 1px solid rgba(0, 120, 212, 0.14);
+  }
+
+  .chat-preview {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #b3daf0;
+    background: linear-gradient(92deg, #0a6bba 0.48%, #003966 48.85%, #1f5188 99.78%);
+    color: #fff;
+    font-size: 14px;
+  }
+
+  pre {
+    margin: 0;
+    padding: 20px;
+    overflow: auto;
+    border-radius: 18px;
+    background: #081423;
+    color: #eff6ff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .code-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .copy-button {
+    padding: 10px 14px;
+    border: 1px solid rgba(14, 23, 38, 0.08);
+    border-radius: var(--radius-pill);
+    background: #fff;
+    font: inherit;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .copy-button:hover {
+    background: rgba(0, 120, 212, 0.08);
+  }
+
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .rule {
+    padding: 20px;
+  }
+
+  .rule h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+
+  .rule ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .rule--do {
+    background: linear-gradient(180deg, rgba(14, 135, 40, 0.08), rgba(255, 255, 255, 0.98));
+    border-color: rgba(14, 135, 40, 0.18);
+  }
+
+  .rule--dont {
+    background: linear-gradient(180deg, rgba(222, 49, 69, 0.08), rgba(255, 255, 255, 0.98));
+    border-color: rgba(222, 49, 69, 0.18);
+  }
+
+  .note {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 1100px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+      position: static;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid rgba(14, 23, 38, 0.08);
+    }
+
+    .main {
+      padding-top: 22px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero__top,
+    .grid-2,
+    .component-grid,
+    .rules,
+    .stats {
+      grid-template-columns: 1fr;
+    }
+
+    .semantic-row,
+    .breakpoint,
+    .kv {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .main {
+      padding: 18px;
+    }
+
+    section {
+      padding: 22px;
+      border-radius: 22px;
+    }
+
+    .hero__title {
+      font-size: 42px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar__eyebrow"><span class="sidebar__dot"></span> Live CSS Audit</div>
+    <h1>Microsoft</h1>
+    <p>`microsoft.com/en-us` 홈에서 직접 추출한 Reimagine + UHF 하이브리드 디자인 시스템 리포트.</p>
+
+    <div class="sidebar__meta">
+      <div class="mini-card">
+        <span class="mini-card__label">Brand</span>
+        <span class="mini-card__value">#0067B8 / #0078D4</span>
+      </div>
+      <div class="mini-card">
+        <span class="mini-card__label">Fonts</span>
+        <span class="mini-card__value">Segoe UI Variable + Segoe UI</span>
+      </div>
+      <div class="mini-card">
+        <span class="mini-card__label">Tokens</span>
+        <span class="mini-card__value">`--ds-*` 842 / `--uhf-*` 20</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#overview"><span class="nav__num">00</span><span>Overview</span></a>
+      <a href="#sources"><span class="nav__num">01</span><span>Sources</span></a>
+      <a href="#tokens"><span class="nav__num">02</span><span>Tokens</span></a>
+      <a href="#colors"><span class="nav__num">03</span><span>Colors</span></a>
+      <a href="#structure"><span class="nav__num">04</span><span>Structure</span></a>
+      <a href="#components"><span class="nav__num">05</span><span>Components</span></a>
+      <a href="#export"><span class="nav__num">06</span><span>Code Export</span></a>
+      <a href="#rules"><span class="nav__num">07</span><span>Do / Don't</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <section class="hero" id="overview">
+      <div class="section-head">
+        <div>
+          <div class="section-head__meta">Overview</div>
+          <h2>Microsoft 홈은 Fluent 단일체가 아니라 Reimagine + UHF 하이브리드다</h2>
+          <p>본문은 `reimagine-*` 웹 컴포넌트와 `--ds-*` 토큰으로 돌아가고, chrome은 여전히 `#0067B8` 중심의 UHF CSS를 쓴다. 이 두 축을 같이 읽어야 live Microsoft가 보인다.</p>
+        </div>
+      </div>
+
+      <div class="hero__top">
+        <div>
+          <div class="hero__title">Modular Fluent<span>legacy blue chrome + Fluent-like semantic alias</span></div>
+          <p class="hero__lede">live CSS에서 공개 Fluent Web 변수명 `--colorBrandBackground`는 나오지 않는다. 대신 Reimagine bundle이 `--ds-theme-background-accent-strong-normal` 같은 내부 alias를 쓰고, global chrome은 `#0067B8` literal을 유지한다.</p>
+          <div class="hero__badge-row">
+            <span class="pill">AEM / Cascade Reimagine</span>
+            <span class="pill">UHF chrome</span>
+            <span class="pill">Segoe UI Variable</span>
+            <span class="pill">hero carousel 7000ms</span>
+          </div>
+        </div>
+
+        <div class="hero__panel">
+          <h3>핵심 결론</h3>
+          <ul>
+            <li>`store...min.css`가 본문 Reimagine 토큰 `--ds-*` 832개를 정의하고, page 전체 기준 `--ds-*`는 842개까지 확장된다.</li>
+            <li>`base...min.css`와 UHF CSS는 링크 / cart / chrome에 `#0067B8`를 유지한다.</li>
+            <li>Segoe UI Variable 3패밀리와 Segoe UI fallback이 동시에 선언된다.</li>
+          </ul>
+          <div class="audit">
+            <b>Fluent token audit</b>
+            공개 Fluent Web 이름(`--colorBrandBackground`, `--colorNeutralForeground1`)은 live CSS에서 직접 발견되지 않았다. 실제 페이지는 같은 의미층을 `--ds-theme-*` alias로 노출한다.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 22px;">
+        <figure class="shot">
+          <h3>Captured Hero</h3>
+          <img src="screenshots/hero-cropped.png" alt="Microsoft home hero screenshot" />
+          <figcaption>night hero slider와 light card section이 같은 shell 안에서 이어지는 것이 현재 Microsoft 홈의 핵심 시그니처다.</figcaption>
+        </figure>
+        <div class="shot">
+          <h3>Dual Blue Split</h3>
+          <div class="swatch-grid">
+            <button class="swatch" type="button" data-copy="#0067B8">
+              <div class="swatch__tone" style="background:#0067B8"></div>
+              <div class="swatch__meta"><strong>Legacy Microsoft Blue</strong><span>#0067B8</span></div>
+            </button>
+            <button class="swatch" type="button" data-copy="#0078D4">
+              <div class="swatch__tone" style="background:#0078D4"></div>
+              <div class="swatch__meta"><strong>Reimagine Accent</strong><span>#0078D4</span></div>
+            </button>
+            <button class="swatch" type="button" data-copy="#006DC1">
+              <div class="swatch__tone" style="background:#006DC1"></div>
+              <div class="swatch__meta"><strong>Accent Hover</strong><span>#006DC1</span></div>
+            </button>
+            <button class="swatch" type="button" data-copy="#002948">
+              <div class="swatch__tone" style="background:#002948"></div>
+              <div class="swatch__meta"><strong>Accent Pressed</strong><span>#002948</span></div>
+            </button>
+          </div>
+          <p class="note">왼쪽 두 컬러는 "둘 중 하나를 고르는 문제"가 아니다. Microsoft 홈은 chrome과 Reimagine accent에서 두 블루를 역할별로 나눠 쓴다.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__label">CSS Chars</span>
+          <span class="stat__value">576k</span>
+          <span class="stat__hint">11 external + 1 inline</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">DS Tokens</span>
+          <span class="stat__value">842</span>
+          <span class="stat__hint">page-level `--ds-*` vars</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Chrome Tokens</span>
+          <span class="stat__value">20</span>
+          <span class="stat__hint">`--uhf-*` in global shell</span>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Primary Font</span>
+          <span class="stat__value" style="font-size:22px;">Segoe UI</span>
+          <span class="stat__hint">Variable + fallback stack</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="section-head">
+        <div>
+          <div class="section-head__meta">Sources</div>
+          <h2>라이브 HTML / CSS provenance</h2>
+          <p>`curl_cffi` Chrome impersonation으로 `https://www.microsoft.com/en-us`를 가져오고, stylesheet 링크를 실제로 다시 받아 분석했다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Capture Facts</h3>
+          <div class="key-value">
+            <div class="kv"><div class="kv__k">Fetched</div><div class="kv__v">2026-04-23</div></div>
+            <div class="kv"><div class="kv__k">HTML size</div><div class="kv__v">214,258 bytes</div></div>
+            <div class="kv"><div class="kv__k">Stylesheets</div><div class="kv__v">11 external + 1 inline</div></div>
+            <div class="kv"><div class="kv__k">Token prefixes</div><div class="kv__v">`--ds-*`, `--uhf-*`</div></div>
+            <div class="kv"><div class="kv__k">Brand proof</div><div class="kv__v">`a { color:#0067b8 }` + `--ds-color-brilliant-blue-500:#0078d4`</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Primary Bundles</h3>
+          <div class="bundle-list">
+            <div class="bundle">
+              <strong>Reimagine theme bundle</strong>
+              <span>`store.ACSHASH94d661eddae45b14c9f57e0b79a7fe67.min.css`</span>
+              <span>58,773 chars · `--ds-*` 832개 · palette / theme / typography / spacing / elevation</span>
+            </div>
+            <div class="bundle">
+              <strong>Reimagine component shell</strong>
+              <span>`web-components.ACSHASH64a63a83896fcad869f4e29a592e31c6.min.css`</span>
+              <span>24,868 chars · page-level `--ds-*` 추가 10개 · media / surface helper vars</span>
+            </div>
+            <div class="bundle">
+              <strong>UHF chrome bundle</strong>
+              <span>`https://uhf.microsoft.com/statics/20260422.22.16/css/style-BpAANDpw.css`</span>
+              <span>452,610 chars · `--uhf-*` 20개 · header / footer / cart / nav chrome</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <details>
+        <summary>전체 CSS URL 목록 보기</summary>
+        <ul>
+          <li><a href="https://www.microsoft.com/echo/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine/page/base.ACSHASH5a7cec0de91889ce881e470152f8e252.min.css">base.ACSHASH5a7cec0de91889ce881e470152f8e252.min.css</a> — 9,816 chars</li>
+          <li><a href="https://www.microsoft.com/echo/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine/themes/store.ACSHASH94d661eddae45b14c9f57e0b79a7fe67.min.css">store.ACSHASH94d661eddae45b14c9f57e0b79a7fe67.min.css</a> — 58,773 chars</li>
+          <li><a href="https://www.microsoft.com/echo/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine/page/web-components.ACSHASH64a63a83896fcad869f4e29a592e31c6.min.css">web-components.ACSHASH64a63a83896fcad869f4e29a592e31c6.min.css</a> — 24,868 chars</li>
+          <li><a href="https://uhf.microsoft.com/statics/20260422.22.16/css/style-BpAANDpw.css">style-BpAANDpw.css</a> — 452,610 chars</li>
+          <li><a href="https://www.microsoft.com/echo/etc.clientlibs/microsoft/components/content/chatonpage/v1/chatonpage/clientlibs/site.ACSHASH0878797c45dcb1acb9aaef2e83f9cf79.min.css">chatonpage site bundle</a> — 8,037 chars</li>
+          <li><a href="https://www.microsoft.com/echo/etc.clientlibs/microsoft/components/content/chat/v1/chat/clientlibs/storeassistant-copilot.ACSHASH660372aaf600cdf7190f4b92c267192a.min.css">storeassistant-copilot bundle</a> — 20,700 chars</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="tokens">
+      <div class="section-head">
+        <div>
+          <div class="section-head__meta">Tokens</div>
+          <h2>Segoe typography, spacing ladder, elevation primitives</h2>
+          <p>Reimagine theme bundle이 실제로 갖고 있는 설계값만 추렸다. giant heading이 400으로 내려가고, spacing은 2 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 56px 계단을 따른다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Font Stack</h3>
+          <div class="key-value">
+            <div class="kv"><div class="kv__k">Display</div><div class="kv__v">`"Segoe UI Variable Display", "Segoe UI", SegoeUI, "Helvetica Neue", Helvetica, Arial, sans-serif`</div></div>
+            <div class="kv"><div class="kv__k">Body</div><div class="kv__v">`"Segoe UI Variable Text", "Segoe UI", SegoeUI, "Helvetica Neue", Helvetica, Arial, sans-serif`</div></div>
+            <div class="kv"><div class="kv__k">Small</div><div class="kv__v">`"Segoe UI Variable Small", "Segoe UI", SegoeUI, "Helvetica Neue", Helvetica, Arial, sans-serif`</div></div>
+            <div class="kv"><div class="kv__k">UHF</div><div class="kv__v">`"Segoe UI", SegoeUI, "Helvetica Neue", Helvetica, Arial, sans-serif`</div></div>
+            <div class="kv"><div class="kv__k">Code</div><div class="kv__v">`SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace`</div></div>
+          </div>
+          <div class="chips">
+            <span class="chip">body 400</span>
+            <span class="chip">mid heading 500</span>
+            <span class="chip">eyebrow / label 600</span>
+            <span class="chip">giant display 400</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Type Scale</h3>
+          <div class="type-rows">
+            <div class="type-row">
+              <div class="type-row__sample" style="font-family: var(--font-display); font-size: 76px; line-height: 1.08; font-weight: 400; letter-spacing: -0.025em;">Heading 3XL</div>
+              <div class="type-row__meta">`4.75rem / 400 / 5.125rem / -0.025em`</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__sample" style="font-family: var(--font-display); font-size: 40px; line-height: 1.2; font-weight: 500; letter-spacing: -0.025em;">Heading L</div>
+              <div class="type-row__meta">`2.5rem / 500 / 3rem / -0.025em`</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__sample" style="font-family: var(--font-display); font-size: 24px; line-height: 1.33; font-weight: 500; letter-spacing: -0.015em;">Heading S</div>
+              <div class="type-row__meta">`1.5rem / 500 / 2rem / -0.015em`</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__sample" style="font-size: 18px; line-height: 1.55; font-weight: 400; letter-spacing: -0.03em;">Body L — Microsoft keeps body readable and slightly tightened.</div>
+              <div class="type-row__meta">`1.125rem / 400 / 1.75rem / -0.03em`</div>
+            </div>
+            <div class="type-row">
+              <div class="type-row__sample" style="font-size: 12px; line-height: 1.33; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;">Eyebrow</div>
+              <div class="type-row__meta">`0.75rem / 600 / 1rem / 0.08em`</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="card">
+          <h3>Spacing Ladder</h3>
+          <div class="metric-rows">
+            <div class="metric-row"><div>2 / 4 / 8 / 12 / 16px</div><div class="metric-row__meta">micro to standard padding</div></div>
+            <div class="metric-row"><div>24 / 32 / 48 / 56px</div><div class="metric-row__meta">section / hero spacing</div></div>
+            <div class="metric-row"><div>`--ds-card-padding-default` 16px</div><div class="metric-row__meta">default card</div></div>
+            <div class="metric-row"><div>`--ds-card-padding-comfortable` 24px</div><div class="metric-row__meta">comfortable card</div></div>
+            <div class="metric-row"><div>`--ds-card-padding-relaxed` 32px</div><div class="metric-row__meta">featured card</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Elevation</h3>
+          <div class="metric-rows">
+            <div class="metric-row"><div>Level 1</div><div class="metric-row__meta">`0 0 2px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.14)`</div></div>
+            <div class="metric-row"><div>Level 3</div><div class="metric-row__meta">`0 0 2px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.14)`</div></div>
+            <div class="metric-row"><div>Level 6</div><div class="metric-row__meta">`0 0 8px rgba(0,0,0,.12), 0 32px 64px rgba(0,0,0,.14)`</div></div>
+            <div class="metric-row"><div>Observed chat shell</div><div class="metric-row__meta">`0 0 2px rgba(0,0,0,.12), 0 2px 4px rgba(0,0,0,.14)`</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="colors">
+      <div class="section-head">
+        <div>
+          <div class="section-head__meta">Colors</div>
+          <h2>legacy blue와 Reimagine semantic alias를 같이 봐야 한다</h2>
+          <p>아래 스와치는 클릭하면 hex를 복사한다. 첫 탭은 dual-blue split, 두 번째는 semantic alias, 세 번째는 Fluent token audit와 dominant colors다.</p>
+        </div>
+      </div>
+
+      <div class="tabs" data-tabs="color-tabs">
+        <button class="tab-button is-active" type="button" data-tab-target="color-split">Brand Split</button>
+        <button class="tab-button" type="button" data-tab-target="color-semantic">Semantic Alias</button>
+        <button class="tab-button" type="button" data-tab-target="color-audit">Audit / Dominance</button>
+      </div>
+
+      <div class="tab-panel is-active" id="color-split">
+        <div class="swatch-grid">
+          <button class="swatch" type="button" data-copy="#0067B8"><div class="swatch__tone" style="background:#0067B8"></div><div class="swatch__meta"><strong>Legacy link blue</strong><span>#0067B8</span></div></button>
+          <button class="swatch" type="button" data-copy="#0078D4"><div class="swatch__tone" style="background:#0078D4"></div><div class="swatch__meta"><strong>Brilliant blue 500</strong><span>#0078D4</span></div></button>
+          <button class="swatch" type="button" data-copy="#006DC1"><div class="swatch__tone" style="background:#006DC1"></div><div class="swatch__meta"><strong>Brilliant blue 600</strong><span>#006DC1</span></div></button>
+          <button class="swatch" type="button" data-copy="#005597"><div class="swatch__tone" style="background:#005597"></div><div class="swatch__meta"><strong>Brilliant blue 700</strong><span>#005597</span></div></button>
+          <button class="swatch" type="button" data-copy="#004275"><div class="swatch__tone" style="background:#004275"></div><div class="swatch__meta"><strong>Brilliant blue 800</strong><span>#004275</span></div></button>
+          <button class="swatch" type="button" data-copy="#002948"><div class="swatch__tone" style="background:#002948"></div><div class="swatch__meta"><strong>Brilliant blue 900</strong><span>#002948</span></div></button>
+          <button class="swatch" type="button" data-copy="#DCEEF8"><div class="swatch__tone" style="background:#DCEEF8"></div><div class="swatch__meta"><strong>Sky blue 100</strong><span>#DCEEF8</span></div></button>
+          <button class="swatch" type="button" data-copy="#C5B4E3"><div class="swatch__tone" style="background:#C5B4E3"></div><div class="swatch__meta"><strong>Lavender 500</strong><span>#C5B4E3</span></div></button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="color-semantic">
+        <div class="semantic-table">
+          <div class="semantic-row"><code>--ds-theme-background-accent-strong-normal</code><div class="color-pill" style="background:#0078D4">#0078D4</div><div>primary accent fill</div></div>
+          <div class="semantic-row"><code>--ds-theme-background-accent-strong-hover</code><div class="color-pill" style="background:#006DC1">#006DC1</div><div>hover fill</div></div>
+          <div class="semantic-row"><code>--ds-theme-background-accent-strong-pressed</code><div class="color-pill" style="background:#002948">#002948</div><div>pressed fill</div></div>
+          <div class="semantic-row"><code>--ds-theme-foreground-accent-strong-normal</code><div class="color-pill" style="background:#0E1726">#FFFFFF</div><div style="color:#0E1726;">text on accent</div></div>
+          <div class="semantic-row"><code>--ds-theme-background-card-normal</code><div class="color-pill" style="background:#FFFFFF; color:#0E1726; border:1px solid #E7E7E7;">#FFFFFF</div><div>card default surface</div></div>
+          <div class="semantic-row"><code>--ds-theme-background-card-hover</code><div class="color-pill" style="background:#F8F7F8; color:#0E1726; border:1px solid #E7E7E7;">#F8F7F8</div><div>card hover surface</div></div>
+          <div class="semantic-row"><code>--ds-theme-foreground-base-strong</code><div class="color-pill" style="background:#0E1726">#0E1726</div><div>primary text</div></div>
+          <div class="semantic-row"><code>--ds-theme-border-neutral-fade</code><div class="color-pill" style="background:#E7E7E7; color:#0E1726; border:1px solid #B1B3B3;">#E7E7E7</div><div>light divider</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="color-audit">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Fluent 공개 변수명 감사</h3>
+            <div class="metric-rows">
+              <div class="metric-row"><div>`--colorBrandBackground`</div><div class="metric-row__meta">live CSS에서 직접 발견되지 않음</div></div>
+              <div class="metric-row"><div>`--colorBrandForeground1`</div><div class="metric-row__meta">live CSS에서 직접 발견되지 않음</div></div>
+              <div class="metric-row"><div>`--colorNeutralForeground1`</div><div class="metric-row__meta">live CSS에서 직접 발견되지 않음</div></div>
+              <div class="metric-row"><div>closest live alias</div><div class="metric-row__meta">`--ds-theme-background-accent-strong-normal` / `--ds-theme-border-accent-strong-normal`</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Dominant Colors in CSS</h3>
+            <div class="metric-rows">
+              <div class="metric-row"><div>#FFFFFF</div><div class="metric-row__meta">38 hits</div></div>
+              <div class="metric-row"><div>#0078D4</div><div class="metric-row__meta">19 hits</div></div>
+              <div class="metric-row"><div>#F4FAFD</div><div class="metric-row__meta">11 hits</div></div>
+              <div class="metric-row"><div>#0067B8</div><div class="metric-row__meta">7 hits</div></div>
+              <div class="metric-row"><div>#2A446F</div><div class="metric-row__meta">8 hits</div></div>
+              <div class="metric-row"><div>#B3DAF0</div><div class="metric-row__meta">7 hits</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="structure">
+      <div class="section-head">
+        <div>
+          <div class="section-head__meta">Structure</div>
+          <h2>hero slider, feature cards, UHF chrome, breakpoint split</h2>
+          <p>Microsoft 홈은 전통적인 한 개의 grid system보다, subsystem별 규칙을 가진 custom element 조합에 가깝다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Live Markup Pattern</h3>
+<pre><code>&lt;reimagine-hero-featured-slider&gt;
+  &lt;reimagine-carousel autoplay="true"
+    autoplay-interval="7000"&gt;
+    &lt;reimagine-hero-featured-slider-item
+      theme="night"
+      header-layout-configuration="2-col-even"
+      background="special-color"&gt;
+      &lt;reimagine-media aspect-ratio="16-9"
+        slot="ui-shell-media"&gt;&lt;/reimagine-media&gt;
+    &lt;/reimagine-hero-featured-slider-item&gt;
+  &lt;/reimagine-carousel&gt;
+&lt;/reimagine-hero-featured-slider&gt;</code></pre>
+        </div>
+
+        <div class="card">
+          <h3>Breakpoints</h3>
+          <div class="breakpoint-list">
+            <div class="breakpoint"><div>Reimagine</div><div>480 / 640</div><div>content scale begins and spacing/type grow</div></div>
+            <div class="breakpoint"><div>Reimagine</div><div>1024 / 1366 / 1920</div><div>desktop / wide / ultra-wide content expansion</div></div>
+            <div class="breakpoint"><div>UHF chrome</div><div>860</div><div>mobile vs desktop header split</div></div>
+            <div class="breakpoint"><div>UHF chrome</div><div>1084</div><div>desktop shell padding becomes 5%</div></div>
+            <div class="breakpoint"><div>Chat module</div><div>479 / 767</div><div>prompt pill density and input layout switch</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="card">
+          <h3>Layout Observations</h3>
+          <ul>
+            <li>hero는 full-bleed visual이라기보다 editorial carousel이다.</li>
+            <li>card 영역은 `<reimagine-card-feature clickable>` + 16:9 media로 정리된다.</li>
+            <li>chrome은 `uhf-header`, `uhf-footer-nav-group`, cart/search/mecontrol 같은 shell element가 담당한다.</li>
+            <li>dark night variant는 hero나 일부 featured module에서만 사용되고, 전체 root theme는 light base를 유지한다.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Motion Observations</h3>
+          <ul>
+            <li>hero carousel autoplay는 7000ms로 길고 조용하다.</li>
+            <li>hover/fill/background transition은 거의 전부 `.2s`다.</li>
+            <li>media reveal만 `opacity .3s ease-in-out`로 조금 더 길다.</li>
+            <li>과장된 scroll FX보다 상태 변화의 안정감이 우선이다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="components">
+      <div class="section-head">
+        <div>
+          <div class="section-head__meta">Components</div>
+          <h2>실제 DOM에 등장하는 버튼, feature card, prompt pill</h2>
+          <p>아래 preview는 live CSS에서 관찰된 속성값과 token chain을 기준으로 구성했다.</p>
+        </div>
+      </div>
+
+      <div class="component-grid">
+        <article class="component">
+          <h3>Reimagine CTA</h3>
+          <div class="preview">
+            <span class="cta-preview">Learn more</span>
+          </div>
+<pre><code>&lt;reimagine-button
+  shape="rounded"
+  appearance="button--primary"&gt;
+  &lt;a&gt;Learn more&lt;/a&gt;
+&lt;/reimagine-button&gt;</code></pre>
+          <p class="note">`--ds-theme-background-accent-strong-normal` → `#0078D4`, hover는 `#006DC1`, foreground는 white로 수렴한다.</p>
+        </article>
+
+        <article class="component">
+          <h3>Feature Card</h3>
+          <div class="preview feature-preview">
+            <div class="feature-preview__media"></div>
+            <div><strong style="display:block;margin-bottom:6px;">Card title</strong><span style="color:var(--muted);">16:9 media + white card surface + hover surface `#F8F7F8`.</span></div>
+          </div>
+<pre><code>&lt;reimagine-card-feature clickable&gt;
+  &lt;reimagine-media
+    aspect-ratio="16-9"
+    slot="card-feature__media"&gt;
+  &lt;/reimagine-media&gt;
+&lt;/reimagine-card-feature&gt;</code></pre>
+          <p class="note">표면 alias는 `--ds-theme-background-card-normal` / hover는 `--ds-theme-background-card-hover`를 따른다.</p>
+        </article>
+
+        <article class="component">
+          <h3>Copilot Prompt Pill</h3>
+          <div class="preview">
+            <span class="chat-preview">How can we help?</span>
+          </div>
+<pre><code>.msstore-chatonpage__prompt-pill {
+  background: linear-gradient(
+    92deg, #0a6bba .48%,
+    #003966 48.85%,
+    #1f5188 99.78%);
+  border: 1px solid #b3daf0;
+  border-radius: 16px;
+  transition: all .2s;
+}</code></pre>
+          <p class="note">이 pill이 현재 Microsoft 홈에서 가장 "marketing + product" 감각이 강한 실측 CSS 컴포넌트다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="export">
+      <div class="section-head">
+        <div>
+          <div class="section-head__meta">Code Export</div>
+          <h2>Drop-in CSS / Tailwind / prompt blocks</h2>
+          <p>탭을 바꾸고 현재 보이는 코드만 복사할 수 있다.</p>
+        </div>
+      </div>
+
+      <div class="tabs" data-tabs="export-tabs">
+        <button class="tab-button is-active" type="button" data-tab-target="export-css">CSS</button>
+        <button class="tab-button" type="button" data-tab-target="export-tailwind">Tailwind</button>
+        <button class="tab-button" type="button" data-tab-target="export-prompt">Prompt</button>
+      </div>
+
+      <div class="code-toolbar">
+        <div class="chips">
+          <span class="chip">brand split preserved</span>
+          <span class="chip">Segoe UI stack</span>
+          <span class="chip">ds-elevation style shadows</span>
+        </div>
+        <button class="copy-button" type="button" data-copy-active="export-tabs">현재 탭 복사</button>
+      </div>
+
+      <div class="tab-panel is-active" id="export-css" data-copy-source>
+<pre><code>:root {
+  --ms-brand-legacy: #0067B8;
+  --ms-brand-accent: #0078D4;
+  --ms-brand-accent-hover: #006DC1;
+  --ms-brand-accent-pressed: #002948;
+  --ms-bg: #FFFFFF;
+  --ms-surface: #F8F7F8;
+  --ms-surface-alt: #F4F3F5;
+  --ms-border: #E7E7E7;
+  --ms-fg: #0E1726;
+  --ms-fg-subtle: #17253D;
+  --ms-font-display:
+    "Segoe UI Variable Display", "Segoe UI", SegoeUI,
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ms-font-body:
+    "Segoe UI Variable Text", "Segoe UI", SegoeUI,
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ms-shadow-1:
+    0 0 2px rgba(0,0,0,0.12),
+    0 1px 2px rgba(0,0,0,0.14);
+  --ms-shadow-3:
+    0 0 2px rgba(0,0,0,0.12),
+    0 4px 8px rgba(0,0,0,0.14);
+}
+
+body {
+  font-family: var(--ms-font-body);
+  color: var(--ms-fg);
+  background: var(--ms-bg);
+}
+
+.ms-cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--ms-brand-accent);
+  color: #fff;
+  box-shadow: var(--ms-shadow-1);
+}</code></pre>
+      </div>
+
+      <div class="tab-panel" id="export-tailwind" data-copy-source>
+<pre><code>module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        ms: {
+          legacy: '#0067B8',
+          accent: '#0078D4',
+          accentHover: '#006DC1',
+          accentPressed: '#002948',
+          surface: '#F8F7F8',
+          surfaceAlt: '#F4F3F5',
+          border: '#E7E7E7',
+          ink: '#0E1726',
+          inkSubtle: '#17253D',
+        },
+      },
+      fontFamily: {
+        sans: [
+          'Segoe UI Variable Text',
+          'Segoe UI',
+          'SegoeUI',
+          'Helvetica Neue',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+        display: [
+          'Segoe UI Variable Display',
+          'Segoe UI',
+          'SegoeUI',
+          'Helvetica Neue',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+      },
+      screens: {
+        chrome: '860px',
+        desktop: '1084px',
+        contentSm: '480px',
+        contentMd: '640px',
+        contentLg: '1024px',
+        contentXl: '1366px',
+      },
+    },
+  },
+};</code></pre>
+      </div>
+
+      <div class="tab-panel" id="export-prompt" data-copy-source>
+<pre><code>Microsoft 홈 스타일 hero.
+- 구조: featured slider 느낌의 2-column even split
+- 배경: white base + 필요한 경우 night panel
+- 타이포: Segoe UI Variable Display 48~76px, weight 400~500
+- CTA fill: #0078D4
+- link / chrome accent: #0067B8
+- media ratio: 16:9
+- motion: hero는 7초 autoplay, hover는 0.2s
+- cards는 white / #F8F7F8 표면 전환으로 처리</code></pre>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="section-head">
+        <div>
+          <div class="section-head__meta">Rules</div>
+          <h2>Microsoft답게 보이게 하는 최소 규칙</h2>
+          <p>두 블루를 역할별로 분리하고, Segoe UI 계열과 module-based structure를 유지하는 것이 가장 중요하다.</p>
+        </div>
+      </div>
+
+      <div class="rules">
+        <div class="rule rule--do">
+          <h3>DO</h3>
+          <ul>
+            <li>`#0067B8`는 link / header / chrome accent로 사용한다.</li>
+            <li>`#0078D4`는 tokenized accent fill로 쓰고 hover는 `#006DC1`로 내린다.</li>
+            <li>Segoe UI Variable / Segoe UI 계열을 유지한다.</li>
+            <li>hero와 featured card는 16:9 media 중심으로 설계한다.</li>
+            <li>spacing은 2 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 56px 계단을 따른다.</li>
+            <li>hover는 짧게, hero 이동은 carousel rhythm으로 처리한다.</li>
+          </ul>
+        </div>
+
+        <div class="rule rule--dont">
+          <h3>DON'T</h3>
+          <ul>
+            <li>`#0067B8`와 `#0078D4`를 하나의 primary color처럼 합치지 말 것.</li>
+            <li>Fluent 공개 토큰명(`--colorBrandBackground`)이 live page에 있다고 가정하지 말 것.</li>
+            <li>Inter, Roboto 같은 generic SaaS 폰트로 덮어쓰지 말 것.</li>
+            <li>모든 section을 동일한 white card grid로만 반복하지 말 것.</li>
+            <li>느린 hover / 과장된 scroll FX를 넣지 말 것.</li>
+            <li>radius를 단일 12px로 고정하지 말 것. live page는 4 / 8 / 10 / 16 / 24 / 25px literal을 섞는다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const flashCopied = (button) => {
+    if (button.classList.contains('copy-button')) {
+      const original = button.textContent;
+      button.textContent = '복사됨';
+      setTimeout(() => {
+        button.textContent = original;
+      }, 1200);
+      return;
+    }
+
+    button.classList.add('is-copied');
+    const label = button.querySelector('.swatch__meta strong');
+    if (label) {
+      const original = label.textContent;
+      label.textContent = 'Copied';
+      setTimeout(() => {
+        label.textContent = original;
+        button.classList.remove('is-copied');
+      }, 1200);
+      return;
+    }
+
+    setTimeout(() => {
+      button.classList.remove('is-copied');
+    }, 1200);
+  };
+
+  const copyText = async (text, button) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      flashCopied(button);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  document.querySelectorAll('[data-tabs]').forEach((group) => {
+    const buttons = group.querySelectorAll('.tab-button');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        const panelId = button.getAttribute('data-tab-target');
+        const section = button.closest('section');
+        section.querySelectorAll('.tab-panel').forEach((panel) => {
+          panel.classList.toggle('is-active', panel.id === panelId);
+        });
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', () => copyText(button.getAttribute('data-copy'), button));
+  });
+
+  document.querySelectorAll('[data-copy-active]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const groupName = button.getAttribute('data-copy-active');
+      const section = button.closest('section');
+      const activePanel = section.querySelector('.tab-panel.is-active[data-copy-source]');
+      if (!activePanel) return;
+      copyText(activePanel.innerText.trim(), button);
+    });
+  });
+</script>
+</body>
+</html>

@@ -238,7 +238,137 @@ def resolve_true_store_url(raw: dict, cp_cache: dict) -> tuple[str | None, int, 
     return best_url, link_tier, cp_info
 
 
+def load_excel_or_csv_file(file_path: Path) -> list[dict]:
+    import csv
+    import openpyxl
+    p = Path(file_path)
+    if not p.exists():
+        return []
+
+    raw_rows = []
+    if p.suffix.lower() == ".xlsx":
+        wb = openpyxl.load_workbook(str(p), data_only=True)
+        sheet = wb.active
+        sheet_rows = list(sheet.iter_rows(values_only=True))
+        if sheet_rows:
+            headers = [str(h or "").strip() for h in sheet_rows[0]]
+            for r in sheet_rows[1:]:
+                if any(r):
+                    raw_rows.append(dict(zip(headers, r)))
+    elif p.suffix.lower() == ".csv":
+        with open(str(p), "r", encoding="utf-8-sig", errors="replace") as f:
+            reader = csv.DictReader(f)
+            for r in reader:
+                raw_rows.append(r)
+
+    candidates = []
+    for idx, d in enumerate(raw_rows, 1):
+        raw_title = str(d.get("상품명") or d.get("title") or "").strip()
+        if not raw_title:
+            continue
+
+        img_url = str(d.get("이미지url") or d.get("image_url") or d.get("이미지") or "").strip()
+        if "120x120ex" in img_url:
+            img_url = img_url.replace("120x120ex", "492x492ex")
+
+        p_str = str(d.get("금액") or d.get("price") or d.get("가격") or "")
+        p_digits = "".join(c for c in p_str if c.isdigit())
+        price = int(p_digits) if p_digits else None
+
+        clean_title = re.sub(
+            r"\s*,\s*(?:[가-힣A-Za-z0-9/·& ]+|\d+(?:ml|g|kg|L|cm|mm|mAh|W|V|구|종|색|개입|매|켤레|팩|p|pcs|개|set|세트).*)$",
+            "",
+            raw_title,
+            flags=re.I,
+        ).strip()
+        clean_title = re.sub(r"^\s*(?:\[(?:[^\]]+)\]\s*)+", "", clean_title).strip()
+
+        store_url = str(d.get("url") or d.get("link") or "").strip()
+        if not store_url.startswith("http"):
+            search_query = clean_title or raw_title
+            store_url = f"https://www.coupang.com/np/search?q={urllib.parse.quote(search_query)}"
+
+        cat_raw = str(d.get("카테고리") or d.get("대카테고리") or "general").strip()
+        cat = "automotive" if any(w in cat_raw or w in raw_title for w in ["차량", "자동차", "트레이", "컵홀더"]) else "general"
+
+        kw = str(d.get("검색키워드") or d.get("연관검색어") or "").strip()
+        memo = str(d.get("메모") or "").strip()
+        rec_reason = str(d.get("추천사유") or d.get("추천이유") or "").strip()
+        reviews = int("".join(c for c in str(d.get("리뷰수") or d.get("reviews") or "0") if c.isdigit()) or 0)
+        sales = int("".join(c for c in str(d.get("최근 한달 판매 수량") or d.get("판매수량") or "0") if c.isdigit()) or 0)
+
+        total_score_val = float(str(d.get("총점") or d.get("score") or "0")) if str(d.get("총점") or "").replace(".", "", 1).isdigit() else 0.0
+        m_score = float(str(d.get("시장성점수") or "0")) if str(d.get("시장성점수") or "").replace(".", "", 1).isdigit() else 0.0
+        v_score = float(str(d.get("조회수점수") or "0")) if str(d.get("조회수점수") or "").replace(".", "", 1).isdigit() else 0.0
+        r_score = float(str(d.get("리뷰점수") or "0")) if str(d.get("리뷰점수") or "").replace(".", "", 1).isdigit() else 0.0
+        k_score = float(str(d.get("키워드점수") or "0")) if str(d.get("키워드점수") or "").replace(".", "", 1).isdigit() else 0.0
+
+        vir = min(10.0, max(1.0, (v_score + r_score) / 4.0))
+        nov = min(10.0, max(1.0, (k_score * 2.0 + 7.0) / 2.0))
+        mkt = min(10.0, max(1.0, m_score / 10.0 if m_score else 5.0))
+
+        candidates.append({
+            "entry": {
+                "id": f"crawl_{idx}",
+                "category": cat,
+                "summary_ko": f"{rec_reason} (최근 한달 판매 {sales:,}개, 리뷰 {reviews:,}개)",
+                "novelty_score": nov,
+                "virality_score": vir,
+                "market_score": mkt,
+                "total_score": total_score_val,
+                "duplicate_key": f"crawl_{idx}_{clean_title[:30]}",
+                "reason": rec_reason,
+                "is_product_idea": 1,
+            },
+            "item": {
+                "id": f"crawl_{idx}",
+                "platform": "coupang",
+                "url": store_url,
+                "title": raw_title,
+                "text": f"{memo} | {kw} | 월판매:{sales:,}개 | 리뷰:{reviews:,}개",
+                "metrics": {
+                    "likes": max(10, sales),
+                    "comments": max(5, reviews),
+                },
+            },
+            "raw": {
+                "product_image": img_url,
+                "commerce_merchant": "쿠팡",
+                "commerce_url": store_url,
+                "post_product_overlap": 1.0,
+            },
+            "url": store_url,
+            "prod_img": img_url,
+            "media": [img_url] if img_url else [],
+            "cat": cat,
+            "title": raw_title,
+            "text": f"{memo} | {kw} | {rec_reason}",
+            "summary_ko": rec_reason or f"{raw_title} 실측 상품",
+            "sibling_title": "",
+            "full_text": f"{raw_title} {memo} {kw} {rec_reason}",
+            "store_url": store_url,
+            "link_tier": 1,
+            "cp_info": {
+                "price": price,
+                "price_source": "쿠팡 실측",
+                "official_product_name": clean_title,
+                "query": kw or "차량용 테이블 트레이",
+            },
+        })
+
+    return candidates
+
+
 def load_and_merge_candidates(input_paths=None) -> list[dict]:
+    # Check for direct Excel/CSV inputs first
+    excel_candidates = []
+    for inp in (input_paths or []):
+        p = Path(inp)
+        if p.is_file() and p.suffix.lower() in [".xlsx", ".csv"]:
+            excel_candidates.extend(load_excel_or_csv_file(p))
+    if excel_candidates:
+        return excel_candidates
+
     dirs = collect_dirs(input_paths)
     cp_cache = load_coupang_cache()
     img_by_url = {}

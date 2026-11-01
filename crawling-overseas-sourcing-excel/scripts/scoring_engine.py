@@ -122,8 +122,8 @@ def _product_name(cand, surface):
         chosen = re.sub(r"^\s*(?:\[(?:[^\]]+)\]\s*)+", "", chosen).strip()
         chosen = re.sub(r"\s*,\s*(?:[가-힣A-Za-z0-9/·& ]+|\d+(?:ml|g|kg|L|cm|mm|mAh|W|V|구|종|색|개입|매|켤레|팩|p|pcs|개|set|세트).*)$", "", chosen, flags=re.I).strip()
         chosen = re.sub(r"\s*[-–]\s*[가-힣A-Za-z0-9/·& ]+$", "", chosen).strip()
-        if 3 <= len(chosen) <= 85 and not INFO_ONLY.search(chosen):
-            return chosen
+        if 3 <= len(chosen) and not INFO_ONLY.search(chosen):
+            return chosen[:85].strip()
     return ""
 
 
@@ -178,8 +178,10 @@ def score_and_classify_candidate(cand: dict) -> dict | None:
     expert_info = enrich_brand_and_cert(cand, name, surface, category, food, electric, cosmetics)
     is_global = expert_info.get("is_global_brand", False)
 
-    # Global IP brands, electrical, food-contact, cosmetics, or >=35,000 KRW items go to purchasing agency
-    agency = bool(is_global or electric or food or cosmetics or price >= 35000 or (matched and matched[2] == "해외구매대행 추천"))
+    is_infant = bool(re.search(r"유아|어린이|키즈|카시트|베비몽|베베몽드|아동|아이용", surface, re.I))
+    is_high_cost = (price >= 22000) if category == "automotive" else (price >= 35000)
+    # Global IP brands, electrical, food-contact, cosmetics, infant safety act, or high KRW items go to purchasing agency
+    agency = bool(is_global or electric or food or cosmetics or is_infant or is_high_cost or (matched and matched[2] == "해외구매대행 추천"))
     sourcing_type = "해외구매대행 추천" if agency else "사입 추천"
     # Extract clean keyword stripped of domestic seller brands for clean search URLs
     clean_kw = expert_info["rebrand_clean_name"].replace("[내브랜드]", "").replace("[정품구매대행 전용]", "").strip()

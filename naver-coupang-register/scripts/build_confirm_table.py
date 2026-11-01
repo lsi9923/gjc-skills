@@ -73,6 +73,14 @@ def _md_escape(s):
 def _load(path):
     if not path:
         return {}
+    if path == "-":
+        # In-memory handoff: the caller pipes one plan through stdin so no
+        # temporary registration_plan.json is written to disk.
+        try:
+            data = json.loads(sys.stdin.read())
+        except Exception:
+            return {}
+        return data if isinstance(data, dict) else {}
     p = Path(path)
     if not p.exists():
         return {}
@@ -137,10 +145,107 @@ def audit_summary(market_result, product_name):
 
 # ---------------------------------------------------------------- 최종 확인표 (B)
 
+# ---------------------------------------------------------------- 연결 스킬 행
+
+# ---------------------------------------------------------------- 네이버 참고 문서
+
+NAVER_YT_RULES = "references/naver-youtube-rules.md"
+
+
+def _naver_reference_rows(plan):
+    """naver-youtube-rules.md 항목 중 이 상품에 적용되는 것만 참고 행으로 보여준다.
+
+    이 행은 참고다. 제출 blocker로 승격하지 않는다(AGENTS.md).
+    """
+    src = plan.get("source", {}) or {}
+    supply = src.get("supply")
+    rows = []
+    items = ["키워드 후보의 신규 등록 비중 확인(규칙 1)",
+             "상세에 찜·장바구니·리뷰 유도 요소 배치(규칙 5)"]
+    if supply == "overseas_or_unknown":
+        items.append("빠른 배송 문구 대신 실제 리드타임만 기재(배송 문구 원칙)")
+    rows.append(("네이버 참고 규칙(naver-youtube-rules.md)",
+                 f"참고 — {' / '.join(items)}. 등록 필수 게이트 아님"))
+    if not (plan.get("naver", {}) or {}).get("productName"):
+        rows.append(("네이버 상품명 규칙(참고)",
+                     "쿠팡과 같은 문자열 복사 금지(규칙 12) — Maker 칩 기반으로 별도 작성"))
+    return rows
+
+
+def _linked_skill_rows(plan, market):
+    """china-sourcing / coupang-pricing / coupang-ads 판정을 확인표 행으로 드러낸다.
+
+    값이 없으면 미확정으로 남기고 절대 추정하지 않는다.
+    """
+    rows = []
+    cert = plan.get("certGate") or {}
+    cert_verdict = nfc(cert.get("verdict")) or UNSET
+    cert_detail = "; ".join(part for part in (
+        f"대상={', '.join(cert.get('targets') or [])}" if cert.get("targets") else "대상=없음",
+        f"근거={nfc(cert.get('basis'))}" if cert.get("basis") else "",
+        f"인증표기={nfc(cert.get('certEvidence'))}" if cert.get("certEvidence") else "",
+    ) if part)
+    rows.append(("인증 게이트(china-sourcing)",
+                 f"{cert_verdict}" + (f" — {cert_detail}" if cert_detail else "")))
+
+    suggested = (plan.get("pricing") or {}).get("suggested") or {}
+    if suggested:
+        def won(key):
+            v = suggested.get(key)
+            return f"{int(v):,}원" if isinstance(v, (int, float)) else UNSET
+
+        warn = suggested.get("warnings")
+        warn_text = (warn if isinstance(warn, str) else "; ".join(str(w) for w in (warn or []))) or "없음"
+        total_cost = suggested.get("totalCostRate")
+        total_cost_text = (
+            (f"{total_cost}%" if not str(total_cost).endswith("%") else str(total_cost))
+            if suggested.get("totalCostRate") is not None else UNSET
+        )
+        rows.append(("가격 판정(coupang-pricing)",
+                     f"최저 허용 {won('minAllowedPrice')} / 총 비용률 {total_cost_text} / "
+                     f"손익분기 ROAS {_val(suggested.get('breakevenRoas'))} / 최대 CPC {won('maxCpc')}"))
+        rows.append(("가격 경고", _md_escape(warn_text)))
+    else:
+        rows.append(("가격 판정(coupang-pricing)", "원가 근거 없음 — 판매가·ROAS·CPC 미산출"))
+
+    if market == "coupang":
+        ad = plan.get("adStart") or {}
+        reasons = ad.get("reasons") or []
+        rows.append(("광고 시작 판정(coupang-ads)",
+                     f"{nfc(ad.get('verdict')) or UNSET}"
+                     + (f" — 학습 목표 ROAS {_val(ad.get('learningTargetRoas'))}" if ad.get("learningTargetRoas") else "")
+                     + (f" / 사유: {'; '.join(_md_escape(r) for r in reasons)}" if reasons else "")
+                     + " / 캠페인 생성은 승인 후 별도 실행"))
+    else:
+        rows.append(("광고 시작 판정(coupang-ads)", "해당 없음(쿠팡 전용)"))
+
+    if market == "naver":
+        rows.extend(_naver_reference_rows(plan))
+
+    rocket = plan.get("rocketGrowth") or {}
+    if rocket.get("verdict") and rocket.get("verdict") != "해당 없음" and market == "coupang":
+        checks = rocket.get("checks") or []
+        detail = " / ".join(f"{c.get('item')}={c.get('value')}" for c in checks[:4])
+        rows.append(("로켓그로스 입고 전 점검(rocket-growth-ops)",
+                     f"{nfc(rocket.get('verdict'))}" + (f" — {_md_escape(detail)}" if detail else "")
+                     + " / 물류비·보관료 실액은 윙 요금표 현행값으로 coupang-pricing에서 계산"))
+        for c in checks:
+            if c.get("status") in ("판정불가", "현행 확인 필요"):
+                rows.append((f"로켓그로스 — {c.get('item')}",
+                             f"{_md_escape(str(c.get('value')))} ({nfc(c.get('status'))})"))
+    elif market == "coupang":
+        rows.append(("로켓그로스 입고 전 점검(rocket-growth-ops)",
+                     nfc(rocket.get("reason")) or "해당 없음(사입 상품이 아님)"))
+    else:
+        rows.append(("로켓그로스 입고 전 점검(rocket-growth-ops)", "해당 없음(쿠팡 전용)"))
+    return rows
+
+
 def final_table_md(plan, market, market_label, coupang_build=None):
     m = plan.get(market, {}) or {}
     brand = plan.get("brand", {}) or {}
     notice = plan.get("notice", {}) or {}
+    notice_sources = plan.get("noticeSources", {}) or {}
     images = plan.get("images", {}) or {}
     files = (images.get("files") or {})
     src = plan.get("source", {}) or {}
@@ -211,8 +316,15 @@ def final_table_md(plan, market, market_label, coupang_build=None):
     price_source = (m.get("salePriceSource") or pricing.get("salePriceSource")
                     or pricing.get("approvalSource")
                     or (pricing.get("suggested") or {}).get("formula") or UNSET)
-    title_source = m.get("productNameSource") or m.get("evidenceSource") or UNSET
-    tags_source = m.get("tagsSource") or m.get("evidenceSource") or UNSET
+    title_source = m.get("productNameSource") or m.get("evidenceSource")
+    tags_source = m.get("tagsSource") or m.get("evidenceSource")
+    if market == "coupang" and coupang_build:
+        if not title_source and nfc(coupang_build.get("exposureName")):
+            title_source = "coupang-listing-seo(coupang_helper.py)"
+        if not tags_source and (coupang_build.get("searchTerms") or []):
+            tags_source = "coupang-listing-seo(coupang_helper.py), 출처별 표시"
+    title_source = title_source or UNSET
+    tags_source = tags_source or UNSET
     rows = [
         ("카테고리", _val(m.get("categoryPath"))),
         ("상품명", (f"{_md_escape(product_name)} ({nlen(product_name)}자)" if product_name else UNSET)),
@@ -232,13 +344,15 @@ def final_table_md(plan, market, market_label, coupang_build=None):
                 f"출처참조={nfc(evidence.get('sourceRef'))}" if evidence.get("sourceRef") else "",
                 f"공식 말단={nfc(official.get('terminal'))}" if official else "",
                 f"활성={nfc(official.get('active'))}" if official else "",
-                f"live 선택={nfc(live.get('ok'))}" if live else "",
+                f"live 선택={nfc(live.get('ok')) if live.get('ok') not in (False, None) else '미확인'}" if live else "",
+                f"live 사유={nfc(live.get('reason'))}" if (live and live.get('reason')) else "",
                 f"범위={nfc(evidence.get('comparisonScope'))}" if evidence.get("comparisonScope") else "",
             ) if part
         ) or UNSET
         rows.insert(2, ("카테고리 검증 근거", evidence_text))
     if market == "coupang":
         rows.append(("정상가", _num(original)))
+    rows.extend(_linked_skill_rows(plan, market))
     if market == "naver" and m.get("existingItemId"):
         rows.append(("기존 등록 상태 / 상품번호",
                      f"{_val(m.get('existingStatus'))} / {_val(m.get('existingItemId'))} / {_val(m.get('registrationAction'))}"))
@@ -249,8 +363,9 @@ def final_table_md(plan, market, market_label, coupang_build=None):
         ("대표/추가 이미지 수", f"대표 {rep} / 추가 {add}" if thumbs else UNSET),
         ("상세 이미지 수", str(len(detail_imgs)) if detail_imgs else UNSET),
         ("브랜드", _val(brand.get("ownKept") or "끄롱마제")),
-        ("제조사/수입자", _val(notice.get("제조자/수입자"))),
-        ("원산지(제조국)", _val(notice.get("제조국"))),
+        ("제조사/수입자", _with_source(notice.get("제조자/수입자"), notice_sources.get("제조자/수입자"))),
+        ("원산지(제조국)", _with_source(notice.get("제조국"), notice_sources.get("제조국"))),
+        ("A/S 책임자·전화", _with_source(notice.get("A/S 책임자·전화"), notice_sources.get("A/S 책임자·전화"))),
         ("고시 요약", _md_escape(_notice_summary(notice))),
         ("KIPRIS", "끄롱마제 자체 브랜드 조회 생략"),
         ("상품명/태그 근거 출처", f"상품명: {_val(title_source)} / 태그: {_val(tags_source)}"),
@@ -291,7 +406,21 @@ def final_table_md(plan, market, market_label, coupang_build=None):
         tag_count_display = f"{len(tags)}/10 (목표; 미달은 WARN)"
     else:
         tag_count_display = f"{len(tags)}/20 (최대; 미달은 WARN)"
+    if market == "naver":
+        tag_flags = _tag_relevance(plan, tags)
+        if tag_flags:
+            flagged_terms = {t for t, _ in tag_flags}
+            tag_display = ", ".join(
+                f"{_md_escape(t)} ⚠관련성 확인 필요" if t in flagged_terms else _md_escape(t)
+                for t in [x.get("term") if isinstance(x, dict) else x for x in tags]
+            )
     rows.append(("태그/검색어", f"{tag_count_display} — {tag_display}"))
+    if market == "naver":
+        if tag_flags:
+            detail = ", ".join(f"{_md_escape(t)}({_md_escape(tok)} — 상품 사실에 없음)" for t, tok in tag_flags)
+            rows.append(("태그 관련성 점검", f"관련성 확인 필요: {detail} (자동 삭제하지 않음)"))
+        else:
+            rows.append(("태그 관련성 점검", "이상 없음 — 소재·용도 단어가 상품 사실과 일치"))
 
     lines = [f"#### (B) 최종 확인표 — {market_label}", "",
              "| 항목 | 값 |", "|---|---|"]
@@ -299,6 +428,66 @@ def final_table_md(plan, market, market_label, coupang_build=None):
         lines.append(f"| {k} | {val} |")
 
     return "\n".join(lines) + "\n"
+
+
+# 태그의 소재·용도 단어가 상품 사실에 있는지 본다(자동 삭제 없이 표시만).
+TAG_ATTRIBUTES = {
+    "가죽": ("가죽", "PU", "인조가죽"),
+    "스판": ("스판", "스판덱스"),
+    "나일론": ("나일론",),
+    "폴리": ("폴리", "폴리에스터"),
+    "실리콘": ("실리콘",),
+    "금속": ("금속", "도금", "스테인리스"),
+    "원목": ("원목", "우드"),
+    "유리": ("유리",),
+    "세라믹": ("세라믹", "도자기"),
+    "벨벳": ("벨벳",),
+    "린넨": ("린넨",),
+    "메모리폼": ("메모리폼",),
+    "방수": ("방수",),
+    "충전식": ("충전",),
+    "무선": ("무선",),
+    "접이식": ("접이",),
+    "자석": ("자석",),
+    "발열": ("발열", "가열"),
+    "USB": ("USB",),
+}
+
+
+def _fact_corpus(plan):
+    parts = [plan.get("cleanedName") or "", (plan.get("source") or {}).get("rawTitle") or ""]
+    for v in (plan.get("notice") or {}).values():
+        if isinstance(v, str):
+            parts.append(v)
+    for s in plan.get("sectionCopy") or []:
+        if isinstance(s, dict):
+            for k in ("headline", "subcopy", "section_name"):
+                if s.get(k):
+                    parts.append(str(s[k]))
+    return " ".join(parts).lower()
+
+
+def _tag_relevance(plan, tags):
+    corpus = _fact_corpus(plan)
+    flagged = []
+    for t in tags:
+        term = t.get("term") if isinstance(t, dict) else t
+        if not term:
+            continue
+        low = str(term).lower()
+        for token, syns in TAG_ATTRIBUTES.items():
+            if token.lower() in low:
+                if not any(s.lower() in corpus for s in syns):
+                    flagged.append((str(term), token))
+                break
+    return flagged
+
+
+def _with_source(value, source):
+    val = _val(value)
+    if source and nfc(value):
+        return f"{val} (출처: {_md_escape(source)})"
+    return val
 
 
 def _notice_summary(notice):
@@ -328,7 +517,7 @@ def _markets_present(plan, requested):
     return out or [mk for mk in ("naver", "coupang") if mk in plan]
 
 
-def _missing_essentials(plan, markets):
+def _missing_essentials(plan, markets, coupang_build=None):
     missing = []
     images = plan.get("images", {}) or {}
     files = images.get("files", {}) or {}
@@ -336,7 +525,10 @@ def _missing_essentials(plan, markets):
     for market in markets:
         values = plan.get(market, {}) or {}
         label = "네이버" if market == "naver" else "쿠팡"
-        if not nfc(values.get("productName")):
+        product_name = values.get("productName")
+        if market == "coupang" and not nfc(product_name):
+            product_name = (coupang_build or {}).get("exposureName")
+        if not nfc(product_name):
             missing.append(f"{label}: 상품명 미확정")
         if not nfc(values.get("categoryPath")):
             missing.append(f"{label}: 카테고리 미확정")
@@ -361,8 +553,10 @@ def build_many(plans, title_builds=None, coupang_builds=None, markets=None):
     for index, plan in enumerate(plans):
         out.extend([f"## 상품 {index + 1}: {_val(plan.get('productFolder'))}", ""])
         current_markets = _markets_present(plan, markets)
+        title_build = title_builds[index] if index < len(title_builds) else {}
+        coupang_build = coupang_builds[index] if index < len(coupang_builds) else {}
         unresolved = []
-        for item in list(plan.get("blockers") or []) + _missing_essentials(plan, current_markets):
+        for item in list(plan.get("blockers") or []) + _missing_essentials(plan, current_markets, coupang_build):
             unresolved.append(("BLOCKER", item))
         for item in plan.get("needsUser") or []:
             unresolved.append(("필수 확인", item))
@@ -468,7 +662,7 @@ def selftest():
                 "source": {}, "images": {"files": {}}}
     md3 = build(plan_min, markets=["naver"])
     assert UNSET in md3
-    assert "쿠팡" not in md3  # markets=naver 만
+    assert "### 쿠팡 윙" not in md3  # markets=naver 만
     md_many = build_many([plan_full, plan_empty])
     assert "상품 1:" in md_many and "상품 2:" in md_many
     assert "TAG_COUNT_UNDER_TARGET" not in md_many

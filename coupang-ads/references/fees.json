@@ -1,0 +1,593 @@
+{
+ "title": "쿠팡 판매가 책정 계산기 공식 비용 근거",
+ "checked_at": "2026-10-22",
+ "timezone": "Asia/Seoul",
+ "evidence_policy": {
+  "confirmed": "공식 공개 자료에 명시된 값만 확정",
+  "legacy": "과거 기준일 공식 자료; 2026년 계산에 자동 적용 금지",
+  "example_minimum": "~ 최저 예시 금액; 확정 요율 아님",
+  "unverified": "미확인: value는 null, 계산기 자동 추정 금지",
+  "private_rate_lookup_url": "https://wing.coupang.com/tenants/rfm/settlements/fee-information",
+  "private_rate_lookup_status": "로그인 필요"
+ },
+ "commissions": {
+  "published_range": {
+   "min_pct": 4.0,
+   "max_pct": 10.9,
+   "status": "confirmed_public_range_not_sku_rate",
+   "source_url": "https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2",
+   "checked_at": "2026-10-22"
+  },
+  "basis": {
+   "value": "seller_discount_applied_final_consumer_product_price",
+   "status": "confirmed",
+   "source_url": "https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2",
+   "checked_at": "2026-10-22"
+  },
+  "vat": {
+   "value": "excluded",
+   "status": "confirmed",
+   "source_url": "https://marketplace.coupang.com/mba/fulfillment",
+   "checked_at": "2026-10-22"
+  },
+  "seller_fulfilled_equals_rocket_growth_rate": {
+   "value": true,
+   "status": "confirmed",
+   "source_url": "https://marketplace.coupang.com/rocket-growth",
+   "checked_at": "2026-10-22"
+  },
+  "current_category_rates": [
+   {
+    "category": "패션의류",
+    "rate_pct": 10.5,
+    "status": "confirmed_public_current_page",
+    "source_url": "https://marketplace.coupang.com/rocket-growth/product-categories/core-fashion",
+    "checked_at": "2026-10-22"
+   },
+   {
+    "category": "그 외 카테고리별·소분류별 2026 실제 적용률",
+    "rate_pct": null,
+    "status": "미확인",
+    "source_url": "https://wing.coupang.com/tenants/seller-web/vendor-inventory/commission-info",
+    "checked_at": "2026-10-22",
+    "note": "로그인 리디렉션. 하단 2019 표는 계산용 대체값이 아님"
+   }
+  ],
+  "historical_table": {
+   "effective_as_of": "2019-11-25",
+   "status": "legacy_not_verified_for_2026",
+   "source_url": "https://cloud.mkt.coupang.com/Fee-Table?rf=MARKETPLACE",
+   "checked_at": "2026-10-22",
+   "major_categories": [
+    {
+     "category": "가전디지털",
+     "base_pct": 7.8
+    },
+    {
+     "category": "가구/홈인테리어",
+     "base_pct": 10.8
+    },
+    {
+     "category": "도서",
+     "base_pct": 10.8
+    },
+    {
+     "category": "음반",
+     "base_pct": 10.8
+    },
+    {
+     "category": "문구/사무용품",
+     "base_pct": 10.8
+    },
+    {
+     "category": "출산/유아",
+     "base_pct": 10.0
+    },
+    {
+     "category": "스포츠/레저용품",
+     "base_pct": 10.8
+    },
+    {
+     "category": "뷰티",
+     "base_pct": 9.6
+    },
+    {
+     "category": "생활용품",
+     "base_pct": 7.8
+    },
+    {
+     "category": "성인용품(19)",
+     "base_pct": 9.6
+    },
+    {
+     "category": "식품",
+     "base_pct": 10.6
+    },
+    {
+     "category": "완구/취미",
+     "base_pct": 10.8
+    },
+    {
+     "category": "자동차용품",
+     "base_pct": 10.0
+    },
+    {
+     "category": "주방용품",
+     "base_pct": 10.8
+    },
+    {
+     "category": "패션",
+     "base_pct": 10.5
+    },
+    {
+     "category": "반려/애완용품",
+     "base_pct": 10.8
+    }
+   ],
+   "subcategory_examples": [
+    {
+     "category": "컴퓨터",
+     "rate_pct": 5.0
+    },
+    {
+     "category": "모니터",
+     "rate_pct": 4.5
+    },
+    {
+     "category": "냉장고·세탁기·TV",
+     "rate_pct": 5.8
+    },
+    {
+     "category": "마우스/키보드",
+     "rate_pct": 6.5
+    },
+    {
+     "category": "태블릿 PC",
+     "rate_pct": 5.0
+    },
+    {
+     "category": "카메라렌즈",
+     "rate_pct": 5.8
+    },
+    {
+     "category": "유아분유·일회용기저귀",
+     "rate_pct": 6.4
+    },
+    {
+     "category": "영유아물티슈",
+     "rate_pct": 8.2
+    },
+    {
+     "category": "골프클럽·골프거리측정기",
+     "rate_pct": 7.6
+    },
+    {
+     "category": "스포츠의류·스포츠신발",
+     "rate_pct": 10.5
+    },
+    {
+     "category": "건전지/충전기·수공구",
+     "rate_pct": 10.8
+    },
+    {
+     "category": "수납/정리용품·옷걸이",
+     "rate_pct": 10.8
+    },
+    {
+     "category": "쌀/잡곡류",
+     "rate_pct": 5.8
+    },
+    {
+     "category": "면/라면",
+     "rate_pct": 10.9
+    },
+    {
+     "category": "차량용 블랙박스·내비게이션",
+     "rate_pct": 6.8
+    },
+    {
+     "category": "차량용방향제",
+     "rate_pct": 7.8
+    },
+    {
+     "category": "제면기",
+     "rate_pct": 7.8
+    },
+    {
+     "category": "순금/골드바/돌반지",
+     "rate_pct": 4.0
+    }
+   ]
+  }
+ },
+ "seller_fulfilled": {
+  "monthly_service_fee": {
+   "fee_krw": 55000,
+   "vat": "included",
+   "trigger_monthly_sales_excluding_shipping_krw": 1000000,
+   "trigger_operator": ">=",
+   "status": "confirmed",
+   "source_url": "https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2",
+   "checked_at": "2026-10-22"
+  },
+  "extra_card_mobile_payment_fee": {
+   "value_krw": 0,
+   "status": "confirmed_no_additional_payment_method_fee",
+   "source_url": "https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2",
+   "checked_at": "2026-10-22"
+  },
+  "extra_price_comparison_referral_fee": {
+   "value_krw": 0,
+   "status": "confirmed",
+   "source_url": "https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2",
+   "checked_at": "2026-10-22"
+  },
+  "separate_payment_gateway_fee_pct": {
+   "value": null,
+   "status": "미확인",
+   "note": "2.9% 추가 등의 공식 근거 없음. 결제수수료를 판매수수료에 중복 부과하지 않음",
+   "source_url": "https://cloud.mkt.coupang.com/Fee-Table?rf=MARKETPLACE",
+   "checked_at": "2026-10-22"
+  },
+  "seller_shipping_cost_per_order_krw": {
+   "value": null,
+   "status": "미확인",
+   "note": "판매자 택배 계약 및 배송방식별 상이; 공통 정액표 확보 못함",
+   "source_url": "https://marketplace.coupang.com/mba/fulfillment",
+   "checked_at": "2026-10-22"
+  },
+  "category_service_fee_exceptions": {
+   "value": null,
+   "status": "미확인",
+   "source_url": "https://marketplace.coupang.com/information-center/almyeon-alsurog-deo-joheun-kupang-susuryo-2",
+   "checked_at": "2026-10-22"
+  }
+ },
+ "rocket_growth": {
+  "actual_sku_fee_matrix": {
+   "value": null,
+   "status": "미확인",
+   "source_url": "https://wing.coupang.com/tenants/rfm/settlements/fee-details",
+   "checked_at": "2026-10-22",
+   "note": "로그인 리디렉션, 카테고리·포장크기·중량·최종판매가격 및 프로모션에 따라 변동"
+  },
+  "price_basis": {
+   "value": "coupon_discounted_final_consumer_price",
+   "status": "confirmed",
+   "source_url": "https://marketplace.coupang.com/rocket-growth",
+   "checked_at": "2026-10-22"
+  },
+  "handling_and_shipping_vat": {
+   "value": "excluded",
+   "status": "confirmed",
+   "source_url": "https://marketplace.coupang.com/mba/fulfillment",
+   "checked_at": "2026-10-22"
+  },
+  "size_bands_and_example_minimums": {
+   "status": "example_minimum_not_fixed_sku_rate",
+   "size_and_a_source_url": "https://marketplace.coupang.com/rocket-growth/product-categories/core-fashion",
+   "b_source_url": "https://marketplace.coupang.com/rocketgrowth-fee-after-zerocostpromotion",
+   "checked_at": "2026-10-22",
+   "warning": "공식 페이지별 배송비 최저 안내 A/B가 다름. 적용 캠페인 확인 전 비용 자동계산 금지",
+   "rows": [
+    {
+     "size": "극소형",
+     "length_sum_cm_max": 80,
+     "weight_kg_max": 2,
+     "handling_min_krw": 600,
+     "shipping_min_a_krw": 1125,
+     "shipping_min_b_krw": 1350
+    },
+    {
+     "size": "소형",
+     "length_sum_cm_min_exclusive": 80,
+     "length_sum_cm_max": 100,
+     "weight_kg_min_exclusive": 2,
+     "weight_kg_max": 5,
+     "handling_min_krw": 650,
+     "shipping_min_a_krw": 1250,
+     "shipping_min_b_krw": 1550
+    },
+    {
+     "size": "중형",
+     "length_sum_cm_min_exclusive": 100,
+     "length_sum_cm_max": 120,
+     "weight_kg_min_exclusive": 5,
+     "weight_kg_max": 10,
+     "handling_min_krw": 1250,
+     "shipping_min_a_krw": 1500,
+     "shipping_min_b_krw": 2100
+    },
+    {
+     "size": "대형1",
+     "length_sum_cm_min_exclusive": 120,
+     "length_sum_cm_max": 140,
+     "weight_kg_min_exclusive": 10,
+     "weight_kg_max": 15,
+     "handling_min_krw": 1375,
+     "shipping_min_a_krw": 1700,
+     "shipping_min_b_krw": 2200
+    },
+    {
+     "size": "대형2",
+     "length_sum_cm_min_exclusive": 140,
+     "length_sum_cm_max": 160,
+     "weight_kg_min_exclusive": 15,
+     "weight_kg_max": 20,
+     "handling_min_krw": 1375,
+     "shipping_min_a_krw": 2900,
+     "shipping_min_b_krw": 4100
+    },
+    {
+     "size": "특대형",
+     "length_sum_cm_min_exclusive": 160,
+     "length_sum_cm_max": 250,
+     "weight_kg_min_exclusive": 20,
+     "weight_kg_max": 30,
+     "handling_min_krw": 1375,
+     "shipping_min_a_krw": 3500,
+     "shipping_min_b_krw": 5600
+    }
+   ]
+  },
+  "low_price_promotion": {
+   "sale_price_strictly_below_krw": 14000,
+   "categories": "생활용품·뷰티 등 지정 카테고리",
+   "discounted_fee_types": [
+    "입출고비",
+    "배송비"
+   ],
+   "automatic_when_eligible": true,
+   "ends_on": "2027-01-31",
+   "exact_discount_krw": null,
+   "exact_discount_status": "미확인",
+   "status": "confirmed_eligibility_only",
+   "source_url": "https://marketplace.coupang.com/rg-promotion/lowasp-benefit",
+   "checked_at": "2026-10-22"
+  },
+  "storage": {
+   "regular_free_days": 30,
+   "apparel_shoes_accessories_free_days": 45,
+   "status": "confirmed_promotion",
+   "post_free_daily_fee_krw": null,
+   "post_free_daily_fee_status": "미확인",
+   "source_url": "https://marketplace.coupang.com/rocket-growth",
+   "checked_at": "2026-10-22"
+  },
+  "return_pickup": {
+   "monthly_free_cases": 20,
+   "unit": "상품당/건",
+   "status": "confirmed_promotion",
+   "paid_per_case_krw": null,
+   "paid_status": "미확인",
+   "source_url": "https://marketplace.coupang.com/rocket-growth",
+   "checked_at": "2026-10-22"
+  },
+  "return_restock": {
+   "monthly_free_units": 20,
+   "unit": "수량당/개",
+   "status": "confirmed_promotion",
+   "paid_per_unit_krw": null,
+   "paid_status": "미확인",
+   "source_url": "https://marketplace.coupang.com/rocket-growth",
+   "checked_at": "2026-10-22"
+  },
+  "stock_removal": {
+   "monthly_free_units": 20,
+   "status": "confirmed_promotion",
+   "paid_per_unit_krw": null,
+   "paid_status": "미확인",
+   "source_url": "https://marketplace.coupang.com/rocket-growth",
+   "checked_at": "2026-10-22"
+  },
+  "saver_subscription": {
+   "monthly_price_krw": 99000,
+   "vat": null,
+   "vat_status": "미확인",
+   "free_storage_total_days": 60,
+   "free_pickup_and_restock": "unlimited",
+   "status": "confirmed_subscription_terms",
+   "source_url": "https://marketplace.coupang.com/rg-promotion/saverpack-benefit",
+   "checked_at": "2026-10-22"
+  }
+ },
+ "advertising": {
+  "billing": {
+   "value": "CPC_click_only",
+   "status": "confirmed",
+   "source_url": "https://ads.coupang.com/faq",
+   "checked_at": "2026-10-22"
+  },
+  "minimum_manual_keyword_bid_krw": {
+   "value": 100,
+   "status": "confirmed",
+   "source_url": "https://ads.coupang.com/faq",
+   "checked_at": "2026-10-22"
+  },
+  "manual_bid_step_and_cap_legacy": {
+   "step_krw": 10,
+   "maximum_krw": 100000,
+   "status": "legacy_2022_not_reconfirmed_for_2026",
+   "source_url": "https://ads.coupang.com/pdf/Coupang-Product%20AD-KOR-220530%20MA%20updated.pdf",
+   "checked_at": "2026-10-22"
+  },
+  "charge_method": {
+   "value": "second_highest_bid_plus_10_krw",
+   "status": "confirmed_faq_explanation",
+   "source_url": "https://ads.coupang.com/faq",
+   "checked_at": "2026-10-22"
+  },
+  "advertising_vat": {
+   "value": null,
+   "status": "미확인",
+   "source_url": "https://ads.coupang.com/faq",
+   "checked_at": "2026-10-22",
+   "note": "해당 공개 공식 페이지에서 포함/별도 명시값 검증 실패"
+  },
+  "settlement_from_seller_receivables": {
+   "value": true,
+   "status": "legacy_official_faq_reconfirm_needed",
+   "source_url": "https://ads.coupang.com/Faq.html",
+   "checked_at": "2026-10-22"
+  },
+  "conversion_attribution_window_days": {
+   "value": 14,
+   "scope": "직접 전환과 판매자의 다른 상품 간접 전환 포함",
+   "status": "confirmed",
+   "source_url": "https://ads.coupang.com/guide/03",
+   "checked_at": "2026-10-22"
+  },
+  "one_day_attribution_exact_column": {
+   "value": null,
+   "status": "미확인",
+   "source_url": "https://ads.coupang.com/analysis/03",
+   "checked_at": "2026-10-22"
+  },
+  "verified_excel_columns": [
+   {
+    "name": "총 판매수량 (14일)",
+    "source_url": "https://ads.coupang.com/analysis/03",
+    "checked_at": "2026-10-22"
+   },
+   {
+    "name": "광고 노출 지면",
+    "source_url": "https://ads.coupang.com/analysis/05",
+    "checked_at": "2026-10-22"
+   }
+  ],
+  "legacy_dashboard_metric_names_not_verified_as_excel_columns": {
+   "names": [
+    "집행광고비",
+    "광고전환매출",
+    "전체매출",
+    "노출수",
+    "클릭수",
+    "클릭률(%)",
+    "광고전환판매수",
+    "광고전환주문수",
+    "광고수익률(%)",
+    "전환율(%)"
+   ],
+   "status": "legacy_dashboard_not_2026_excel_header_confirmation",
+   "source_url": "https://ads.coupang.com/pdf/Coupang-PA-ManualBidding-KOR-211224.pdf",
+   "checked_at": "2026-10-22"
+  },
+  "report_export": {
+   "location": "광고 관리 > 광고 보고서 > 맞춤보고서",
+   "period_groups": [
+    "일별",
+    "합계"
+   ],
+   "download": "Excel",
+   "status": "confirmed",
+   "source_url": "https://ads.coupang.com/analysis/03",
+   "checked_at": "2026-10-22"
+  }
+ },
+ "settlement": {
+  "weekly": {
+   "purchase_confirmation_window": "월요일~일요일",
+   "weekly_paid_pct": 70,
+   "held_to_monthly_pct": 30,
+   "payment_business_day_exact": null,
+   "payment_business_day_status": "미확인",
+   "status": "confirmed_structure",
+   "source_url": "https://marketplace.coupang.com/information-center/salesnews4-20250729",
+   "checked_at": "2026-10-22"
+  },
+  "monthly": {
+   "paid_pct": 100,
+   "business_days_after_month_end": 15,
+   "status": "confirmed",
+   "source_url": "https://marketplace.coupang.com/information-center/salesnews4-20250729",
+   "checked_at": "2026-10-22"
+  },
+  "rocket_growth_uses_weekly_or_monthly": {
+   "value": true,
+   "status": "confirmed",
+   "source_url": "https://marketplace.coupang.com/mba/fulfillment",
+   "checked_at": "2026-10-22"
+  }
+ },
+ "unverified_required_values": [
+  "2026 전체 카테고리·세부 카테고리 실적용 판매수수료율",
+  "판매자배송 개별 택배 운임",
+  "로켓그로스 상품별 확정 입출고비·배송비 매트릭스",
+  "로켓그로스 무료기간 종료 후 일당 보관요금",
+  "로켓그로스 무료 건수 초과 반품 회수비·재입고비",
+  "쿠팡 광고비 부가세 별도/포함",
+  "광고 1일 전환 매출 공식 열 이름 및 전체 2026 엑셀 헤더",
+  "주정산 70% 및 유보 30% 지급의 정확한 영업일"
+ ],
+ "wing_live_20261022": {
+  "_source": "윙 로그인 화면 commission-info / rfm fee-information, fee-details (OmO 2026-10-22 읽기). 수수료표는 '2019-11-25 기준' 표기지만 윙이 현재 공식 안내로 연결하는 표.",
+  "commission_rate_vat_excluded": {
+   "생활용품": 0.078,
+   "주방용품": 0.108,
+   "수납/정리용품": 0.108,
+   "문구/사무용품": 0.108,
+   "완구/취미": 0.108,
+   "스포츠/레저용품": 0.108,
+   "자동차용품": 0.1,
+   "반려/애완용품": 0.108,
+   "가구/홈인테리어": 0.108,
+   "가전디지털": 0.078,
+   "뷰티": 0.096,
+   "식품": 0.106,
+   "출산/유아": 0.1,
+   "패션": 0.105,
+   "도서": 0.108
+  },
+  "rg_min_fee_vat_excluded": {
+   "극소형": {
+    "inout": 600,
+    "ship": 1125
+   },
+   "소형": {
+    "inout": 650,
+    "ship": 1250
+   },
+   "중형": {
+    "inout": 1240,
+    "ship": 1500
+   },
+   "대형1": {
+    "inout": 1375,
+    "ship": 1700
+   },
+   "대형2": {
+    "inout": 1375,
+    "ship": 2900
+   },
+   "특대형": {
+    "inout": 1375,
+    "ship": 3500
+   }
+  },
+  "rg_restock_promo_vat_excluded": [
+   [
+    5000,
+    300
+   ],
+   [
+    10000,
+    400
+   ],
+   [
+    15000,
+    600
+   ],
+   [
+    20000,
+    800
+   ],
+   [
+    null,
+    1000
+   ]
+  ],
+  "rg_return_pickup": "매월 20개 무료/판매자, 초과분은 말단 카테고리별(미확인)",
+  "rg_storage": "비의류 30일 무료(~2027-01-31), 31~60일 1CBM당 일 2,000원",
+  "promo_until": "2027-01-31"
+ }
+}

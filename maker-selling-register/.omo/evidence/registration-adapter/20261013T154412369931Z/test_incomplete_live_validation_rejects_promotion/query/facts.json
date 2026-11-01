@@ -1,0 +1,53 @@
+{
+  "cleanedName": "끄롱마제 끄롱마제 투명 수납함",
+  "source": {
+    "url": "https://product.example/item",
+    "facts": {
+      "uses": [
+        "수납함",
+        "투명",
+        "정리함",
+        "보관함",
+        "소품함",
+        "책상정리",
+        "문구정리",
+        "서랍정리",
+        "화장대정리",
+        "사무용품정리",
+        "리빙박스",
+        "정리박스",
+        "보관박스",
+        "다용도함",
+        "데스크정리",
+        "소품정리",
+        "투명수납",
+        "욕실정리",
+        "주방정리",
+        "옷장정리"
+      ],
+      "size": "30cm"
+    }
+  },
+  "notice": {
+    "제조국": "fixture-only"
+  },
+  "pricing": {
+    "cost": 1234
+  },
+  "naver": {
+    "productName": "",
+    "tags": [],
+    "categoryPath": "",
+    "f12Evidence": [],
+    "salePrice": 19900
+  },
+  "coupang": {
+    "productName": "",
+    "tags": [],
+    "categoryPath": "",
+    "salePrice": 20900
+  },
+  "blockers": [
+    "existing product review required"
+  ]
+}

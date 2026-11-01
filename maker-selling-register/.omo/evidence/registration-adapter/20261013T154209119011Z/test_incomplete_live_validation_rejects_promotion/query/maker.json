@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "provider": "maker_ui",
+  "pageUrl": "https://search.shopping.naver.com/search/all?query=수납함",
+  "capturedAt": "2026-10-13T15:42:12.432104+00:00",
+  "query": "수납함",
+  "panels": {
+    "terms": {
+      "state": "observed",
+      "data": [
+        "투명",
+        "수납함"
+      ]
+    },
+    "intersectionTerms": {
+      "state": "observed",
+      "data": []
+    },
+    "unknownChips": {
+      "state": "observed",
+      "data": []
+    },
+    "categories": {
+      "state": "observed",
+      "data": [
+        {
+          "path": "합성후보 > 수납",
+          "percentage": 99
+        }
+      ]
+    },
+    "searchVolumes": {
+      "state": "observed",
+      "data": [
+        {
+          "term": "수납함",
+          "volume": null
+        }
+      ]
+    },
+    "tags": {
+      "state": "observed",
+      "data": [
+        {
+          "term": "수납함",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "투명",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "정리함",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "보관함",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "소품함",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "책상정리",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "문구정리",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "서랍정리",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "화장대정리",
+          "dictionarySelectable": true
+        },
+        {
+          "term": "사무용품정리",
+          "dictionarySelectable": true
+        }
+      ]
+    },
+    "trademarkChecks": {
+      "state": "observed",
+      "data": []
+    },
+    "imageCandidates": {
+      "state": "observed",
+      "data": []
+    }
+  },
+  "terms": [
+    "투명",
+    "수납함"
+  ],
+  "intersectionTerms": [],
+  "unknownChips": [],
+  "categories": [
+    {
+      "path": "합성후보 > 수납",
+      "percentage": 99
+    }
+  ],
+  "searchVolumes": [
+    {
+      "term": "수납함",
+      "volume": null
+    }
+  ],
+  "tags": [
+    {
+      "term": "수납함",
+      "dictionarySelectable": true
+    },
+    {
+      "term": "투명",
+      "dictionarySelectable": true
+    },
+    {
+      "term": "정리함",
+      "dictionarySelectable": true
+    },
+    {
+      "term": "보관함",
+      "dictionarySelectable": true
+    },
+    {
+      "term": "소품함",
+      "dictionarySelectable": true
+    },
+    {
+      "term": "책상정리",
+      "dictionarySelectable": true
+    },
+    {
+      "term": "문구정리",
+      "dictionarySelectable": true
+    },
+    {
+      "term": "서랍정리",
+      "dictionarySelectable": true
+    },
+    {
+      "term": "화장대정리",
+      "dictionarySelectable": true
+    },
+    {
+      "term": "사무용품정리",
+      "dictionarySelectable": true
+    }
+  ],
+  "trademarkChecks": [],
+  "imageCandidates": []
+}

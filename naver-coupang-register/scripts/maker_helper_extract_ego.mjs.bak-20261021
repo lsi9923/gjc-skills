@@ -1,0 +1,25 @@
+import { readFile } from 'node:fs/promises';
+
+/**
+ * Reads the Maker Selling Helper's already-rendered UI in an Ego Page.
+ * The original DOM collector remains the source of the extraction logic.
+ * Without the Maker extension in the Ego profile it returns available:false.
+ */
+export async function extractMakerUiEgo(page) {
+  if (!page) throw new Error('Ego Page is required');
+  const source = await readFile(new URL('./maker_helper_extract.js', import.meta.url), 'utf8');
+  const result = await page.evaluate(source);
+  if (!result?.available) {
+    return {
+      ...result,
+      available: false,
+      note: 'ego 프로필에서 Maker 확장 UI가 확인되지 않음. 실제 maker_ui.json을 재사용하거나 확장을 설치한 뒤 다시 추출할 것.'
+    };
+  }
+  return {
+    ...result,
+    tool: 'maker_helper_extract_ego.mjs',
+    role: 'maker_ui',
+    note: 'ego 페이지에 설치된 Maker 확장이 실제 렌더한 값만 수집함(Shadow DOM 포함).'
+  };
+}

@@ -36,16 +36,38 @@ autoInject:
 - 네이버 기존 일치 상품이 판매중·전시중이면 수정·중복 등록하지 않는다. 여러 상품은 준비를 연속으로 끝내고 한 번의 통합 확인표로 승인받은 뒤 순차 등록·검증한다.
 - 제출 버튼은 사용자가 최종 확인표를 보고 승인한 뒤에만 누른다. 로그인·인증·캡차는 사용자가 처리한다. 개인정보·이미지 URL·비밀정보는 Argo나 공개 기록에 남기지 않는다.
 
+## 연결 스킬(단계별)
+
+이 스킬은 등록 절차의 단일 진입점이고, 판정·계산은 아래 스킬에 위임한다. 각 스킬의 원본은 `C:\Users\imda0\.claude\skills\<이름>\SKILL.md` 이며, 이 스킬은 그 내용을 수정하지 않고 호출·인용만 한다.
+
+| 단계 | 쿠팡 | 네이버 | 무엇을 확인 |
+|---|---|---|---|
+| 0. 입력 확정 직후 | `china-sourcing`의 인증 게이트 | 같음 | KC·전기·어린이·식품접촉 대상이면 '판매 가능 / 인증 필요(대행 상담) / 보류'를 확인표에 표시하고, 인증 근거 없이는 제출하지 않는다. 사입 상품이면 원산지 라벨 부착을 확인한다. |
+| 1. 준비(가격) | `coupang-pricing` | 네이버 판매가(`naverSalePrice`) | `prepare_product.py`가 이미 `coupang_price.py`를 쓰므로 배선을 바꾸지 않는다. 확인표에 최저 허용 판매가·총 비용률·경고를 넣는다. |
+| 2. SEO | `coupang-listing-seo` + 기존 `references/seo-rules.md` | 기존 Maker·네이버 규칙(`naver-seo-sudong-skill`이 있으면 참고) + `references/naver-youtube-rules.md` (유튜브 근거 참고, 필수 아님) | 쿠팡 상품명·검색어·검색필터·옵션·상세 상단 규칙을 따른다. `끄롱마제`는 맨 앞, 괄호는 쓰지 않는다. 충돌 시 AGENTS.md → `decisions.md`(D8·D12) → `coupang-listing-seo` 순으로 우선한다. |
+| 3. 로켓그로스 상품일 때(입고 전) | `rocket-growth-ops` | 해당 없음 | 입고 수량·무료 보관 일수·바코드·포장·반품 재판매 옵션 |
+| 4. 최종 확인표 | 위 결과 행 추가 | 같음 | 인증 판정, 광고·가격 기준, SEO 점검 결과 |
+| 5. 등록 후(판매 검증 다음) | `coupang-ads`의 광고 시작 조건 | 해당 없음(네이버 광고는 별도) | 리뷰 수(0개면 광고 보류), 계산기 판정, 학습 단계 목표 ROAS·예산 제안. **캠페인 생성은 하지 않고 제안표만 만든다.** 돈이 드는 일이라 승인 후에 한다. |
+| 6. 선택 | `external-traffic` | 같음 | 사용자가 요청할 때만 외부 유입 제안 |
+
+승인 게이트와 저장 금지 규칙은 이 표로 바뀌지 않는다. 연결 스킬은 값을 계산·판정해 넘길 뿐이고, 화면 입력과 제출은 이 스킬이 계속 담당한다.
+
 ## 0. 입력 확정
+
+→ 연결: `china-sourcing` — `C:\Users\imda0\.claude\skills\china-sourcing\SKILL.md` (3-6 인증 게이트: 판매 가능/인증 필요/보류 3분류, 원산지 라벨)
 - 대상: "완료된폴더 N번"/폴더 경로/상품 URL. URL만 받으면 `C:\Users\imda0\Downloads\완료된폴더\*\source.json` 의 url 상품번호로 폴더를 찾는다. 못 찾으면 상세페이지 메이커(`<skill>/config/seller_profile.json` sourceFolders.makerProgram)로 먼저 만들어야 한다고 알린다.
 - 마켓: "네이버 쿠팡" = 둘 다, 한쪽만 말하면 그쪽만. 여러 폴더면 준비를 연속 진행하고 통합 확인표로 승인받은 뒤 순차 등록한다.
 - 엑셀이 함께 오면 행 순서 = 폴더 순서로 매칭하고 URL 상품번호를 대조한다. 어긋나면 멈춘다.
 
 ## 1. 준비 스크립트
+
+→ 연결: `coupang-pricing` — `C:\Users\imda0\.claude\skills\coupang-pricing\SKILL.md` (`prepare_product.py`가 `coupang_price.py`를 호출하는 기존 경로 유지, 최저 허용 판매가·총 비용률·경고를 확인표로)
 작업폴더를 GJC 범용 폴더(`C:\tmp\reg-<폴더명>`) 또는 `aside.sessions.current()` 의 세션 폴더 아래 `tmp\reg-<폴더명>` 으로 정한다. `prepare_product.py`는 각 상품에 한 번 실행해 로컬 facts/assets를 `registration_plan.json`에 정리한다. Maker 기본 경로에서는 이 계획을 데이터 컨테이너로만 쓰며 F12/SEO audit을 돌리거나 optional blocker를 해결하려고 반복하지 않는다:
 ```
 python "<skill>\scripts\prepare_product.py" "<완료폴더\N>" --out "C:\tmp\reg-N" [--cost-krw 원가 | --cost-cny 위안]
 ```
+- 준비 스크립트 다음에 `python "<skill>\scripts\apply_maker_ui.py" --plan "<workDir>\registration_plan.json" [--maker-ui "<maker_ui.json 경로>"]` 를 실행해 maker_ui.json 의 상품명(끄롱마제+사실+Maker 칩)·태그 10개·카테고리 후보·출처를 plan.naver 에 기록한다(경로 생략 시 상품 폴더에서 자동 탐색).
+- Maker 추출(ego) 결과는 상품 폴더에 `maker_ui.json` 으로 저장한다(apply_maker_ui.py 가 자동으로 찾는 위치).
 - `registration_plan.json`의 blocker를 그대로 제출 중단으로 처리하지 않는다. 상품명·카테고리·가격·이미지·상세페이지·태그 또는 실제 seller form 필수 필드에 해당하는 blocker만 해결한다. 선택값·검색량·SEO JSON 누락은 blocker가 아니다.
 - `needsBrowser`는 자동 등록 blocker가 아니다. 상품명·가격 또는 live form에서 필수인 고시 사실이 완료폴더에 없으면 그 필드만 확인하기 위해 Aside 브라우저로 원상품을 연다. 페이지가 막혀도 해당 값이 필수가 아니면 진행하고, 필수인데 사실을 확인할 수 없을 때만 정확한 사유로 중단한다. 1688 가격은 원가로 간주하지 않는다.
 - 필요한 사용자 확인은 실제 등록 필수값이 없을 때만 한 번에 묻는다. A/S 전화 등 seller form에서 필수로 요구되는 고정값은 확인 후 profile에 저장한다(비밀번호·인증번호·API secret 은 저장·요청 금지).
@@ -53,6 +75,8 @@ python "<skill>\scripts\prepare_product.py" "<완료폴더\N>" --out "C:\tmp\reg
 - 1688 옵션은 원문을 전부 자동 등록하지 않는다. 사용자가 쓰고 싶다고 지정한 옵션만 원문 의미와 한국어 상품 용어를 해설해 확인받고, 선택된 옵션만 네이버·쿠팡 입력값으로 구성한다. 선택이 불명확하거나 번역이 여러 의미면 임의 확정하지 않고 묻는다.
 
 ## 2. SEO 구성 (`references/seo-rules.md` 참조; 속도 우선 기본 경로 적용)
+
+→ 연결: `coupang-listing-seo` — `C:\Users\imda0\.claude\skills\coupang-listing-seo\SKILL.md` (쿠팡 상품명·검색어·검색필터·상세 규칙). 네이버는 이 스킬에 대응물이 없어 Maker 규칙을 그대로 쓴다.
 ### 기본 경로와 완료 기준
 - 네이버: `maker_ui.json`의 키워드 칩·카테고리·태그 후보를 읽고 원상품 사실과 결합해 제목·카테고리·고유 태그 10개를 정한다(Maker 태그 부재 시 키워드 칩/원상품 사실 활용, 실시간 입력창 검증). F12 `terms`/`intersectionTerms` 수집은 사용자가 요청한 경우에만 한다.
 - 쿠팡: 상품 사실에 맞는 제목을 만들고 Wing live 검색의 상위 1~3 추천에서 선택 가능한 말단 ID를 고른다. 5.5만 행 taxonomy 전수 비교는 하지 않는다.
@@ -130,6 +154,8 @@ F12 모드에서만 terms 판정과 IHO WARN을 검토한다. 기본 경로에�
 - 버튼 ref 가 불안정하면 visual-browse 로 좌표 클릭 후 반드시 재확인.
 
 ## 4. 최종 확인 → 등록
+
+→ 연결: `china-sourcing`(인증 판정) + `coupang-pricing`(가격·ROAS·CPC) + `coupang-listing-seo`(SEO 점검) 결과를 확인표에 행으로 추가한다.
 마켓별 두 개의 표(키워드 판정표 + 최종 확인표)는 손으로 쓰지 말고 스크립트로 만든다:
 ```
 python "<skill>\scripts\build_confirm_table.py" --plan "<workDir>\registration_plan.json" --plan "<workDir>\registration_plan_2.json" --out "<workDir>\confirm.md"
@@ -152,10 +178,16 @@ python "<skill>\scripts\build_confirm_table.py" --plan "<workDir>\registration_p
 
 (B) 최종 확인표: 상품명·카테고리·가격·대표/추가 이미지·상세페이지·태그와 seller 필수값(브랜드, 제조사, 원산지, 고시, 배송/반품, A/S, 필수 옵션/속성)을 표시한다. 가격 근거, 기존 중복 상태, 제목·태그 출처, 태그 N/10, 쿠팡 검색어 N/20(max 경고), KIPRIS 자체 브랜드 생략, Wing 카테고리 상위 3개 ID·경로와 선택 이유를 포함한다. 선택 필터·전체 SEO 감사·term별 provenance는 요구하지 않는다.
 
+광고·가격 기준: 최저 허용 판매가(`pricing.suggested.minAllowedPrice`), 학습/수익 목표 ROAS(`learningTargetRoas`/`profitTargetRoas`), 최대 CPC(`maxCpc`)와 판정(`판정`), 총 비용률(`totalCostRate`)을 최종 확인표에 표시한다. `warnings`에 판매가 1만 원 미만 또는 총 비용률 40% 초과 등 경고가 있으면 원문 그대로 표시한다. 쿠폰 전 등록 판매가(`registeredPrice`)와 정상가(`coupangListPrice`, 등록 판매가 ÷ 0.8 후 100원 올림)도 함께 대조한다. 표 생성기 출력에 해당 행이 없으면 제출 전 최종 확인표에 보충한다.
+
+스월백 영상 기반 상품명·옵션·검색필터·프로모션 사전 점검은 [references/swolbaek-registration-rules.md](references/swolbaek-registration-rules.md)를 따른다. 사용자 승인 게이트와 `끄롱마제` 상품명 선두 규칙을 우선 유지한다.
+
 사용자가 확인표를 승인한 뒤 현재 스냅샷에서 최종 버튼을 다시 식별한다. 표 승인 후 값이 바뀌면 변경분을 보여주고 재승인받는다. 신규 Wing 등록은 `상품등록`, 기존 상품 수정은 `수정 및 검수 요청`일 수 있다. 수정 확인창에 `수정요청 하시겠습니까?`가 표시되면 승인된 표와 같은 변경인지 확인한 뒤에만 `확인`을 누른다. 예상과 다른 동작·대상·값이면 멈추고 다시 승인받는다. 임시저장은 사용자가 명시한 경우에만 한다.
 제출 뒤 네이버 상품번호, Coupang 등록상품ID·노출상품ID·vendorItemID를 캡처해 `plan`에 기록하고 보고한다. 제출 완료 알림만으로 완료 처리하지 않는다. 판매자 목록에서 승인상태·판매상태·실재고를 확인하고, 공개 상품페이지에서 품절 여부와 장바구니·바로구매 버튼이 활성인지 확인한다. 요청된 검색어·필터를 입력했다면 그 저장 여부도 확인한다. 표 승인 이후 값이 바뀌면 재승인 뒤 진행한다.
 
 ## 5. Argo 자동 연결과 기록
+
+→ 연결: `coupang-ads` — `C:\Users\imda0\.claude\skills\coupang-ads\SKILL.md` (등록·판매 검증 다음 단계. 리뷰 수·계산기 판정으로 광고 시작 여부만 판정하고 캠페인은 만들지 않는다)
 - 사용자가 별도로 말하지 않아도 등록 시작 전에 Argo `끄쫀꾸` 허브와 원본 상품·SEO·등록 기록을 읽는다.
 - 상품 폴더, 원상품 근거, Maker 출처(또는 사용자가 요청한 F12 분석), 입력값, 사용자 승인 경계, 화면 검증, 등록 결과와 실제 차단 사유를 작업 종료 시 Argo 핸드오버로 저장한다.
 - 네이버와 쿠팡은 각각 별도 기록을 남기고, 임시저장·검증완료·실제등록을 혼동하지 않는다.

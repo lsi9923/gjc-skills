@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "markets": {
+    "naver": {
+      "schemaVersion": 1,
+      "provider": "naver_seller_ui",
+      "pageUrl": "https://sell.smartstore.naver.com/",
+      "capturedAt": "2026-10-13T15:44:14.301508+00:00",
+      "query": "끄롱마제 투명 수납함",
+      "panels": {
+        "finalName": {
+          "state": "observed",
+          "data": {
+            "productName": "끄롱마제 투명 수납함",
+            "accepted": true
+          }
+        },
+        "tags": {
+          "state": "observed",
+          "data": [
+            {
+              "term": "수납함",
+              "selectable": true
+            },
+            {
+              "term": "투명",
+              "selectable": true
+            },
+            {
+              "term": "정리함",
+              "selectable": true
+            },
+            {
+              "term": "보관함",
+              "selectable": true
+            },
+            {
+              "term": "소품함",
+              "selectable": true
+            },
+            {
+              "term": "책상정리",
+              "selectable": true
+            },
+            {
+              "term": "문구정리",
+              "selectable": true
+            },
+            {
+              "term": "서랍정리",
+              "selectable": true
+            },
+            {
+              "term": "화장대정리",
+              "selectable": true
+            },
+            {
+              "term": "사무용품정리",
+              "selectable": true
+            }
+          ]
+        },
+        "category": {
+          "state": "observed",
+          "data": {
+            "id": "SYNTHETIC-ONLY",
+            "path": [
+              "합성분류",
+              "합성수납함"
+            ],
+            "selectable": true,
+            "official": true,
+            "taxonomyVersion": "synthetic-v1",
+            "fullLeafComparison": false
+          }
+        },
+        "trademarkReview": {
+          "state": "observed",
+          "data": {
+            "status": "no_observed_conflict",
+            "reviewedBy": "SYNTHETIC TEST",
+            "checkedTerms": [
+              "끄롱마제 투명 수납함",
+              "수납함",
+              "투명",
+              "정리함",
+              "보관함",
+              "소품함",
+              "책상정리",
+              "문구정리",
+              "서랍정리",
+              "화장대정리",
+              "사무용품정리"
+            ]
+          }
+        }
+      }
+    },
+    "coupang": {
+      "schemaVersion": 1,
+      "provider": "coupang_seller_ui",
+      "pageUrl": "https://wing.coupang.com/",
+      "capturedAt": "2026-10-13T15:44:14.301508+00:00",
+      "query": "끄롱마제 투명 수납함",
+      "panels": {
+        "finalName": {
+          "state": "observed",
+          "data": {
+            "productName": "끄롱마제 투명 수납함",
+            "accepted": true
+          }
+        },
+        "tags": {
+          "state": "observed",
+          "data": [
+            {
+              "term": "수납함",
+              "selectable": true
+            },
+            {
+              "term": "투명",
+              "selectable": true
+            },
+            {
+              "term": "정리함",
+              "selectable": true
+            },
+            {
+              "term": "보관함",
+              "selectable": true
+            },
+            {
+              "term": "소품함",
+              "selectable": true
+            },
+            {
+              "term": "책상정리",
+              "selectable": true
+            },
+            {
+              "term": "문구정리",
+              "selectable": true
+            },
+            {
+              "term": "서랍정리",
+              "selectable": true
+            },
+            {
+              "term": "화장대정리",
+              "selectable": true
+            },
+            {
+              "term": "사무용품정리",
+              "selectable": true
+            },
+            {
+              "term": "리빙박스",
+              "selectable": true
+            },
+            {
+              "term": "정리박스",
+              "selectable": true
+            },
+            {
+              "term": "보관박스",
+              "selectable": true
+            },
+            {
+              "term": "다용도함",
+              "selectable": true
+            },
+            {
+              "term": "데스크정리",
+              "selectable": true
+            },
+            {
+              "term": "소품정리",
+              "selectable": true
+            },
+            {
+              "term": "투명수납",
+              "selectable": true
+            },
+            {
+              "term": "욕실정리",
+              "selectable": true
+            },
+            {
+              "term": "주방정리",
+              "selectable": true
+            },
+            {
+              "term": "옷장정리",
+              "selectable": true
+            }
+          ]
+        },
+        "category": {
+          "state": "observed",
+          "data": {
+            "id": "SYNTHETIC-ONLY",
+            "path": [
+              "합성분류",
+              "합성수납함"
+            ],
+            "selectable": true,
+            "official": true,
+            "taxonomyVersion": "synthetic-v1",
+            "fullLeafComparison": true
+          }
+        },
+        "trademarkReview": {
+          "state": "observed",
+          "data": {
+            "status": "no_observed_conflict",
+            "reviewedBy": "SYNTHETIC TEST",
+            "checkedTerms": [
+              "끄롱마제 투명 수납함",
+              "수납함",
+              "투명",
+              "정리함",
+              "보관함",
+              "소품함",
+              "책상정리",
+              "문구정리",
+              "서랍정리",
+              "화장대정리",
+              "사무용품정리",
+              "리빙박스",
+              "정리박스",
+              "보관박스",
+              "다용도함",
+              "데스크정리",
+              "소품정리",
+              "투명수납",
+              "욕실정리",
+              "주방정리",
+              "옷장정리"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

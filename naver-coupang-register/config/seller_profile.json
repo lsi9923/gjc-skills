@@ -4,9 +4,11 @@
     "shipFromAddress": "인천광역시 검단구 완정로 146 (리더스빌) 2층 208-43c호",
     "zipCode": "23466",
     "returnAddress": "인천광역시 검단구 완정로 146 (리더스빌) 2층 208-43c호",
-    "asPhone": null,
+    "asPhone": "010-7586-8249",
     "asGuide": "판매자 고객센터 및 1:1 문의(네이버 톡톡 / 쿠팡 문의)",
-    "ownBrands": ["끄롱마제"]
+    "ownBrands": [
+      "끄롱마제"
+    ]
   },
   "sourceFolders": {
     "makerDoneRoot": "C:\\Users\\imda0\\Downloads\\완료된폴더",
@@ -21,7 +23,9 @@
     "cnyToKrw": 200,
     "shippingCostKrw": 3500,
     "roundTo": 100,
-    "coupangOriginalPriceRatio": 1.25
+    "coupangOriginalPriceRatio": 1.25,
+    "vatMode": "general",
+    "_vatNote": "사업자 일반과세자(사용자 확인 2026-10-22)"
   },
   "naver": {
     "createUrl": "https://sell.smartstore.naver.com/#/products/create",

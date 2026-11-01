@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Deloitte Digital — Design System Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-sans: "Open Sans", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --bg: #f6f6f6;
+    --fg: #000000;
+    --card: #ffffff;
+    --muted: #f3f3f3;
+    --muted-fg: #53565a;
+    --subtle: #75787b;
+    --border: #d0d0ce;
+    --accent: #86bc25;
+    --accent-deep: #43b02a;
+    --teal: #007680;
+    --sky: #a0dcff;
+    --aqua: #9dd4cf;
+    --lime: #e3e48d;
+    --shadow-soft: 0 2px 8px #00000014;
+    --shadow-modal: 0 3px 16px #00000029;
+    --shadow-nav: 0 100px 80px #00000012, 0 41.7776px 33.4221px #0000000d, 0 22.3363px 17.869px #0000000b, 0 12.5216px 10.0172px #00000009, 0 6.6501px 5.32008px #00000007, 0 2.76726px 2.21381px #00000005;
+    --radius: 14px;
+    --radius-lg: 22px;
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #000;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    max-width: 1560px;
+    margin: 0 auto;
+  }
+
+  .toc {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    padding: 28px 24px 24px 36px;
+    border-right: 1px solid var(--border);
+    background: rgba(246, 246, 246, 0.96);
+    backdrop-filter: blur(12px);
+    overflow-y: auto;
+  }
+  .toc__brand {
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .toc__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted-fg);
+  }
+  .toc__eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: var(--accent);
+  }
+  .toc__title {
+    margin-top: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .toc__sub {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--subtle);
+  }
+  .toc__group {
+    margin-top: 22px;
+  }
+  .toc__label {
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--subtle);
+  }
+  .toc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .toc__list a {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    color: var(--muted-fg);
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .toc__list a:hover {
+    background: #fff;
+    color: var(--fg);
+  }
+  .toc__num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--accent-deep);
+  }
+  .toc__foot {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--subtle);
+    line-height: 1.7;
+  }
+
+  .main {
+    min-width: 0;
+  }
+  section {
+    padding: 72px 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type {
+    border-bottom: none;
+  }
+  .section__num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-deep);
+    margin-bottom: 10px;
+  }
+  .section__title {
+    margin: 0 0 12px;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 300;
+    letter-spacing: -.02em;
+  }
+  .section__lede {
+    max-width: 840px;
+    margin: 0 0 32px;
+    font-size: 16px;
+    color: var(--muted-fg);
+    line-height: 1.8;
+  }
+
+  .hero {
+    padding-top: 56px;
+    background:
+      linear-gradient(180deg, rgba(160, 220, 255, 0.14) 0%, rgba(246, 246, 246, 0) 120px),
+      linear-gradient(135deg, rgba(134, 188, 37, 0.07) 0%, rgba(246, 246, 246, 0) 52%);
+  }
+  .hero__eye {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted-fg);
+  }
+  .hero__eye .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: var(--accent);
+  }
+  .hero__title {
+    margin: 18px 0 12px;
+    max-width: 920px;
+    font-size: 52px;
+    line-height: 1.04;
+    font-weight: 300;
+    letter-spacing: -.04em;
+  }
+  .hero__title .sub {
+    display: block;
+    margin-top: 10px;
+    font-size: 24px;
+    line-height: 1.3;
+    color: var(--muted-fg);
+    letter-spacing: -.02em;
+  }
+  .hero__sub {
+    max-width: 860px;
+    margin: 0 0 28px;
+    font-size: 17px;
+    color: var(--muted-fg);
+    line-height: 1.8;
+  }
+  .hero__screenshot {
+    max-width: 980px;
+    margin: 0 0 28px;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+  }
+  .hero__screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .qs {
+    max-width: 980px;
+    padding: 28px 30px;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+  }
+  .qs__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .qs__head-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+  .qs__head-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .qs__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .qs__step {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100%;
+    padding: 16px 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #111111 0%, #000000 100%);
+    color: #ffffff;
+    border: 1px solid #2c2c2c;
+  }
+  .qs__step-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #86bc25;
+  }
+  .qs__step-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .qs__step pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #d0d0ce;
+  }
+  .qs__warn {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(134, 188, 37, 0.12), rgba(134, 188, 37, 0.02));
+    color: #1d1d1d;
+  }
+  .qs__warn b {
+    color: #000;
+  }
+
+  .hero__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 980px;
+    margin-top: 24px;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .stat {
+    padding: 20px 22px;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child {
+    border-right: none;
+  }
+  .stat__label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--subtle);
+    margin-bottom: 8px;
+  }
+  .stat__val {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .stat__hint {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--subtle);
+  }
+
+  .mood {
+    max-width: 980px;
+    padding: 30px 32px;
+    border-radius: 28px;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, #ffffff 0%, #f6f6f6 100%);
+    box-shadow: var(--shadow-soft);
+  }
+  .mood__accent {
+    width: 76px;
+    height: 5px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--aqua) 100%);
+    margin-bottom: 18px;
+  }
+  .mood__title {
+    margin: 0 0 14px;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 300;
+    letter-spacing: -.02em;
+  }
+  .mood__body p {
+    margin: 0 0 14px;
+    color: var(--muted-fg);
+    font-size: 15px;
+    line-height: 1.82;
+  }
+  .mood__body p:last-child {
+    margin-bottom: 0;
+  }
+  .mood__keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    font-size: 12px;
+    color: #000;
+  }
+  .pill.is-green {
+    background: rgba(134, 188, 37, 0.14);
+    border-color: rgba(134, 188, 37, 0.3);
+  }
+  .pill.is-teal {
+    background: rgba(0, 118, 128, 0.12);
+    border-color: rgba(0, 118, 128, 0.24);
+  }
+
+  .prov {
+    max-width: 980px;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .prov__row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 16px;
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  .prov__row:last-child {
+    border-bottom: none;
+  }
+  .prov__k {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--subtle);
+  }
+  .prov__v {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .prov__v code {
+    display: inline-block;
+    margin: 2px 6px 2px 0;
+    padding: 3px 7px;
+    border-radius: 8px;
+    background: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 11px;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 980px;
+  }
+  .card {
+    padding: 22px 22px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .card__eyebrow {
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--accent-deep);
+  }
+  .card__title {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  .card__body {
+    font-size: 14px;
+    color: var(--muted-fg);
+    line-height: 1.8;
+  }
+  .card__body code {
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .fs-card {
+    max-width: 980px;
+    margin-bottom: 20px;
+    padding: 24px 26px;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .fs-card__row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 18px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .fs-card__row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .fs-card__row:first-child {
+    padding-top: 0;
+  }
+  .fs-card__k {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--subtle);
+  }
+  .fs-card__v {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .fs-card__v code {
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 11px;
+  }
+
+  .type-table {
+    max-width: 980px;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .type-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 24px;
+    align-items: center;
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .type-row:last-child {
+    border-bottom: none;
+  }
+  .type-row__sample {
+    font-family: var(--font-sans);
+    color: var(--fg);
+  }
+  .type-row__spec {
+    font-size: 12px;
+    line-height: 1.75;
+    color: var(--muted-fg);
+  }
+  .type-row__spec .tk {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    color: var(--accent-deep);
+    font-size: 11px;
+  }
+  .type-row__spec b {
+    color: var(--fg);
+  }
+
+  .callout {
+    max-width: 980px;
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(134, 188, 37, 0.3);
+    background: linear-gradient(180deg, rgba(134, 188, 37, 0.08), rgba(157, 212, 207, 0.08));
+    color: #1c1c1c;
+    line-height: 1.75;
+  }
+  .callout code {
+    padding: 2px 6px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(208, 208, 206, 0.8);
+    font-size: 11px;
+  }
+
+  .swatch-group {
+    max-width: 980px;
+    margin-bottom: 26px;
+  }
+  .swatch-group__head {
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .swatch-group__head b {
+    font-size: 16px;
+  }
+  .swatch-group__head span {
+    color: var(--muted-fg);
+    font-size: 13px;
+  }
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .swatch {
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .swatch__tone {
+    height: 84px;
+  }
+  .swatch__meta {
+    padding: 12px 14px 14px;
+  }
+  .swatch__name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .swatch__hex {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-deep);
+  }
+  .swatch__use {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted-fg);
+    line-height: 1.6;
+  }
+
+  .meter-list {
+    max-width: 980px;
+    display: grid;
+    gap: 10px;
+  }
+  .meter {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) 70px 200px;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .meter__key {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg);
+  }
+  .meter__bar {
+    height: 10px;
+    border-radius: 999px;
+    background: #ececec;
+    overflow: hidden;
+  }
+  .meter__fill {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--teal) 100%);
+  }
+  .meter__count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-fg);
+    text-align: right;
+  }
+  .meter__role {
+    font-size: 12px;
+    color: var(--muted-fg);
+  }
+
+  .token-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 980px;
+  }
+  .token-card {
+    padding: 18px 18px 16px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .token-card__val {
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    color: var(--accent-deep);
+  }
+  .token-card__label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .token-card__note {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted-fg);
+    line-height: 1.7;
+  }
+
+  .shadow-preview {
+    height: 84px;
+    margin-bottom: 14px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 980px;
+  }
+  .component {
+    padding: 22px;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .component__title {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .component__spec {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: var(--muted-fg);
+  }
+  .component__spec b {
+    color: var(--fg);
+  }
+  .component__preview {
+    margin-bottom: 14px;
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .component__preview.is-dark {
+    background: #0f0f0f;
+    color: #fff;
+  }
+  .cta-preview {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 9999px;
+    border: 2px solid #000;
+    padding: 13px 26px;
+    background: #fff;
+    color: #000;
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .cta-preview--green:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .cta-preview--aqua {
+    background: var(--aqua);
+    border-color: transparent;
+  }
+  .tab-preview {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 12px;
+  }
+  .tab.is-green {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #000;
+  }
+  .tab.is-gray {
+    border-color: var(--muted-fg);
+    background: var(--muted-fg);
+    color: #fff;
+  }
+  .mosaic-preview {
+    min-height: 148px;
+    display: flex;
+    align-items: end;
+    padding: 18px;
+    border-radius: 18px;
+    color: #fff;
+    background: linear-gradient(180deg, #0097a9 0%, #007680 50%);
+  }
+
+  .code-block {
+    max-width: 980px;
+    padding: 22px 24px;
+    overflow: auto;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: #0f0f0f;
+    color: #f4f4f4;
+    box-shadow: var(--shadow-soft);
+  }
+  .code-block + .code-block {
+    margin-top: 16px;
+  }
+  .code-block__title {
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: #86bc25;
+  }
+  .code-block pre {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre;
+  }
+
+  .verdict {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 980px;
+  }
+  .verdict__card {
+    padding: 22px;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+  }
+  .verdict__card.is-dont {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+  }
+  .verdict__title {
+    margin: 0 0 14px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .verdict__list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted-fg);
+    display: grid;
+    gap: 10px;
+    line-height: 1.8;
+  }
+  .verdict__list b {
+    color: var(--fg);
+  }
+
+  @media (max-width: 1180px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .toc {
+      position: relative;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 24px;
+    }
+    .hero__title {
+      font-size: 42px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    section,
+    .hero {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .qs__grid,
+    .hero__stats,
+    .card-grid,
+    .component-grid,
+    .token-grid,
+    .verdict,
+    .swatch-grid {
+      grid-template-columns: 1fr;
+    }
+    .type-row,
+    .meter,
+    .prov__row,
+    .fs-card__row {
+      grid-template-columns: 1fr;
+    }
+    .hero__title {
+      font-size: 36px;
+    }
+    .hero__title .sub {
+      font-size: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="toc">
+      <div class="toc__brand">
+        <div class="toc__eyebrow"><span class="dot"></span>Design System Report</div>
+        <div class="toc__title">Deloitte Digital</div>
+        <div class="toc__sub">Open Sans Light, 100vh marquee hero, Deloitte green interaction state</div>
+      </div>
+
+      <div class="toc__group">
+        <div class="toc__label">Overview</div>
+        <ul class="toc__list">
+          <li><a href="#mood"><span class="toc__num">00</span><span>분위기와 철학</span></a></li>
+          <li><a href="#provenance"><span class="toc__num">01</span><span>출처와 수집 기준</span></a></li>
+          <li><a href="#stack"><span class="toc__num">02</span><span>테크 스택</span></a></li>
+          <li><a href="#typography"><span class="toc__num">03</span><span>타이포그래피</span></a></li>
+        </ul>
+      </div>
+
+      <div class="toc__group">
+        <div class="toc__label">Tokens</div>
+        <ul class="toc__list">
+          <li><a href="#colors"><span class="toc__num">04</span><span>컬러</span></a></li>
+          <li><a href="#spacing"><span class="toc__num">05</span><span>스페이싱</span></a></li>
+          <li><a href="#radius"><span class="toc__num">06</span><span>라디우스</span></a></li>
+          <li><a href="#shadows"><span class="toc__num">07</span><span>섀도우</span></a></li>
+          <li><a href="#motion"><span class="toc__num">08</span><span>모션</span></a></li>
+        </ul>
+      </div>
+
+      <div class="toc__group">
+        <div class="toc__label">Patterns</div>
+        <ul class="toc__list">
+          <li><a href="#layout"><span class="toc__num">09</span><span>레이아웃 패턴</span></a></li>
+          <li><a href="#components"><span class="toc__num">10</span><span>컴포넌트</span></a></li>
+          <li><a href="#export"><span class="toc__num">11</span><span>CSS · Utility</span></a></li>
+          <li><a href="#verdict"><span class="toc__num">12</span><span>Do / Don&apos;t</span></a></li>
+        </ul>
+      </div>
+
+      <div class="toc__foot">
+        2026-04-23 live CSS 기준.
+        <br>
+        `curl_cffi` + Chrome impersonation으로 `kr/en.html`과 AEM clientlibs를 직접 파싱했다.
+      </div>
+    </aside>
+
+    <main class="main">
+      <section id="hero" class="hero">
+        <div class="hero__eye"><span class="dot"></span>Verified Live CSS</div>
+        <h1 class="hero__title">Deloitte Digital <span class="sub">AEM + Tailwind-style utility layer · Open Sans 300 · Deloitte green hover</span></h1>
+        <p class="hero__sub">
+          현재 홈페이지는 순수 흑백 컨설팅 사이트가 아니다. 실제 번들 CSS를 열어보면 `#000000 / #FFFFFF / #D0D0CE` 구조 위에
+          `#86BC25`, `#53565A`, `#007680`, `#A0DCFF`, `#E3E48D`가 상태와 campaign surface를 분담하고,
+          marquee hero와 pill CTA가 전체 인상을 결정한다.
+        </p>
+
+        <div class="hero__screenshot">
+          <img src="screenshots/hero-cropped.png" alt="Deloitte Digital 실제 홈페이지 스크린샷">
+        </div>
+
+        <div class="qs">
+          <div class="qs__head">
+            <div class="qs__head-kicker">Quick Start</div>
+            <div class="qs__head-title">실제 CSS에서 가장 빨리 재현되는 3가지</div>
+          </div>
+          <div class="qs__grid">
+            <div class="qs__step">
+              <div class="qs__step-label">Step 1</div>
+              <div class="qs__step-title">Open Sans Light</div>
+              <pre>body {
+  font-family: "Open Sans", Arial, sans-serif;
+  font-weight: 300;
+}</pre>
+            </div>
+            <div class="qs__step">
+              <div class="qs__step-label">Step 2</div>
+              <div class="qs__step-title">State Palette</div>
+              <pre>:root {
+  --green: #86BC25;
+  --gray-dark: #53565A;
+  --border: #D0D0CE;
+  --teal: #007680;
+}</pre>
+            </div>
+            <div class="qs__step">
+              <div class="qs__step-label">Step 3</div>
+              <div class="qs__step-title">Pill CTA + Hero</div>
+              <pre>.dd-cta {
+  border-radius: 9999px;
+  padding: 13px 26px;
+  letter-spacing: .12em;
+}
+@media (min-width: 1024px) {
+  .dd-marquee { height: 100vh; }
+}</pre>
+            </div>
+          </div>
+          <div class="qs__warn">
+            <b>가장 큰 실수</b>는 Deloitte Digital을 pure monochrome로 단순화하는 것이다.
+            실제 사이트는 black/white frame 위에 <code>#86BC25</code> hover, <code>#53565A</code> state tab,
+            <code>#007680 / #A0DCFF / #E3E48D</code> campaign surface를 반드시 남겨 둔다.
+          </div>
+        </div>
+
+        <div class="hero__stats">
+          <div class="stat">
+            <div class="stat__label">Source</div>
+            <div class="stat__val">deloittedigital.com</div>
+            <div class="stat__hint">AEM `kr/en.html` 최종 응답</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Fetched</div>
+            <div class="stat__val">2026-04-23</div>
+            <div class="stat__hint">live homepage + 2 CSS bundles</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">System</div>
+            <div class="stat__val">--tw-* / .cmp-* / .dd-*</div>
+            <div class="stat__hint">utility + semantic hybrid</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Signal</div>
+            <div class="stat__val">100vh hero · 9999px CTA</div>
+            <div class="stat__hint">headline은 `80/94`, body는 `300` weight</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mood">
+        <div class="section__num">00 · Visual Theme</div>
+        <h2 class="section__title">분위기와 철학</h2>
+        <p class="section__lede">실제 CSS를 열어 보면 Deloitte Digital은 corporate black/white와 campaign color surface를 전략적으로 겹친다. 얇은 Open Sans, full-screen marquee, pill CTA, green hover state가 핵심이다.</p>
+
+        <div class="mood">
+          <div class="mood__accent"></div>
+          <h3 class="mood__title">Industrial Minimalism, but not monochrome-only</h3>
+          <div class="mood__body">
+            <p>`#000000`과 `#FFFFFF`가 구조를 만들고, `#D0D0CE`가 거의 모든 rail과 separator를 책임진다. 이 기본 뼈대는 매우 절제돼 있지만, 실제 인터랙션은 Deloitte green `#86BC25`가 잡는다. CTA hover, active tab, icon hover가 모두 이 green으로 연결된다.</p>
+            <p>히어로는 `.dd-marquee-carousel` 하나로 tone을 고정한다. 모바일은 `630px`, 데스크톱은 `100vh`라서 첫 화면부터 full-bleed agency mood가 나온다. headline은 `desktop:text-desktop-h2` + `.font-light`, 즉 `80px / 94px / 300` 조합으로 크게 띄우되 무겁지 않다.</p>
+            <p>또 하나 중요한 건 campaign palette다. `#007680`, `#0097A9`, `#9DD4CF`, `#A0DCFF`, `#E3E48D`가 mosaic tile과 CTA에 쓰이면서, 사이트 전체를 전형적인 회계법인 블랙박스에서 빼낸다. Deloitte green은 상태용이고, teal/sky/lime은 narrative surface용이라는 분업이 분명하다.</p>
+            <p>컴포넌트는 대부분 square surface + pill CTA 조합이다. 따라서 페이지는 단단한 직선 구조를 유지하면서도, 버튼과 일부 interactive control만 극단적으로 둥글다. 이 대비가 Deloitte Digital의 시그니처다.</p>
+          </div>
+          <div class="mood__keywords">
+            <span class="pill is-green">Open Sans 300</span>
+            <span class="pill">100vh marquee hero</span>
+            <span class="pill is-green">#86BC25 active / hover</span>
+            <span class="pill">#53565A dark gray state</span>
+            <span class="pill is-teal">#007680 teal tile</span>
+            <span class="pill">9999px CTA</span>
+            <span class="pill">AEM 12-column</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="provenance">
+        <div class="section__num">01 · Provenance</div>
+        <h2 class="section__title">출처와 수집 기준</h2>
+        <p class="section__lede">이번 업데이트는 로컬 예시 파일이 아니라 live AEM 번들을 다시 읽어서 작성했다. 값이 없는 항목은 채우지 않았고, CSS/DOM에서 확인된 수치만 남겼다.</p>
+
+        <div class="prov">
+          <div class="prov__row">
+            <div class="prov__k">Base URL</div>
+            <div class="prov__v"><code>https://www.deloittedigital.com</code></div>
+          </div>
+          <div class="prov__row">
+            <div class="prov__k">Final HTML</div>
+            <div class="prov__v"><code>https://www.deloittedigital.com/kr/en.html</code> · `210,023 bytes`</div>
+          </div>
+          <div class="prov__row">
+            <div class="prov__k">Critical CSS</div>
+            <div class="prov__v"><code>clientlib-critical.lc-eb83c615ab1de7d97084dbab73db7bc6-lc.min.css</code> · `193,475 bytes`</div>
+          </div>
+          <div class="prov__row">
+            <div class="prov__k">Dynamic CSS</div>
+            <div class="prov__v"><code>clientlib-dynamic-fetcher.lc-673398a92ec223f8ddeae3d91f2d4585-lc.min.css</code> · `900,632 bytes`</div>
+          </div>
+          <div class="prov__row">
+            <div class="prov__k">Method</div>
+            <div class="prov__v"><code>curl_cffi.requests.Session(impersonate="chrome")</code>로 HTML과 CSS를 직접 수집하고 `@font-face`, utility rule, semantic selector, DOM class 조합을 교차 확인했다.</div>
+          </div>
+          <div class="prov__row">
+            <div class="prov__k">Verified</div>
+            <div class="prov__v">Open Sans 300–800 self-hosted, Deloitte green <code>#86BC25</code>, dark gray <code>#53565A</code> / <code>#75787B</code>, mixed theme, 100vh marquee hero, 9999px CTA, AEM `.aem-Grid--default--12`.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack">
+        <div class="section__num">02 · Tech Stack</div>
+        <h2 class="section__title">테크 스택</h2>
+        <p class="section__lede">구조는 AEM, 미세 조정은 Tailwind-style utility, 인터랙션은 Swiper와 component-specific state variant가 맡는다.</p>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card__eyebrow">Runtime</div>
+            <h3 class="card__title">Adobe Experience Manager</h3>
+            <div class="card__body">URL이 <code>/etc.clientlibs/</code>와 <code>.aem-Grid--default--12</code>를 사용한다. semantic block은 대부분 <code>.cmp-*</code> / <code>.dd-*</code> namespace다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Utility Layer</div>
+            <h3 class="card__title">Tailwind-style classes</h3>
+            <div class="card__body"><code>font-light</code>, <code>desktop:text-desktop-h2</code>, <code>tracking-letter-2</code>, <code>transition</code>, <code>duration-200</code>처럼 utility 조합이 실제 DOM에 노출된다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Carousel</div>
+            <h3 class="card__title">Swiper marquee</h3>
+            <div class="card__body"><code>.swiper</code>, <code>.swiper-slide</code>, <code>--swiper-theme-color</code>가 존재하고 hero 첫 화면을 `630px / 100vh`로 채운다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Typography</div>
+            <h3 class="card__title">Open Sans self-host</h3>
+            <div class="card__body">`@font-face`로 `300 / 400 / 500 / 600 / 700 / 800` normal/italic을 모두 제공한다. 실제 tone은 `.font-light`의 `300`에서 나온다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Theme</div>
+            <h3 class="card__title">Mixed light/dark</h3>
+            <div class="card__body">light body section과 black/video hero가 공존한다. grayscale 뼈대 위에 green/teal/sky/lime이 state와 campaign layer로 얹힌다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">State</div>
+            <h3 class="card__title">Green + gray split</h3>
+            <div class="card__body"><code>#86BC25</code>는 active/hover, <code>#53565A</code>는 active gray tab, <code>#75787B</code>는 disabled/secondary, <code>#D0D0CE</code>는 base rail 역할을 맡는다.</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="typography">
+        <div class="section__num">03 · Typography</div>
+        <h2 class="section__title">타이포그래피</h2>
+        <p class="section__lede">폰트는 한 종류지만 weight와 utility 조합으로 계층을 만든다. headline은 큰데 얇고, CTA와 eyebrow만 tracking이 강하다.</p>
+
+        <div class="fs-card">
+          <div class="fs-card__row">
+            <div class="fs-card__k">Family</div>
+            <div class="fs-card__v"><code>"Open Sans", Arial, sans-serif</code></div>
+          </div>
+          <div class="fs-card__row">
+            <div class="fs-card__k">Weights</div>
+            <div class="fs-card__v"><code>300 / 400 / 500 / 600 / 700 / 800</code> normal + italic 모두 로드</div>
+          </div>
+          <div class="fs-card__row">
+            <div class="fs-card__k">Default feel</div>
+            <div class="fs-card__v">실제 DOM은 <code>.font-light</code>를 자주 붙여 `300` 인상을 만든다.</div>
+          </div>
+          <div class="fs-card__row">
+            <div class="fs-card__k">Tracking</div>
+            <div class="fs-card__v"><code>.tracking-letter-2 = .12em</code>, <code>.tracking-letter-1 = .2em</code></div>
+          </div>
+          <div class="fs-card__row">
+            <div class="fs-card__k">Example DOM</div>
+            <div class="fs-card__v"><code>cmp-title text-white desktop:text-desktop-h2 mobile:text-mobile-h1 font-light main_text_padding</code></div>
+          </div>
+        </div>
+
+        <div class="type-table">
+          <div class="type-row">
+            <div class="type-row__sample" style="font-size:80px;line-height:94px;font-weight:300;">Desktop marquee headline</div>
+            <div class="type-row__spec"><span class="tk">desktop:text-desktop-h2 + font-light</span><b>80px / 94px / 300</b><br>히어로 메인 제목에 사용</div>
+          </div>
+          <div class="type-row">
+            <div class="type-row__sample" style="font-size:56px;line-height:70px;font-weight:300;">Section headline scale</div>
+            <div class="type-row__spec"><span class="tk">desktop:text-desktop-h3 + font-light</span><b>56px / 70px / 300</b><br>대형 중간 타이틀</div>
+          </div>
+          <div class="type-row">
+            <div class="type-row__sample" style="font-size:40px;line-height:50px;font-weight:300;">Support headline</div>
+            <div class="type-row__spec"><span class="tk">desktop:text-desktop-h4</span><b>40px / 50px</b><br>text-v2, hero 하위 타이틀</div>
+          </div>
+          <div class="type-row">
+            <div class="type-row__sample" style="font-size:36px;line-height:46px;font-weight:300;">Mobile hero headline</div>
+            <div class="type-row__spec"><span class="tk">text-mobile-h1-regular</span><b>36px / 46px / 300</b><br>모바일 marquee headline</div>
+          </div>
+          <div class="type-row">
+            <div class="type-row__sample" style="font-size:18px;line-height:30px;font-weight:300;">Body regular — We transform ideas into impact.</div>
+            <div class="type-row__spec"><span class="tk">cmp-text__regular</span><b>14/24 mobile, 18/30 desktop</b><br>홈 본문과 teaser copy</div>
+          </div>
+          <div class="type-row">
+            <div class="type-row__sample" style="font-size:14px;line-height:24px;font-weight:300;letter-spacing:.12em;text-transform:uppercase;">Artificial Intelligence</div>
+            <div class="type-row__spec"><span class="tk">text-mobile-body-1-regular + tracking-letter-2</span><b>14px / 24px / .12em</b><br>eyebrow, CTA, kicker</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          Deloitte Digital은 display font를 따로 쓰지 않는다. 대신 <code>size utility + font-light + tracking utility</code>를 조합해서 agency mood를 만든다. headline이 커도 과장되지 않는 이유가 여기에 있다.
+        </div>
+      </section>
+
+      <section id="colors">
+        <div class="section__num">04 · Colors</div>
+        <h2 class="section__title">컬러</h2>
+        <p class="section__lede">기본 골격은 black/white/gray다. 하지만 interaction과 campaign layer에서 green, teal, sky, lime이 분명하게 개입한다.</p>
+
+        <div class="swatch-group">
+          <div class="swatch-group__head"><b>Core Neutrals</b><span>가장 많이 반복되는 구조 색상</span></div>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch__tone" style="background:#000000"></div><div class="swatch__meta"><div class="swatch__name">Black</div><div class="swatch__hex">#000000</div><div class="swatch__use">hero, outline, icon bg, text</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#ffffff"></div><div class="swatch__meta"><div class="swatch__name">White</div><div class="swatch__hex">#FFFFFF</div><div class="swatch__use">section fill, CTA fill, text on dark</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#d0d0ce"></div><div class="swatch__meta"><div class="swatch__name">Grey Rail</div><div class="swatch__hex">#D0D0CE</div><div class="swatch__use">separator, border, tab rail</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#f3f3f3"></div><div class="swatch__meta"><div class="swatch__name">Grey Surface</div><div class="swatch__hex">#F3F3F3</div><div class="swatch__use">text panel background</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#f6f6f6"></div><div class="swatch__meta"><div class="swatch__name">Page Surface</div><div class="swatch__hex">#F6F6F6</div><div class="swatch__use">light section and utility bg</div></div></div>
+          </div>
+        </div>
+
+        <div class="swatch-group">
+          <div class="swatch-group__head"><b>Deloitte Green + State Gray</b><span>interaction과 state를 분리하는 실제 시스템 색상</span></div>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch__tone" style="background:#86bc25"></div><div class="swatch__meta"><div class="swatch__name">Green Active</div><div class="swatch__hex">#86BC25</div><div class="swatch__use">CTA hover, active tab, icon hover</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#43b02a"></div><div class="swatch__meta"><div class="swatch__name">Green Rail</div><div class="swatch__hex">#43B02A</div><div class="swatch__use">vertical tab active border</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#53565a"></div><div class="swatch__meta"><div class="swatch__name">Dark Gray Active</div><div class="swatch__hex">#53565A</div><div class="swatch__use">gray tab active background</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#75787b"></div><div class="swatch__meta"><div class="swatch__name">Disabled Gray</div><div class="swatch__hex">#75787B</div><div class="swatch__use">disabled secondary CTA, metadata</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#ebf4dc"></div><div class="swatch__meta"><div class="swatch__name">Green Hover Fill</div><div class="swatch__hex">#EBF4DC</div><div class="swatch__use">inactive green tab hover</div></div></div>
+          </div>
+        </div>
+
+        <div class="swatch-group">
+          <div class="swatch-group__head"><b>Campaign Surface Palette</b><span>mosaic tile, gradient, CTA background에서 확인된 색상</span></div>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch__tone" style="background:#007680"></div><div class="swatch__meta"><div class="swatch__name">Teal Core</div><div class="swatch__hex">#007680</div><div class="swatch__use">teal tile base</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#0097a9"></div><div class="swatch__meta"><div class="swatch__name">Teal Bright</div><div class="swatch__hex">#0097A9</div><div class="swatch__use">teal tile gradient start</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#9dd4cf"></div><div class="swatch__meta"><div class="swatch__name">Aqua CTA</div><div class="swatch__hex">#9DD4CF</div><div class="swatch__use">primary CTA background</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#a0dcff"></div><div class="swatch__meta"><div class="swatch__name">Sky Hover</div><div class="swatch__hex">#A0DCFF</div><div class="swatch__use">CTA hover / gradient transition</div></div></div>
+            <div class="swatch"><div class="swatch__tone" style="background:#e3e48d"></div><div class="swatch__meta"><div class="swatch__name">Lime Surface</div><div class="swatch__hex">#E3E48D</div><div class="swatch__use">green-1 campaign surface</div></div></div>
+          </div>
+        </div>
+
+        <div class="meter-list">
+          <div class="meter">
+            <div class="meter__key">#000000</div>
+            <div class="meter__bar"><div class="meter__fill" style="width:100%"></div></div>
+            <div class="meter__count">442</div>
+            <div class="meter__role">primary text / hero / outline</div>
+          </div>
+          <div class="meter">
+            <div class="meter__key">#FFFFFF</div>
+            <div class="meter__bar"><div class="meter__fill" style="width:80%"></div></div>
+            <div class="meter__count">352</div>
+            <div class="meter__role">section fill / CTA fill</div>
+          </div>
+          <div class="meter">
+            <div class="meter__key">#D0D0CE</div>
+            <div class="meter__bar"><div class="meter__fill" style="width:61%"></div></div>
+            <div class="meter__count">268</div>
+            <div class="meter__role">rail / separator / border</div>
+          </div>
+          <div class="meter">
+            <div class="meter__key">#86BC25</div>
+            <div class="meter__bar"><div class="meter__fill" style="width:6.3%"></div></div>
+            <div class="meter__count">28</div>
+            <div class="meter__role">active / hover green</div>
+          </div>
+          <div class="meter">
+            <div class="meter__key">#A0DCFF</div>
+            <div class="meter__bar"><div class="meter__fill" style="width:6.3%"></div></div>
+            <div class="meter__count">28</div>
+            <div class="meter__role">sky hover / gradient</div>
+          </div>
+          <div class="meter">
+            <div class="meter__key">#007680</div>
+            <div class="meter__bar"><div class="meter__fill" style="width:5%"></div></div>
+            <div class="meter__count">22</div>
+            <div class="meter__role">teal campaign tile</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="spacing">
+        <div class="section__num">05 · Spacing</div>
+        <h2 class="section__title">스페이싱</h2>
+        <p class="section__lede">이 사이트는 generic 8pt 시스템보다 컴포넌트별 고정 spacing이 강하다. 특히 hero, CTA, text module, modal에서 값이 반복된다.</p>
+
+        <div class="token-grid">
+          <div class="token-card"><div class="token-card__val">8px</div><div class="token-card__label">CTA icon gap</div><div class="token-card__note"><code>.dd-button</code> 기본 `column-gap:8px`</div></div>
+          <div class="token-card"><div class="token-card__val">13×26</div><div class="token-card__label">Mobile white CTA</div><div class="token-card__note"><code>.button-white-bg</code>, <code>.on-white-secondary-template</code></div></div>
+          <div class="token-card"><div class="token-card__val">18×60</div><div class="token-card__label">Desktop white CTA</div><div class="token-card__note">같은 selector의 `min-width:1024px` override</div></div>
+          <div class="token-card"><div class="token-card__val">24 / 40</div><div class="token-card__label">Hero title margin</div><div class="token-card__note"><code>.main_text_padding</code> mobile `24px`, desktop `40px`</div></div>
+          <div class="token-card"><div class="token-card__val">8 / 64</div><div class="token-card__label">Text module rhythm</div><div class="token-card__note"><code>.text-v2-homepage-default</code> mobile `pt 8 / pb 64`</div></div>
+          <div class="token-card"><div class="token-card__val">16 / 32</div><div class="token-card__label">Desktop text module</div><div class="token-card__note"><code>.text-v2-homepage-default</code> desktop `pt 16 / pb 32`</div></div>
+          <div class="token-card"><div class="token-card__val">40 / 50</div><div class="token-card__label">Hero control offset</div><div class="token-card__note"><code>.swiper-container</code> bottom `40px` mobile, `50px` desktop</div></div>
+          <div class="token-card"><div class="token-card__val">32px</div><div class="token-card__label">Modal inner padding</div><div class="token-card__note"><code>.cmp-modal__content.modal-content</code></div></div>
+          <div class="token-card"><div class="token-card__val">8.3333%</div><div class="token-card__label">Desktop hero alignment</div><div class="token-card__note"><code>.swiper-container</code> left padding aligns controls to content grid</div></div>
+        </div>
+      </section>
+
+      <section id="radius">
+        <div class="section__num">06 · Radius</div>
+        <h2 class="section__title">라디우스</h2>
+        <p class="section__lede">surface 대부분은 직선적이지만 CTA와 icon button만 극단적으로 둥글다. 이 대비가 Deloitte Digital의 인상을 만든다.</p>
+
+        <div class="token-grid">
+          <div class="token-card"><div class="token-card__val">9999px</div><div class="token-card__label">Pill CTA</div><div class="token-card__note"><code>.dd-button</code> 기본 radius</div></div>
+          <div class="token-card"><div class="token-card__val">50%</div><div class="token-card__label">Circular control</div><div class="token-card__note"><code>.button-circle</code> icon button</div></div>
+          <div class="token-card"><div class="token-card__val">8px</div><div class="token-card__label">Modal panel</div><div class="token-card__note"><code>.cmp-modal__content.modal-content</code></div></div>
+          <div class="token-card"><div class="token-card__val">0</div><div class="token-card__label">Primary surface baseline</div><div class="token-card__note">tabs, rails, text panels은 거의 square edge</div></div>
+        </div>
+      </section>
+
+      <section id="shadows">
+        <div class="section__num">07 · Shadows</div>
+        <h2 class="section__title">섀도우</h2>
+        <p class="section__lede">메인 surface는 flat하지만 sticky nav, modal, in-page navigation, floating CTA에서만 shadow가 등장한다.</p>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="shadow-preview" style="box-shadow: var(--shadow-nav);"></div>
+            <div class="card__eyebrow">Nav Shadow</div>
+            <h3 class="card__title">Multi-layer sticky depth</h3>
+            <div class="card__body"><code>.cmp-navbar.nav-container.nav-shadowed</code><br><code>0 100px 80px #00000012 ...</code></div>
+          </article>
+          <article class="card">
+            <div class="shadow-preview" style="box-shadow: var(--shadow-modal);"></div>
+            <div class="card__eyebrow">Modal</div>
+            <h3 class="card__title">0 3px 16px #00000029</h3>
+            <div class="card__body"><code>.cmp-modal__content.modal-content</code>에 적용된다. border는 <code>#ededed</code>, radius는 <code>8px</code>.</div>
+          </article>
+          <article class="card">
+            <div class="shadow-preview" style="box-shadow: 0 2px 8px #00000014;"></div>
+            <div class="card__eyebrow">Sticky Subnav</div>
+            <h3 class="card__title">0 2px 8px #00000014</h3>
+            <div class="card__body"><code>.dd-in-page-navigation</code>에서만 쓰는 얇은 depth. body 전체를 떠 있게 만들지 않는다.</div>
+          </article>
+          <article class="card">
+            <div class="shadow-preview" style="box-shadow: 0 3px 6px #00000029;"></div>
+            <div class="card__eyebrow">Floating CTA</div>
+            <h3 class="card__title">0 3px 6px #00000029</h3>
+            <div class="card__body"><code>.cmp-btn--clone--full-width .button-container</code> shadow. mobile clone CTA에서만 사용된다.</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="motion">
+        <div class="section__num">08 · Motion</div>
+        <h2 class="section__title">모션</h2>
+        <p class="section__lede">전반적인 motion은 과격하지 않다. utility transition이 베이스를 만들고, mosaic grid에서만 `.4s ease-out` gradient slide가 강조된다.</p>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card__eyebrow">Utility Base</div>
+            <h3 class="card__title">.15s cubic-bezier(.4, 0, .2, 1)</h3>
+            <div class="card__body"><code>.transition</code>가 color, border, opacity, box-shadow, transform에 같은 easing을 공유한다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Header</div>
+            <h3 class="card__title">duration-200</h3>
+            <div class="card__body"><code>.duration-200</code>는 sticky header translate/visibility에 쓰인다. hero 상단 nav가 과하지 않게 움직인다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Mosaic</div>
+            <h3 class="card__title">.4s ease-out gradient shift</h3>
+            <div class="card__body"><code>.cmp-mosaic-grid__panel.with-animation</code>가 hover에 맞춰 `background-position`을 top에서 bottom으로 이동시킨다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Buttons</div>
+            <h3 class="card__title">Color-only feedback</h3>
+            <div class="card__body">white CTA는 hover/focus/active 모두 green border/text로 바뀐다. layout shift보다 state color 전환이 중요하다.</div>
+          </article>
+        </div>
+
+        <div class="callout">
+          `.cmp-mosaic-grid__cell--text-tile .cmp-mosaic-grid__panel`는 desktop `min-width:1201px`에서만 gradient slide를 켠다.
+          즉 Deloitte Digital의 dynamic effect는 모든 surface가 아니라 일부 showcase tile에만 집중된다.
+        </div>
+      </section>
+
+      <section id="layout">
+        <div class="section__num">09 · Layout Patterns</div>
+        <h2 class="section__title">레이아웃 패턴</h2>
+        <p class="section__lede">레이아웃은 크게 네 가지다. full-screen marquee, AEM 12-column shell, text-v2 module, hover-driven mosaic grid.</p>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card__eyebrow">Hero</div>
+            <h3 class="card__title">630px mobile / 100vh desktop marquee</h3>
+            <div class="card__body">첫 화면은 full-bleed image/video + white headline + pill CTA. `READ MORE` 버튼은 상황에 따라 white secondary 혹은 aqua primary variant를 쓴다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Grid</div>
+            <h3 class="card__title">AEM 12-column shell</h3>
+            <div class="card__body">DOM에서 `.aem-Grid--default--12`가 직접 노출된다. inner typography와 spacing은 utility layer가 덮는다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Text Blocks</div>
+            <h3 class="card__title">text-v2-homepage-default rhythm</h3>
+            <div class="card__body">홈 텍스트 블록은 mobile `pt 8 / pb 64`, desktop `pt 16 / pb 32`. `cmp-text__regular` + `font-weight__light`가 기본 텍스처다.</div>
+          </article>
+          <article class="card">
+            <div class="card__eyebrow">Interactive Surface</div>
+            <h3 class="card__title">Mosaic grid gradient slide</h3>
+            <div class="card__body">black/teal/blue tile이 hover에서 gradient position을 이동시킨다. `#0097A9 -> #007680`, `#0076A8 -> #005E86`가 실제 rule로 확인된다.</div>
+          </article>
+        </div>
+
+        <div class="callout">
+          Breakpoint는 `767px`, `768px`, `1024px`, `1201px`, `1400px`가 핵심이다. 특히 `1024px`에서 hero scale과 CTA padding이 크게 바뀌고,
+          `1201px`에서 mosaic hover가 활성화된다.
+        </div>
+      </section>
+
+      <section id="components">
+        <div class="section__num">10 · Components</div>
+        <h2 class="section__title">컴포넌트</h2>
+        <p class="section__lede">가장 특징적인 컴포넌트는 pill CTA, green/gray tab state, teal mosaic tile이다. 각각 역할이 명확하게 분리돼 있다.</p>
+
+        <div class="component-grid">
+          <article class="component">
+            <h3 class="component__title">White Secondary CTA</h3>
+            <div class="component__preview">
+              <span class="cta-preview cta-preview--green">Read More</span>
+            </div>
+            <div class="component__spec">
+              <div><b>Padding</b> — `13px 26px` mobile, `18px 60px` desktop</div>
+              <div><b>Type</b> — `10/12` mobile, `14/24` desktop, uppercase, `.12em/.2em` tracking</div>
+              <div><b>State</b> — hover/focus/active 모두 `#86BC25` border + text</div>
+            </div>
+          </article>
+
+          <article class="component">
+            <h3 class="component__title">Aqua Primary CTA</h3>
+            <div class="component__preview">
+              <span class="cta-preview cta-preview--aqua">Submit another message</span>
+            </div>
+            <div class="component__spec">
+              <div><b>Fill</b> — `#9DD4CF`</div>
+              <div><b>Hover</b> — `#A0DCFF`</div>
+              <div><b>Gap</b> — `8px` icon spacing</div>
+              <div><b>Mood</b> — campaign CTA에서만 쓰는 softer color block</div>
+            </div>
+          </article>
+
+          <article class="component">
+            <h3 class="component__title">Tabs State</h3>
+            <div class="component__preview">
+              <div class="tab-preview">
+                <span class="tab is-green">Green Active</span>
+                <span class="tab is-gray">Gray Active</span>
+                <span class="tab">Inactive</span>
+              </div>
+            </div>
+            <div class="component__spec">
+              <div><b>Green</b> — `#86BC25` bg + black text</div>
+              <div><b>Gray</b> — `#53565A` bg + white text</div>
+              <div><b>Vertical rail</b> — active left border `#43B02A`, hover rail `#D0D0CE`</div>
+            </div>
+          </article>
+
+          <article class="component">
+            <h3 class="component__title">Teal Mosaic Tile</h3>
+            <div class="component__preview is-dark">
+              <div class="mosaic-preview">Gradient hover tile</div>
+            </div>
+            <div class="component__spec">
+              <div><b>Base</b> — `#007680`</div>
+              <div><b>Desktop gradient</b> — `#0097A9 -> #007680`</div>
+              <div><b>Motion</b> — `.4s ease-out`, `background-position: top -> bottom`</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="export">
+        <div class="section__num">11 · CSS · Utility</div>
+        <h2 class="section__title">CSS · Utility</h2>
+        <p class="section__lede">바로 복제할 수 있는 최소 CSS와 실제 DOM에 등장한 utility 조합을 함께 남긴다.</p>
+
+        <div class="code-block">
+          <div class="code-block__title">Drop-in CSS</div>
+          <pre>:root {
+  --dd-black: #000000;
+  --dd-white: #FFFFFF;
+  --dd-border: #D0D0CE;
+  --dd-green: #86BC25;
+  --dd-gray-dark: #53565A;
+  --dd-gray-mid: #75787B;
+  --dd-teal: #007680;
+  --dd-sky: #A0DCFF;
+  --dd-aqua: #9DD4CF;
+  --dd-lime: #E3E48D;
+  --dd-font: "Open Sans", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--dd-font);
+  font-weight: 300;
+  color: var(--dd-black);
+  background: var(--dd-white);
+}
+
+.dd-marquee { min-height: 630px; background: var(--dd-black); color: var(--dd-white); }
+.dd-title { font-size: 36px; line-height: 46px; font-weight: 300; }
+.dd-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--dd-black);
+  border-radius: 9999px;
+  padding: 13px 26px;
+  background: var(--dd-white);
+  color: var(--dd-black);
+  font-size: 10px;
+  line-height: 12px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.dd-cta:hover { border-color: var(--dd-green); color: var(--dd-green); }
+
+@media (min-width: 1024px) {
+  .dd-marquee { min-height: 100vh; }
+  .dd-title { font-size: 80px; line-height: 94px; }
+  .dd-cta { padding: 18px 60px; font-size: 14px; line-height: 24px; letter-spacing: .2em; }
+}</pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-block__title">Actual DOM Utility Stack</div>
+          <pre>&lt;p class="cmp-title uppercase tracking-letter-2 text-white text-mobile-body-1-regular font-light"&gt;
+  DIGITAL TRANSFORMATION
+&lt;/p&gt;
+
+&lt;h2 class="cmp-title text-white desktop:text-desktop-h2 mobile:text-mobile-h1 font-light main_text_padding"&gt;
+  How we helped Maserati drive a new customer experience
+&lt;/h2&gt;
+
+&lt;button class="dd-button z-40 uppercase m-0 on-white-secondary-template"&gt;
+  READ MORE
+&lt;/button&gt;
+
+/* utility meanings */
+.font-light         { font-weight: 300; }
+.tracking-letter-2  { letter-spacing: .12em; }
+.tracking-letter-1  { letter-spacing: .2em; }
+.transition         { transition-duration: .15s; transition-timing-function: cubic-bezier(.4,0,.2,1); }
+.duration-200       { transition-duration: .2s; }</pre>
+        </div>
+      </section>
+
+      <section id="verdict">
+        <div class="section__num">12 · Do / Don&apos;t</div>
+        <h2 class="section__title">Do / Don&apos;t</h2>
+        <p class="section__lede">재현할 때는 thin typography, pill CTA, green/gray state split, campaign surface palette를 함께 가져가야 Deloitte Digital처럼 보인다.</p>
+
+        <div class="verdict">
+          <article class="verdict__card">
+            <h3 class="verdict__title">Do</h3>
+            <ul class="verdict__list">
+              <li><b>Open Sans 300</b>을 기본 인상으로 유지한다.</li>
+              <li><b>100vh marquee hero</b>와 white headline 조합을 첫 화면에 쓴다.</li>
+              <li><b>CTA는 pill</b>로 만들고 `9999px` radius와 uppercase tracking을 유지한다.</li>
+              <li><b>interaction은 green</b>, disabled/state는 gray로 분리한다.</li>
+              <li><b>black/white base 위에 teal/sky/lime</b> campaign surface를 남겨 둔다.</li>
+            </ul>
+          </article>
+          <article class="verdict__card is-dont">
+            <h3 class="verdict__title">Don&apos;t</h3>
+            <ul class="verdict__list">
+              <li><b>순수 흑백</b> 사이트로 평면화하지 않는다.</li>
+              <li><b>body/headline weight</b>를 400~600 중심으로 두껍게 올리지 않는다.</li>
+              <li><b>CTA를 사각형</b> 또는 작은 radius 버튼으로 바꾸지 않는다.</li>
+              <li><b>green hover와 gray tab state</b>를 같은 neutral feedback으로 통일하지 않는다.</li>
+              <li><b>mosaic tile gradient</b>를 지우고 모든 section을 같은 흰 박스로 만들지 않는다.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "provider": "maker_ui",
+  "pageUrl": "https://search.shopping.naver.com/search/all?query=수납함",
+  "capturedAt": "2026-10-13T15:42:12.667734+00:00",
+  "query": "수납함",
+  "panels": {
+    "terms": {
+      "state": "observed",
+      "data": [
+        "투명",
+        "수납함"
+      ]
+    },
+    "intersectionTerms": {
+      "state": "observed",
+      "data": []
+    },
+    "unknownChips": {
+      "state": "observed",
+      "data": []
+    },
+    "categories": {
+      "state": "observed",
+      "data": [
+        {
+          "path": "합성후보 > 수납",
+          "percentage": 99
+        }
+      ]
+    },
+    "searchVolumes": {
+      "state": "observed",
+      "data": [
+        {
+          "term": "수납함",
+          "volume": null
+        }
+      ]
+    },
+    "tags": {
+      "state": "observed",
+      "data": [
+        "수납함",
+        "수납함",
+        "수납함",
+        "수납함",
+        "수납함",
+        "수납함",
+        "수납함",
+        "수납함",
+        "수납함",
+        "수납함",
+        "미확인상품"
+      ]
+    },
+    "trademarkChecks": {
+      "state": "observed",
+      "data": []
+    },
+    "imageCandidates": {
+      "state": "observed",
+      "data": []
+    }
+  },
+  "terms": [
+    "투명",
+    "수납함"
+  ],
+  "intersectionTerms": [],
+  "unknownChips": [],
+  "categories": [
+    {
+      "path": "합성후보 > 수납",
+      "percentage": 99
+    }
+  ],
+  "searchVolumes": [
+    {
+      "term": "수납함",
+      "volume": null
+    }
+  ],
+  "tags": [
+    "수납함",
+    "수납함",
+    "수납함",
+    "수납함",
+    "수납함",
+    "수납함",
+    "수납함",
+    "수납함",
+    "수납함",
+    "수납함",
+    "미확인상품"
+  ],
+  "trademarkChecks": [],
+  "imageCandidates": []
+}
