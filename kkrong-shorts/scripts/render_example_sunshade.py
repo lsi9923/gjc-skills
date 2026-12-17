@@ -1,6 +1,6 @@
 """W-20261217-06 햇빛가리개 쇼츠: 닷츠 대본·썸네일·엔딩·자막 위치, BGM Open Road Discovery, 판매대 대표사진(글자 없는 것).
 
-결과는 C:\\Users\\imda0\\Videos\\끄롱마제_쇼츠\\<날짜>_햇빛가리개\\ 에: 영상, 썸네일, 제목·설명·고정댓글·해시태그, 기록.
+결과는 C:\\Users\\imda0\\Downloads\\끄롱마제_쇼츠\\<날짜>_햇빛가리개\\ 에: 영상, 썸네일, 제목·설명·고정댓글·해시태그, 기록.
 목소리: --voice-dir 에 v1~v5.mp3(일레븐랩스)가 있으면 그것을, 없으면 Windows 한국어 음성.
 """
 import json
@@ -13,7 +13,7 @@ from pathlib import Path
 SCR = Path(r"D:\CodexRuntime\Temp\claude\C--Users-imda0\686aec85-952a-4b5f-96cf-8ad09573e27f\scratchpad")
 SUN = SCR / "sun"
 BGM = SCR / "bgm" / "tracks" / "01_Lifestyle_Brand" / "05_open_road_discovery.mp3"
-OUTDIR = Path(os.environ["USERPROFILE"]) / "Videos" / "끄롱마제_쇼츠" / f"{datetime.now():%Y%m%d}_햇빛가리개"
+OUTDIR = Path(os.environ["USERPROFILE"]) / "Downloads" / "끄롱마제_쇼츠" / f"{datetime.now():%Y%m%d}_햇빛가리개"
 FONT = "C\\:/Windows/Fonts/NanumSquareB.ttf"
 FPS = 30
 # (사진, 자르기 x,y,w,h 또는 None, 초, 자막, 음성 줄 번호)
@@ -122,7 +122,7 @@ def main():
               "images": "판매대 상세 작업 df943310·e6fa4e01 대표사진", "uploaded": False,
               "channels": CHANNELS, "open": ["일레븐랩스 키(sk_) 교체 후 목소리"]}
     (OUTDIR / "기록.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
-    with (Path(os.environ["USERPROFILE"]) / "Videos" / "끄롱마제_쇼츠" / "쇼츠_기록.jsonl").open("a", encoding="utf-8") as f:
+    with (Path(os.environ["USERPROFILE"]) / "Downloads" / "끄롱마제_쇼츠" / "쇼츠_기록.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
     print(json.dumps({"video": str(video), "seconds": record["seconds"], "voice": voice_kind}, ensure_ascii=False))
 
