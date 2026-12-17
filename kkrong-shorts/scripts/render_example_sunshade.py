@@ -5,6 +5,7 @@
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 from datetime import datetime
@@ -13,7 +14,8 @@ from pathlib import Path
 SCR = Path(r"D:\CodexRuntime\Temp\claude\C--Users-imda0\686aec85-952a-4b5f-96cf-8ad09573e27f\scratchpad")
 SUN = SCR / "sun"
 BGM = SCR / "bgm" / "tracks" / "01_Lifestyle_Brand" / "05_open_road_discovery.mp3"
-OUTDIR = Path(os.environ["USERPROFILE"]) / "Downloads" / "끄롱마제_쇼츠" / f"{datetime.now():%Y%m%d}_햇빛가리개"
+OUTDIR = Path(__file__).resolve().parent / "shorts-out" / f"{datetime.now():%Y%m%d}_햇빛가리개"
+FINAL = Path(os.environ["USERPROFILE"]) / "Downloads" / "끄롱마제_햇빛가리개_쇼츠.mp4"  # 다운로드엔 최종 영상 하나만
 FONT = "C\\:/Windows/Fonts/NanumSquareB.ttf"
 FPS = 30
 # (사진, 자르기 x,y,w,h 또는 None, 초, 자막, 음성 줄 번호)
@@ -122,7 +124,8 @@ def main():
               "images": "판매대 상세 작업 df943310·e6fa4e01 대표사진", "uploaded": False,
               "channels": CHANNELS, "open": ["일레븐랩스 키(sk_) 교체 후 목소리"]}
     (OUTDIR / "기록.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
-    with (Path(os.environ["USERPROFILE"]) / "Downloads" / "끄롱마제_쇼츠" / "쇼츠_기록.jsonl").open("a", encoding="utf-8") as f:
+    shutil.copy2(video, FINAL)
+    with (OUTDIR.parent / "쇼츠_기록.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
     print(json.dumps({"video": str(video), "seconds": record["seconds"], "voice": voice_kind}, ensure_ascii=False))
 
