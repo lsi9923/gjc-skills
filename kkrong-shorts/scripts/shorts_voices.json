@@ -9,7 +9,8 @@
   "name": "에릭",
   "gender": "남성",
   "style": "에너지/쇼핑호스트",
-  "voice_id": "cjVigY5qzO86lh0V0zFn"
+  "voice_id": "cjVigY5qzO86lh0V0zFn",
+  "off": "계정에 없는 성우(404)"
  },
  {
   "name": "아담",
@@ -27,7 +28,8 @@
   "name": "브라이언",
   "gender": "남성",
   "style": "신뢰감/다큐톤",
-  "voice_id": "nPczCjz82jLnsXtHkhB3"
+  "voice_id": "nPczCjz82jLnsXtHkhB3",
+  "off": "계정에 없는 성우(404)"
  },
  {
   "name": "리암",
@@ -39,13 +41,15 @@
   "name": "레이첼",
   "gender": "여성",
   "style": "표준/깔끔함",
-  "voice_id": "21m00Tcm4TlvDq8ikWAM"
+  "voice_id": "21m00Tcm4TlvDq8ikWAM",
+  "off": "무료 플랜 사용 불가(402)"
  },
  {
   "name": "니콜",
   "gender": "여성",
   "style": "차분함/감성톤",
-  "voice_id": "piTKgcLEGmPE4e6mEKli"
+  "voice_id": "piTKgcLEGmPE4e6mEKli",
+  "off": "무료 플랜 사용 불가(402)"
  },
  {
   "name": "제시카",
@@ -57,7 +61,8 @@
   "name": "미미",
   "gender": "여성",
   "style": "귀여움/발랄함",
-  "voice_id": "zrHiDhphv9ZnVXBqCLjf"
+  "voice_id": "zrHiDhphv9ZnVXBqCLjf",
+  "off": "계정에 없는 성우(404)"
  },
  {
   "name": "릴리",

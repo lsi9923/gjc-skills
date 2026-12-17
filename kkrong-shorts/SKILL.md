@@ -20,8 +20,8 @@ description: 끄롱마제 판매대에서 승인·임시저장된 상품으로 �
    - 실측(2026-12-17): 무스1·인스틴트는 자주 무응답 → 대본은 닷츠 대체안, 해시태그는 피클2 것을 쓴다. 한 판 약 10분.
 3. **BGM** — 사장님 `Z:\BGM_500_LIBRARY_FINAL`(장르별 zip, 목록 `00_DOCUMENTS\BGM_500_INTEGRATED_CATALOG.csv`). 쇼츠 오프닝은 `01_Lifestyle_Brand` A팩(예: `05_open_road_discovery.mp3`). 필요한 곡만 `unzip`으로 꺼낸다. 목소리 밑 0.18, 끝 1.5초 페이드아웃.
 4. **목소리** — `python -X utf8 scripts/shorts_voice.py <출력폴더> 줄1.txt 줄2.txt ... [--voice 이름]`
-   - 영상5의 일레븐랩스 성우 13명(`scripts/shorts_voices.json`: 남 크리스·에릭·아담·안토니·브라이언·리암 / 여 레이첼·니콜·제시카·미미·릴리·사라·마틸다)에서 **무작위**, 바로 전 쇼츠와 같은 성우는 피한다.
-   - 모델 eleven_v4 → v3 → multilingual_v2. 키는 `Python Project\config_v50.json`의 `eleven_key`에서만 읽고 출력하지 않는다. 키에 **Text to Speech 권한**이 켜져 있어야 한다(꺼져 있으면 401 `missing the permission text_to_speech`).
+   - 영상5의 일레븐랩스 성우 13명(`scripts/shorts_voices.json`: 남 크리스·에릭·아담·안토니·브라이언·리암 / 여 레이첼·니콜·제시카·미미·릴리·사라·마틸다)에서 **무작위**, 바로 전 쇼츠와 같은 성우는 피한다. 2026-12-17 실측으로 쓸 수 있는 건 8명(크리스·아담·안토니·리암·제시카·릴리·사라·마틸다), 에릭·브라이언·미미는 계정에 없음(404), 레이첼·니콜은 무료 플랜 불가(402) — json의 `off`로 빼 둠.
+   - 모델 eleven_v4 → v3 → multilingual_v2. 키는 `Python Project\config_v50.json`의 `eleven_key`에서만 읽고 출력하지 않는다. 키에 **Text to Speech 권한**이 켜져 있어야 한다(꺼져 있으면 401 `missing the permission text_to_speech`). 키 계정은 일레븐랩스 love71570895@gmail.com(구글 로그인). 권한·로그인은 사장님께 넘기지 말고 Aside(`aside --permission full-access …`)로 직접 고친다.
    - 일레븐랩스가 안 되면 Windows 한국어 음성(Heami)으로 대신하고 보고에 적는다.
 5. **렌더** — `scripts/render_example_sunshade.py`를 상품에 맞게 복사해 컷(사진·자막·음성 줄)을 바꾼다. `--voice-dir <4번 출력폴더>`.
    - 1080×1920, 30fps. 사진은 위쪽(y 300~1300), 흐린 배경, 천천히 확대. 자막은 **왼쪽 중하단 x=100, y≈1360**(쇼츠 오른쪽 버튼·아래 설명란 피함), 한 줄 12자 이내.

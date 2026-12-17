@@ -25,7 +25,7 @@ def pick(name=None):
     if name:
         return next(v for v in VOICES if v["name"] == name)
     last = json.loads(LAST.read_text(encoding="utf-8")).get("name") if LAST.exists() else None
-    choice = random.choice([v for v in VOICES if v["name"] != last])
+    choice = random.choice([v for v in VOICES if v["name"] != last and not v.get("off")])  # off: 404·무료 플랜 불가(2026-12-17 실측)
     LAST.write_text(json.dumps({"name": choice["name"]}, ensure_ascii=False), encoding="utf-8")
     return choice
 
