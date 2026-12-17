@@ -1,0 +1,80 @@
+[
+ {
+  "name": "크리스",
+  "gender": "남성",
+  "style": "대화톤/자연스러움",
+  "voice_id": "iP95p4xoKVk53GoZ742B"
+ },
+ {
+  "name": "에릭",
+  "gender": "남성",
+  "style": "에너지/쇼핑호스트",
+  "voice_id": "cjVigY5qzO86lh0V0zFn"
+ },
+ {
+  "name": "아담",
+  "gender": "남성",
+  "style": "신뢰감/뉴스톤",
+  "voice_id": "pNInz6obpgDQGcFmaJgB"
+ },
+ {
+  "name": "안토니",
+  "gender": "남성",
+  "style": "또렷함/리뷰형",
+  "voice_id": "ErXwobaYiN019PkySvjV"
+ },
+ {
+  "name": "브라이언",
+  "gender": "남성",
+  "style": "신뢰감/다큐톤",
+  "voice_id": "nPczCjz82jLnsXtHkhB3"
+ },
+ {
+  "name": "리암",
+  "gender": "남성",
+  "style": "트렌디/젊은톤",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ"
+ },
+ {
+  "name": "레이첼",
+  "gender": "여성",
+  "style": "표준/깔끔함",
+  "voice_id": "21m00Tcm4TlvDq8ikWAM"
+ },
+ {
+  "name": "니콜",
+  "gender": "여성",
+  "style": "차분함/감성톤",
+  "voice_id": "piTKgcLEGmPE4e6mEKli"
+ },
+ {
+  "name": "제시카",
+  "gender": "여성",
+  "style": "강렬함/임팩트",
+  "voice_id": "cgSgspJ2msm6clMCkdW9"
+ },
+ {
+  "name": "미미",
+  "gender": "여성",
+  "style": "귀여움/발랄함",
+  "voice_id": "zrHiDhphv9ZnVXBqCLjf"
+ },
+ {
+  "name": "릴리",
+  "gender": "여성",
+  "style": "또렷함/아나운서톤",
+  "voice_id": "pFZP5JQG7iQjIQuC4Bku"
+ },
+ {
+  "name": "사라",
+  "gender": "여성",
+  "style": "부드러움/내레이션",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL"
+ },
+ {
+  "name": "마틸다",
+  "gender": "여성",
+  "style": "차분함/감성적",
+  "voice_id": "XrExE9yKIg1WjnnlVkGX"
+ }
+]
